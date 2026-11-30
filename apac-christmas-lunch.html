@@ -5471,17 +5471,19 @@
       return document.getElementById('ytBgmFrame');
     }
 
+    // HTTPS relay so saved file:// HTML can play YouTube (YouTube Error 153 rejects file:// referrers).
+    const YT_BGM_RELAY_URL = 'https://apac-christmas-lunch.apps.grok.bot/yt-bgm-embed.html';
+
     function ytEmbedSrc(videoId, opts = {}) {
       const id = encodeURIComponent(videoId);
       const mute = opts.mute ? 1 : 0;
-      // Single-video repeat only: loop=1 + playlist=<same id>. Never pass list=/RD radio mixes.
-      // Omit origin on file:// — YouTube rejects file origins and breaks saved HTML playback.
-      // Start muted so loudness can be applied before audible play (avoids blast before API volume).
-      let src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=${mute}&controls=1&modestbranding=1&rel=0&fs=0&playsinline=1&loop=1&playlist=${id}&enablejsapi=1`;
-      if (location.protocol === 'http:' || location.protocol === 'https:') {
-        src += `&origin=${encodeURIComponent(location.origin)}`;
+      // Saved local HTML (file://) cannot embed YouTube directly — relay through published https page.
+      if (isFileProtocol()) {
+        return `${YT_BGM_RELAY_URL}?v=${id}&mute=${mute}`;
       }
-      return src;
+      // Single-video repeat only: loop=1 + playlist=<same id>. Never pass list=/RD radio mixes.
+      // Start muted so loudness can be applied before audible play (avoids blast before API volume).
+      return `https://www.youtube.com/embed/${id}?autoplay=1&mute=${mute}&controls=1&modestbranding=1&rel=0&fs=0&playsinline=1&loop=1&playlist=${id}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     }
 
     function postYtCommand(func, args = []) {
@@ -5503,9 +5505,13 @@
       ytLoopHooked = true;
       window.addEventListener('message', (event) => {
         if (!ytWantPlaying || !ytCurrentVideoId) return;
-        // Only trust YouTube embed origins
+        // Trust YouTube and the https BGM relay used for file:// decks
         const origin = String(event.origin || '');
-        if (origin && !/https:\/\/www\.youtube(-nocookie)?\.com$/.test(origin)) return;
+        const okOrigin = !origin
+          || /https:\/\/www\.youtube(-nocookie)?\.com$/.test(origin)
+          || /https:\/\/apac-christmas-lunch\.apps\.grok\.bot$/.test(origin)
+          || /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin);
+        if (!okOrigin) return;
         let data = event.data;
         try {
           if (typeof data === 'string') data = JSON.parse(data);
@@ -5595,11 +5601,6 @@
       const phase = getPhaseForSlide(currentSlideIdx);
       const track = customPhaseMp3s[phase.id] || {};
       const localSrc = resolveTrackSrc(track);
-      // Saved HTML (file://) often cannot host YouTube embeds — use baked MP3 when available
-      if (isFileProtocol() && localSrc) {
-        playLocalPhaseMp3({ reason: 'Local BGM (YouTube needs https — using saved MP3)' });
-        return;
-      }
       const playGen = (ytEmbedGen += 1);
       ensureYtSingleRepeatHook();
       ytWantPlaying = true;
@@ -5612,6 +5613,7 @@
         return;
       }
       // Preload muted immediately so YouTube boots during the slide lead-in delay
+      // Works from https and from saved file:// HTML (nocookie embed, no origin param).
       frame.src = ytEmbedSrc(videoId, { mute: true });
       clearTimeout(musicStartDelayTimer);
       const arm = () => {
@@ -5625,17 +5627,16 @@
         setTimeout(arm, 500);
         setTimeout(arm, 1400);
       }, MUSIC_START_DELAY_MS);
-      // If embed fails silently on restricted hosts, fall back after a beat
+      // Only fall back if the iframe never got a YouTube src (true embed failure)
       if (localSrc) {
         setTimeout(() => {
           if (!ytWantPlaying || playGen !== ytEmbedGen) return;
-          try {
-            const active = frame.contentWindow && frame.src && !frame.src.startsWith('about:');
-            if (!active && isFileProtocol()) playLocalPhaseMp3({ reason: 'YouTube blocked offline — using saved MP3' });
-          } catch (_) {
-            if (isFileProtocol()) playLocalPhaseMp3({ reason: 'YouTube blocked offline — using saved MP3' });
+          const src = frame.getAttribute('src') || frame.src || '';
+          const looksYt = /youtube(?:-nocookie)?\.com\/embed\//i.test(src);
+          if (!looksYt) {
+            playLocalPhaseMp3({ reason: 'YouTube embed failed — using saved MP3' });
           }
-        }, 3500 + MUSIC_START_DELAY_MS);
+        }, 4500 + MUSIC_START_DELAY_MS);
       }
       showToast(`${label || 'YouTube BGM'} — looping this track`);
     }
@@ -5884,8 +5885,9 @@
       const customTrack = customPhaseMp3s[phase.id];
       const ytId = resolveYoutubeId(customTrack);
       const localSrc = resolveTrackSrc(customTrack);
-      // file:// + YouTube is unreliable; prefer baked/local MP3 when present
-      const useLocal = forceLocalBgm || !ytId || (isFileProtocol() && !!localSrc);
+      // Prefer YouTube whenever a video id is set (including saved file:// HTML).
+      // Local MP3 only when the presenter flips the bulb, or when there is no youtubeId.
+      const useLocal = forceLocalBgm || !ytId;
       const trackSrc = useLocal ? localSrc : '';
       const desiredKey = (!useLocal && ytId)
         ? `yt:embed:${ytId}`
@@ -5916,7 +5918,6 @@
           bgmAudio.loop = true;
           bgmAudio.play().catch(() => showToast(`Could not play ${customTrack?.name || phase.label}`, 'error'));
         }, MUSIC_START_DELAY_MS);
-        if (isFileProtocol() && ytId) showToast('Local BGM (YouTube needs https — using saved MP3)');
       } else {
         clearTimeout(musicStartDelayTimer);
         musicStartDelayTimer = setTimeout(() => {
@@ -7205,11 +7206,11 @@
         if (copy.dataUrl && !String(copy.dataUrl).startsWith('data:')) {
           copy.dataUrl = await resourceToDataUrl(copy.dataUrl);
         } else if (!copy.dataUrl && copy.url) {
-          // Bake local MP3 even when youtubeId is set — file:// fallback after Save HTML
+          // Bake local MP3 as soft fallback if YouTube embed fails after Save HTML
           const dataUrl = await resourceToDataUrl(copy.url);
           if (dataUrl && String(dataUrl).startsWith('data:')) {
             copy.dataUrl = dataUrl;
-            // keep url + youtubeId for online / re-save
+            // keep url + youtubeId so file:// still prefers YouTube when mode is YouTube
           }
         }
         bakedPhase[phaseId] = copy;
