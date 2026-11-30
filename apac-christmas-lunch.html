@@ -5472,12 +5472,13 @@
     }
 
     // HTTPS relay so saved file:// HTML can play YouTube (YouTube Error 153 rejects file:// referrers).
-    const YT_BGM_RELAY_URL = 'https://apac-christmas-lunch.apps.grok.bot/yt-bgm-embed.html';
+    // raw.githack serves this repo file with a real HTTPS origin/Referer YouTube accepts.
+    const YT_BGM_RELAY_URL = 'https://raw.githack.com/tqtq135246-max/Project1/cursor/apac-christmas-lunch-presentation-0a48/yt-bgm-embed.html';
 
     function ytEmbedSrc(videoId, opts = {}) {
       const id = encodeURIComponent(videoId);
       const mute = opts.mute ? 1 : 0;
-      // Saved local HTML (file://) cannot embed YouTube directly — relay through published https page.
+      // Saved local HTML (file://) cannot embed YouTube directly — relay through an https page.
       if (isFileProtocol()) {
         return `${YT_BGM_RELAY_URL}?v=${id}&mute=${mute}`;
       }
@@ -5510,6 +5511,7 @@
         const okOrigin = !origin
           || /https:\/\/www\.youtube(-nocookie)?\.com$/.test(origin)
           || /https:\/\/apac-christmas-lunch\.apps\.grok\.bot$/.test(origin)
+          || /https:\/\/raw\.githack\.com$/.test(origin)
           || /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin);
         if (!okOrigin) return;
         let data = event.data;
@@ -5612,8 +5614,8 @@
         else showToast('YouTube player missing — flip bulb to Local MP3', 'error');
         return;
       }
-      // Preload muted immediately so YouTube boots during the slide lead-in delay
-      // Works from https and from saved file:// HTML (nocookie embed, no origin param).
+      // Preload muted immediately so YouTube boots during the slide lead-in delay.
+      // file:// uses an https relay (direct YouTube embed returns Error 153 without an HTTP Referer).
       frame.src = ytEmbedSrc(videoId, { mute: true });
       clearTimeout(musicStartDelayTimer);
       const arm = () => {
@@ -5627,13 +5629,14 @@
         setTimeout(arm, 500);
         setTimeout(arm, 1400);
       }, MUSIC_START_DELAY_MS);
-      // Only fall back if the iframe never got a YouTube src (true embed failure)
+      // Only fall back if the iframe never got a YouTube / relay src (true embed failure)
       if (localSrc) {
         setTimeout(() => {
           if (!ytWantPlaying || playGen !== ytEmbedGen) return;
           const src = frame.getAttribute('src') || frame.src || '';
-          const looksYt = /youtube(?:-nocookie)?\.com\/embed\//i.test(src);
-          if (!looksYt) {
+          const looksYt = /youtube(?:-nocookie)?\.com\/embed\//i.test(src)
+            || /yt-bgm-embed\.html/i.test(src);
+          if (!looksYt || /^about:/i.test(src)) {
             playLocalPhaseMp3({ reason: 'YouTube embed failed — using saved MP3' });
           }
         }, 4500 + MUSIC_START_DELAY_MS);
