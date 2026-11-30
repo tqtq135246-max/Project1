@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Business Case — SleekFlow 4-Month Hiring WhatsApp Trial</title>
+  <style>
+    :root {
+      --ink: #1c1c1c;
+      --soft: #555;
+      --line: #ddd;
+      --mark: #1a5f4a;
+      --mark-bg: #eef6f2;
+      --pain: #8a4b12;
+      --pain-bg: #faf3ea;
+      --paper: #fff;
+      --muted: #f7f7f7;
+      --sans: "Helvetica Neue", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background: #ececec;
+      font: 15px/1.55 var(--sans);
+    }
+    .page {
+      max-width: 880px; margin: 24px auto; background: var(--paper);
+      padding: 48px 56px 64px; border: 1px solid #ccc;
+    }
+    .mast {
+      border-bottom: 3px solid var(--mark); padding-bottom: 18px; margin-bottom: 28px;
+    }
+    .mast .eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--mark); margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0 0 8px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em;
+    }
+    .zh-title { margin: 0 0 12px; font-size: 16px; color: var(--soft); font-weight: 600; }
+    .meta { margin: 0; color: var(--soft); font-size: 13px; }
+    .meta span + span::before { content: " · "; }
+
+    h2 {
+      margin: 36px 0 10px; font-size: 18px; color: var(--mark);
+      border-top: 1px solid var(--line); padding-top: 22px;
+      letter-spacing: -0.01em;
+    }
+    h2 .n {
+      display: inline-block; min-width: 1.6em; color: var(--soft); font-weight: 600;
+    }
+    h2 .zh { display: block; margin-top: 3px; font-size: 13px; font-weight: 600; color: var(--soft); }
+    h3 { margin: 18px 0 6px; font-size: 15px; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 12px; padding-left: 1.25em; }
+    li { margin: 0 0 5px; }
+    li ul { margin-top: 4px; margin-bottom: 4px; }
+    .soft { color: var(--soft); }
+    .callout {
+      background: var(--mark-bg); border-left: 4px solid var(--mark);
+      padding: 12px 14px; margin: 14px 0;
+    }
+    .callout.warn {
+      background: var(--pain-bg); border-left-color: var(--pain);
+    }
+    table {
+      width: 100%; border-collapse: collapse; margin: 12px 0 16px;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left; vertical-align: top;
+      padding: 8px 9px; border-bottom: 1px solid var(--line);
+    }
+    th { background: var(--muted); font-size: 12px; color: var(--soft); font-weight: 700; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 3px; margin-right: 6px;
+    }
+    .tag.rec { background: var(--mark-bg); color: var(--mark); }
+    .tag.alt { background: var(--muted); color: var(--soft); }
+    .tag.risk { background: var(--pain-bg); color: var(--pain); }
+    .toc { background: var(--muted); padding: 14px 18px; margin: 18px 0 8px; }
+    .toc ol { margin: 0; padding-left: 1.3em; }
+    .toc a { color: var(--ink); text-decoration: none; }
+    .toc a:hover { color: var(--mark); text-decoration: underline; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+    .box {
+      border: 1px solid var(--line); padding: 12px 14px; background: #fff;
+    }
+    .box h3 { margin-top: 0; }
+    .footer {
+      margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line);
+      font-size: 12px; color: var(--soft);
+    }
+    @media print {
+      body { background: #fff; }
+      .page { margin: 0; border: 0; max-width: none; padding: 0; }
+      h2 { break-after: avoid; }
+      .box, .callout, table { break-inside: avoid; }
+      .no-print { display: none !important; }
+    }
+    @media (max-width: 720px) {
+      .page { padding: 24px 18px; margin: 0; border: 0; }
+      .grid2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="mast">
+      <p class="eyebrow">Business case｜商業理據</p>
+      <h1>SleekFlow 4-month trial for airport catering hiring WhatsApp</h1>
+      <p class="zh-title">機場餐飲招聘 WhatsApp — SleekFlow 四個月試用商業理據</p>
+      <p class="meta">
+        <span>Audience: People / Ops leadership</span>
+        <span>Prepared from internal discussion recap</span>
+        <span>Status: Draft for review</span>
+      </p>
+      <p class="meta no-print" style="margin-top:8px">
+        Tip: use browser Print → Save as PDF for Outlook attachment.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <strong>Contents｜目錄</strong>
+      <ol>
+        <li><a href="#s1">Executive Summary &amp; Business Context</a></li>
+        <li><a href="#s2">Current System – Key Challenges &amp; Limitations</a></li>
+        <li><a href="#s3">Resource Requirements for Implementation</a></li>
+        <li><a href="#s4">Market &amp; Solution Comparison</a></li>
+        <li><a href="#s5">Key Benefits of the Proposed Solution</a></li>
+        <li><a href="#s6">Outsourced Service Option</a></li>
+        <li><a href="#s7">Security &amp; Compliance</a></li>
+        <li><a href="#s8">Implementation Plan &amp; Timeline</a></li>
+        <li><a href="#s9">Cost-Benefit Analysis</a></li>
+        <li><a href="#s10">Recommendation &amp; Next Steps</a></li>
+        <li><a href="#s11">AOB</a></li>
+      </ol>
+    </nav>
+
+    <section id="s1">
+      <h2><span class="n">1.</span> Executive Summary &amp; Business Context
+        <span class="zh">執行摘要與業務背景</span>
+      </h2>
+      <p>
+        Airport catering hiring runs on a nine-step path from application through day 1.
+        One People / Ops team owns the journey. Most candidate contact today is
+        <strong>manual WhatsApp</strong> on shared or personal phones.
+      </p>
+      <p>
+        The core business problem is <strong>not</strong> application overload. Candidates for
+        junior airport catering roles are scarce. When someone does write in, drop-offs and
+        missed follow-ups are expensive. The most tedious work is repetitive chase:
+        booking, documents, test rebooking, and day-1 morning care.
+      </p>
+      <div class="callout">
+        <strong>Proposal.</strong> Run a <strong>4-month SleekFlow trial</strong> on the full hiring
+        WhatsApp path: apply bot + shared inbox + scheduled Utility templates for reminders
+        and day-1 pings. Interview and verbal offer stay human. At month 4, decide renew /
+        stop with measured effort and Meta spend — not locked into a full year.
+      </div>
+      <p class="soft">
+        Working cost ballpark for 4 months: platform ≈ <strong>6.7k</strong> (from the stated
+        ~20k/year SleekFlow charge, pro-rated) plus a few hundred HKD in Meta Utility fees
+        at likely volume.
+      </p>
+    </section>
+
+    <section id="s2">
+      <h2><span class="n">2.</span> Current System – Key Challenges &amp; Limitations
+        <span class="zh">現行系統 — 主要挑戰與限制</span>
+      </h2>
+      <h3>How it works today</h3>
+      <ol>
+        <li>Apply</li>
+        <li>Screen</li>
+        <li>Interview (human)</li>
+        <li>Docs / ID</li>
+        <li>Airport permit</li>
+        <li>Book authority test</li>
+        <li>Pass test / rebook</li>
+        <li>Verbal offer (human call)</li>
+        <li>Day 1 care</li>
+      </ol>
+      <div class="grid2">
+        <div class="box">
+          <h3>Pain A — Not enough candidates</h3>
+          <ul>
+            <li>Hard to attract junior airport catering people</li>
+            <li>Every inbound lead matters; easy to lose them</li>
+            <li>Past applicants are easy to forget when a new intake opens</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Pain B — Follow-up is tedious</h3>
+          <ul>
+            <li>Same booking / docs / rebook chats repeated by hand</li>
+            <li>Day-1 morning message + “I can’t find the gate”</li>
+            <li>Several people sharing phone chats gets messy; handoff is weak</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Limitations of the current toolset</h3>
+      <ul>
+        <li>No shared candidate stages visible to the whole team</li>
+        <li>Retyping name / phone / role across chats and notes</li>
+        <li>Proactive reminders depend on someone remembering to send them</li>
+        <li>Personal WhatsApp blurs work records, coverage, and access control</li>
+        <li>WhatsApp consumer chat is not built for multi-agent hiring ops</li>
+      </ul>
+    </section>
+
+    <section id="s3">
+      <h2><span class="n">3.</span> Resource Requirements for Implementation
+        <span class="zh">推行所需資源</span>
+      </h2>
+      <table>
+        <thead>
+          <tr><th>Resource</th><th>Need</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>People / Ops owner</td>
+            <td>~0.2–0.4 FTE during setup; lighter thereafter</td>
+            <td>Process owner, template wording, exception handling</td>
+          </tr>
+          <tr>
+            <td>WhatsApp Business number</td>
+            <td>1 dedicated number</td>
+            <td>Connected via SleekFlow (Cloud API / BSP path as quoted)</td>
+          </tr>
+          <tr>
+            <td>SleekFlow seats</td>
+            <td>Team seats for shared inbox</td>
+            <td>Confirm seat count in vendor quote</td>
+          </tr>
+          <tr>
+            <td>Meta Business / template admin</td>
+            <td>Utility templates approved</td>
+            <td>Book, docs chase, test, day-1 morning</td>
+          </tr>
+          <tr>
+            <td>Content / ops assets</td>
+            <td>QR/link, role list, map / gate instructions</td>
+            <td>Reuse existing day-1 care copy where possible</td>
+          </tr>
+          <tr>
+            <td>Budget</td>
+            <td>~6.7k platform / 4 months + Meta usage</td>
+            <td>Confirm final SleekFlow quote before sign</td>
+          </tr>
+          <tr>
+            <td>IT / security review</td>
+            <td>Light review</td>
+            <td>Vendor DPA, access, candidate PII handling</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="soft">
+        Interviewing, verbal offers, airport permit filing, and live rescue calls remain
+        with the existing team — the trial does not outsource those judgements.
+      </p>
+    </section>
+
+    <section id="s4">
+      <h2><span class="n">4.</span> Market &amp; Solution Comparison
+        <span class="zh">市場與方案比較</span>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Fit for our pains</th>
+            <th>Cost shape</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag rec">Proposed</span><br /><strong>SleekFlow 4-month trial</strong><br />Full path: bot + inbox + templates</td>
+            <td>Addresses apply capture, shared inbox, chase, day-1 ping; keeps interview/offer human</td>
+            <td>~6.7k / 4 mo + small Meta</td>
+            <td>Best learning path; short commitment</td>
+          </tr>
+          <tr>
+            <td><span class="tag alt">Alt A</span><br /><strong>WhatsApp Business app</strong><br />Greeting / away / basic auto-reply</td>
+            <td>Helps OOO / first reply only; weak on stages, multi-user chase, scheduled outreach</td>
+            <td>Low platform; limited automation</td>
+            <td>Fallback if trial stops; not enough alone</td>
+          </tr>
+          <tr>
+            <td><span class="tag alt">Alt B</span><br /><strong>Hybrid</strong><br />SleekFlow for apply (steps 1–2); another phone for later outreach</td>
+            <td>Captures inbound data; still manual chase after interview; dual-channel handoff risk</td>
+            <td>Platform + extra people effort</td>
+            <td>Discussed; may cost <em>more</em> effort than full manual</td>
+          </tr>
+          <tr>
+            <td><span class="tag alt">Alt C</span><br /><strong>Status quo</strong><br />Personal / shared WhatsApp only</td>
+            <td>Flexible but messy; no stages; high retype / miss risk</td>
+            <td>Hidden labour cost</td>
+            <td>Baseline; does not fix Pain A/B</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Longer term, the team already aligns that a messaging / AI-assisted hiring path is
+        the <strong>end-game for mass recruitment</strong>. The 4-month trial is how we test
+        that direction with limited lock-in.
+      </p>
+    </section>
+
+    <section id="s5">
+      <h2><span class="n">5.</span> Key Benefits of the Proposed Solution
+        <span class="zh">建議方案的主要效益</span>
+      </h2>
+      <ul>
+        <li><strong>Keep scarce candidates moving</strong> — structured apply capture when they write first; fewer lost leads.</li>
+        <li><strong>Cut retyping</strong> — bot collects name / phone / role into one contact record.</li>
+        <li><strong>Shared inbox + stages</strong> — team handoff without hunting personal chats.</li>
+        <li><strong>Reliable chase</strong> — scheduled reminders for booking, docs, test, day 1.</li>
+        <li><strong>Optional reactivation</strong> — message past applicants when a new intake opens (Utility templates).</li>
+        <li><strong>Human where it matters</strong> — interview and verbal offer stay with People / Ops.</li>
+        <li><strong>Measurable exit</strong> — stop at 4 months if effort / outcomes do not justify cost.</li>
+      </ul>
+      <div class="callout">
+        Success after 4 months means: less retyping, usable shared inbox, reminders without
+        hunting chats, consistent day-1 morning ping, and the team only jumping in for live problems.
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2><span class="n">6.</span> Outsourced Service Option
+        <span class="zh">外判／分流服務選項</span>
+      </h2>
+      <p>
+        During discussion, an “outsourced-style” split was raised: keep automation only where
+        mass data collection is needed, and push later outreach to another channel or phone.
+      </p>
+      <h3>Option considered — dual-channel outreach</h3>
+      <ul>
+        <li>SleekFlow for steps 1–2 (apply / early booking capture)</li>
+        <li>Separate phone number for interview scheduling onward to day 1</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Risk.</strong> The team’s own concern is that this can <em>increase</em> People / Ops
+        effort versus today’s single-thread manual flow: two inboxes, handoff gaps, and
+        duplicated context — while Meta template fees on SleekFlow were never the large cost
+        driver (platform fee dominates).
+      </div>
+      <h3>Position in this business case</h3>
+      <ul>
+        <li><strong>Not recommended as the primary trial design.</strong> Prefer one WhatsApp path on SleekFlow for the full journey, with humans only for interview / offer / live rescue.</li>
+        <li>If leadership insists on limiting vendor scope, treat dual-channel as a <em>contingency</em> after month-1 learnings — not the default.</li>
+        <li>Full recruitment-process outsourcing (agency / BPO owning candidate contact) is a different decision: higher control loss over employer brand and airport-specific day-1 care; out of scope for this 4-month messaging trial.</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2><span class="n">7.</span> Security &amp; Compliance
+        <span class="zh">保安與合規</span>
+      </h2>
+      <p>
+        Hiring chats include candidate personal data (name, phone, and often ID / document
+        images for airport permit). Moving from personal WhatsApp to a Business API inbox
+        is a control improvement if configured properly.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Area</th><th>Current risk</th><th>Trial control</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Access</td>
+            <td>Chats on personal / shared phones</td>
+            <td>Named SleekFlow seats; revoke on leaver</td>
+          </tr>
+          <tr>
+            <td>Audit / handoff</td>
+            <td>Hard to reconstruct history</td>
+            <td>Shared inbox history + contact stages</td>
+          </tr>
+          <tr>
+            <td>Data minimisation</td>
+            <td>Ad-hoc photo chase in chat</td>
+            <td>Template prompts; avoid collecting more than permit process needs</td>
+          </tr>
+          <tr>
+            <td>Retention</td>
+            <td>Unclear on personal devices</td>
+            <td>Agree retention with vendor / IT; export or delete after trial if stopping</td>
+          </tr>
+          <tr>
+            <td>Messaging compliance</td>
+            <td>Ad-hoc outreach</td>
+            <td>Meta-approved Utility templates; respect 24h session rules</td>
+          </tr>
+          <tr>
+            <td>Vendor</td>
+            <td>N/A</td>
+            <td>Review SleekFlow DPA / subprocessors before sign</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="soft">
+        This section is operational guidance, not legal advice. Confirm against company
+        privacy / PDPO process and any airport authority document-handling rules before go-live.
+      </p>
+    </section>
+
+    <section id="s8">
+      <h2><span class="n">8.</span> Implementation Plan &amp; Timeline
+        <span class="zh">推行計劃與時間表</span>
+      </h2>
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Timing</th><th>Activities</th><th>Exit check</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>0. Decide</strong></td>
+            <td>Week 0</td>
+            <td>Approve 4-month trial budget; confirm SleekFlow quote; security/DPA light review</td>
+            <td>Signed short contract (1–4 months as offered)</td>
+          </tr>
+          <tr>
+            <td><strong>1. Connect</strong></td>
+            <td>Month 1</td>
+            <td>Connect WhatsApp number; seats; shared inbox; apply bot + QR/link; contact stages</td>
+            <td>First live apply via bot</td>
+          </tr>
+          <tr>
+            <td><strong>2. Chase templates</strong></td>
+            <td>Month 1–2</td>
+            <td>Submit/approve Utility templates: book, docs, test status/rebook, day-1 morning</td>
+            <td>Templates approved &amp; used on real candidates</td>
+          </tr>
+          <tr>
+            <td><strong>3. Operate</strong></td>
+            <td>Month 2–3</td>
+            <td>Run full path; track Meta spend monthly; refine wording; optional past-applicant outreach</td>
+            <td>Stable weekly operating rhythm</td>
+          </tr>
+          <tr>
+            <td><strong>4. Review</strong></td>
+            <td>Month 4</td>
+            <td>Compare effort, drop-offs, day-1 issues, cost vs baseline; decide renew / stop / hybrid</td>
+            <td>Written go / no-go</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        If the trial does not pay off: stop at 4 months and fall back to WhatsApp Business
+        greeting / away messages — <strong>not locked into a year</strong>.
+      </p>
+    </section>
+
+    <section id="s9">
+      <h2><span class="n">9.</span> Cost-Benefit Analysis
+        <span class="zh">成本效益分析</span>
+      </h2>
+      <h3>Costs (4-month ballpark)</h3>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Assumption</th><th>Estimate</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SleekFlow platform</td>
+            <td>~20k / year (figure provided in discussion) → × 4/12</td>
+            <td><strong>~6.7k</strong></td>
+          </tr>
+          <tr>
+            <td>Meta Utility templates</td>
+            <td>~US$0.026 / delivered (HK ballpark); e.g. 40 people × ~6 outreach × 4 months ≈ 960 msgs</td>
+            <td>~US$25 (~HK$200)</td>
+          </tr>
+          <tr>
+            <td>Higher-volume stress case</td>
+            <td>100 × 8 × 4 ≈ 3,200 msgs</td>
+            <td>~US$83 (~HK$650)</td>
+          </tr>
+          <tr>
+            <td>Internal setup time</td>
+            <td>Owner + light IT/security</td>
+            <td>Mostly front-loaded in month 1</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="soft">
+        Platform ~20k/yr came from the internal discussion note on SleekFlow’s annual charge.
+        6.7k = 20k × 4 ÷ 12. Meta unit rate is a public HK Utility ballpark; message counts
+        are illustrative. Confirm final quote and Meta invoice in onboarding.
+      </p>
+      <h3>Benefits (qualitative → to be measured in trial)</h3>
+      <ul>
+        <li>Labour time saved on retyping and reminder hunting</li>
+        <li>Fewer dropped leads between apply and interview / day 1</li>
+        <li>Better coverage when more than one teammate handles hiring</li>
+        <li>Cleaner operating data to decide whether annual spend (~20k) is justified</li>
+      </ul>
+      <div class="callout">
+        <strong>Working view.</strong> At likely volume, Meta fees are small next to the platform
+        fee. The real question is whether time saved and fewer drop-offs justify ~6.7k for
+        four months — answered by the trial, not by speculation.
+      </div>
+    </section>
+
+    <section id="s10">
+      <h2><span class="n">10.</span> Recommendation &amp; Next Steps
+        <span class="zh">建議與下一步</span>
+      </h2>
+      <p>
+        <span class="tag rec">Recommend</span>
+        Proceed with a <strong>4-month SleekFlow trial on the full hiring WhatsApp path</strong>
+        (apply bot, shared inbox, chase + day-1 templates). Keep interview and verbal offer human.
+        Do <strong>not</strong> default to the dual-phone hybrid for the trial.
+      </p>
+      <h3>Next steps</h3>
+      <ol>
+        <li>Confirm final SleekFlow 1–4 month quote and seat count.</li>
+        <li>Light security / DPA review; name a People / Ops trial owner.</li>
+        <li>Connect number; build apply bot + stages; submit Utility templates.</li>
+        <li>Operate for four months; track Meta spend and a short effort / drop-off log.</li>
+        <li>Month-4 decision meeting: renew, stop (WA Business fallback), or redesign (including hybrid only if evidence supports it).</li>
+      </ol>
+    </section>
+
+    <section id="s11">
+      <h2><span class="n">11.</span> AOB
+        <span class="zh">其他事項</span>
+      </h2>
+      <ul>
+        <li><strong>Currency / unit of “6.7k” / “20k”.</strong> Treat as the same unit used in the verbal SleekFlow quote discussion; confirm on the formal quotation (HKD vs other).</li>
+        <li><strong>Template language.</strong> Candidate-facing copy should be bilingual (EN / 繁中) where the workforce needs it.</li>
+        <li><strong>Supporting materials already prepared.</strong> Bilingual HTML trial deck and PPTX export for leadership walkthrough / Outlook share (no need to share the hosted app URL).</li>
+        <li><strong>Open questions for vendor.</strong> Exact short-contract terms, seat pricing, sandbox, export-on-exit, and support SLA during the trial.</li>
+        <li><strong>Open questions for ops.</strong> Who owns after-hours day-1 exceptions; whether past-applicant outreach is in scope for month 1 or later.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      Document: hiring-deck/business-case.html · Companion deck: hiring-deck/index.html ·
+      PPTX: hiring-deck/SleekFlow-4month-trial-deck.pptx · Print to PDF for email distribution.
+    </footer>
+  </article>
+</body>
+</html>
