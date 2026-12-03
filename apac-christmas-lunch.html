@@ -5250,8 +5250,11 @@
         if (listEl) {
           listEl.classList.remove('hidden');
           listEl.innerHTML = names.map((n, i) =>
-            `<div class="py-2 px-3 rounded-xl bg-red-50 border border-red-200 text-slate-900 font-black text-sm">${i + 1}. ${escapeHTML(n)}</div>`
+            `<div class="py-2 px-3 rounded-xl bg-red-50 border border-red-200 text-slate-900 font-black text-sm flex items-center justify-between gap-2"><span>${i + 1}. ${escapeHTML(n)}</span><button type="button" data-absent-idx="${i}" class="shrink-0 px-2 py-1 rounded-lg bg-[#23486A] text-white text-[10px] font-black cursor-pointer">Not here</button></div>`
           ).join('');
+          listEl.querySelectorAll('[data-absent-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => redrawAbsentWinner(names[Number(btn.getAttribute('data-absent-idx'))]));
+          });
         }
       } else {
         nameEl.classList.remove('hidden');
@@ -5308,7 +5311,12 @@
           : 'fa-solid fa-trophy text-3xl animate-bounce';
       }
       const redrawBtn = document.getElementById('modalRedrawBtn');
-      if (redrawBtn) redrawBtn.classList.toggle('hidden', !!opts.hideRedraw);
+      if (redrawBtn) {
+        redrawBtn.classList.toggle('hidden', !!opts.hideRedraw);
+        redrawBtn.innerHTML = names.length > 1
+          ? '<i class="fa-solid fa-user-xmark"></i> Tap who is absent'
+          : '<i class="fa-solid fa-user-xmark"></i> Re-draw · not present';
+      }
       modal.classList.toggle('winner-modal-mega', intensity >= 3);
       modal.classList.remove('opacity-0', 'pointer-events-none');
       const card = modal.querySelector('.festive-card');
@@ -5319,7 +5327,7 @@
       // Batch/prize reveal stays until Continue — unlock controls immediately
       setModalControlsLocked(false);
       const hint = document.getElementById('modalHoldHint');
-      if (hint) hint.textContent = 'Tap Continue when ready';
+      if (hint) hint.textContent = names.length > 1 ? 'Not here cancels only that person, then this prize is drawn again' : 'Not present? Re-draw cancels them and spins this prize again';
       return new Promise((resolve) => {
         resolveWinnerModalWait();
         winnerModalResolver = resolve;
@@ -6795,72 +6803,98 @@
       return winnerName;
     }
 
-    function voidDrawForAbsentRedraw() {
-      const ctx = lastDrawModalContext;
-      if (!ctx || !ctx.names?.length) {
-        showToast('Nothing to re-draw', 'error');
-        return false;
-      }
-      const nameSet = new Set(ctx.names);
+    function sameDrawName(a, b) {
+      return String(a || '').trim() === String(b || '').trim();
+    }
+
+    function revokeOneAbsentWinner(name, ctx) {
+      const giftIndex = ctx.giftIndex != null ? ctx.giftIndex : christmasBatchIndex;
+      const rankIndex = ctx.rankIndex;
       if (ctx.phase === 2) {
-        winnersPhase2 = winnersPhase2.filter(w => !nameSet.has(w.name));
-        if (ctx.rankIndex != null) {
-          // Restore the voided rank as next-to-draw (#6→#1)
-          grandPrizeIndex = Math.max(grandPrizeIndex, ctx.rankIndex);
-        } else if (!winnersPhase2.length) {
-          grandPrizeIndex = GRAND_PRIZES.length - 1;
-        }
+        winnersPhase2 = winnersPhase2.filter(w => !(sameDrawName(w.name, name) && (rankIndex == null || w.rankIndex === rankIndex)));
+        if (rankIndex != null) grandPrizeIndex = Math.max(grandPrizeIndex, rankIndex);
+        else if (!winnersPhase2.length) grandPrizeIndex = GRAND_PRIZES.length - 1;
       } else {
-        const giftIndex = ctx.giftIndex != null ? ctx.giftIndex : christmasBatchIndex;
-        winnersPhase1 = winnersPhase1.filter(w => !(nameSet.has(w.name) && (ctx.giftIndex == null || w.giftIndex === giftIndex)));
+        winnersPhase1 = winnersPhase1.filter(w => !(sameDrawName(w.name, name) && (ctx.giftIndex == null || w.giftIndex === giftIndex)));
         if (giftIndex != null) christmasBatchIndex = Math.min(christmasBatchIndex, giftIndex);
       }
-      // Mark absent and keep them off the wheel for later draws too
-      const absentSet = new Set(absentNames || []);
-      ctx.names.forEach(n => absentSet.add(n));
+      const absentSet = new Set((absentNames || []).map(n => String(n).trim()));
+      absentSet.add(String(name).trim());
       absentNames = [...absentSet];
-      items = items.filter(n => !nameSet.has(n));
+      items = items.filter(n => !sameDrawName(n, name));
+      masterRoster = masterRoster.filter(n => !sameDrawName(n, name));
       syncInputFromItems();
-      winners = drawPhase === 2 ? winnersPhase2 : winnersPhase1;
+      winners = ctx.phase === 2 ? winnersPhase2 : winnersPhase1;
       updateBatchLabels();
       updateWinnersListUI();
       syncPrizeWinnersGrid1();
       syncPrizeWinnersGrid2();
       drawWheel();
       updateSharedPoolHud();
-      lastDrawModalContext = null;
-      return true;
     }
 
-    async function redrawAbsentWinner() {
+    async function resumeDrawAfterRevoke(ctx) {
+      await sleep(650);
+      if (ctx.phase === 2) {
+        if (drawPhase !== 2) setDrawPhase(2, { silent: true });
+        if (items.length === 0) { showToast('No names left to re-draw', 'error'); return; }
+        await spinWheel();
+        return;
+      }
+      if (drawPhase !== 1) setDrawPhase(1, { silent: true });
+      const giftIndex = ctx.giftIndex != null ? ctx.giftIndex : christmasBatchIndex;
+      christmasBatchIndex = giftIndex;
+      updateBatchLabels();
+      const gift = CHRISTMAS_BATCHES[giftIndex];
+      if (!gift) { showToast('Prize is no longer open', 'error'); return; }
+      const already = winnersPhase1.filter(w => w.giftIndex === giftIndex).length;
+      if (already >= gift.qty) { showToast('This prize is already filled'); return; }
+      if (items.length === 0) { showToast('No names left to re-draw', 'error'); return; }
+      const name = await spinWheel({
+        batchMode: true,
+        skipModal: true,
+        intensity: 1,
+        meta: { giftIndex, advance: already + 1 >= gift.qty }
+      });
+      if (!name) return;
+      celebrateWin(2);
+      const prizeName = christmasGiftNames[giftIndex] || gift.name;
+      await showWinnerModal(name, {
+        names: [name],
+        label: prizeName,
+        photo: christmasGiftPhotos[giftIndex] || DEFAULT_CHRISTMAS_GIFT_PHOTOS[giftIndex] || '',
+        showPhoto: true,
+        waitUntilContinue: true,
+        intensity: 2,
+        entry: { giftIndex, prizeName }
+      });
+    }
+
+    async function redrawAbsentWinner(onlyName) {
       if (isSpinning || isBatchRunning) {
         showToast('Wait for the current spin to finish', 'error');
         return;
       }
       const ctx = lastDrawModalContext;
-      if (!ctx) {
+      if (!ctx || !ctx.names?.length) {
         showToast('No winner to re-draw', 'error');
         return;
       }
-      const names = ctx.names.slice();
-      const phase = ctx.phase;
-      const giftIndex = ctx.giftIndex;
-      if (!voidDrawForAbsentRedraw()) return;
-      hideWinnerModal();
-      showToast(`${names.length === 1 ? names[0] : names.length + ' winners'} absent — drawing again`, 'error');
-      await sleep(350);
-      if (phase === 2) {
-        if (items.length === 0) {
-          showToast('No names left to re-draw', 'error');
-          return;
-        }
-        await spinWheel();
-      } else {
-        // Restore batch pointer then fill remaining slots for that gift
-        if (giftIndex != null) christmasBatchIndex = giftIndex;
-        updateBatchLabels();
-        await runBatchDraw();
+      let name = onlyName;
+      if (!name) {
+        if (ctx.names.length === 1) name = ctx.names[0];
+        else { showToast('Tap the person who is not here', 'error'); return; }
       }
+      const saved = {
+        phase: ctx.phase,
+        giftIndex: ctx.giftIndex,
+        rankIndex: ctx.rankIndex
+      };
+      revokeOneAbsentWinner(name, saved);
+      lastDrawModalContext = null;
+      hideWinnerModal();
+      showToast(`${name} cancelled — name removed, drawing again`);
+      await resumeDrawAfterRevoke(saved);
     }
 
     function recordWinner(name, meta = {}) {
