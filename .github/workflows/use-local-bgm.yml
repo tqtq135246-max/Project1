@@ -1,0 +1,56 @@
+name: use-local-bgm
+on:
+  push:
+    branches: [cursor/apac-christmas-lunch-presentation-0a48]
+    paths:
+      - .github/workflows/use-local-bgm.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prefer repo MP3s over YouTube
+        run: |
+          python3 - << 'PY'
+          from pathlib import Path
+          p = Path("apac-christmas-lunch.html")
+          t = p.read_text(encoding="utf-8")
+          old = "let forceLocalBgm = false; // top-left bulb: off = Local MP3, on = YouTube"
+          new = "let forceLocalBgm = true; // /audio MP3s by default so YouTube ads never load. Bulb still switches to YouTube."
+          if old not in t and "let forceLocalBgm = true;" not in t:
+              raise SystemExit("forceLocalBgm line not found")
+          t = t.replace(old, new, 1)
+          t = t.replace(
+              'id="bgmSourceSwitch" data-mode="youtube"',
+              'id="bgmSourceSwitch" data-mode="local"',
+              1,
+          )
+          t = t.replace(
+              '<span class="bgm-source-tip" id="bgmSourceTip">YouTube</span>',
+              '<span class="bgm-source-tip" id="bgmSourceTip">Local MP3</span>',
+              1,
+          )
+          t = t.replace(
+              "// Prefer YouTube whenever a video id is set (including saved file:// HTML).\n      // Local MP3 only when the presenter flips the bulb, or when there is no youtubeId.\n      const useLocal = forceLocalBgm || !ytId;",
+              "// MP3s in /audio have no ads. YouTube only if the presenter flips the bulb.\n      const useLocal = forceLocalBgm || !ytId;",
+              1,
+          )
+          if "let forceLocalBgm = true;" not in t:
+              raise SystemExit("default was not switched")
+          if "customBellDataUrl" not in t and "Bell.mp3" not in t and "schoolBell" not in t:
+              raise SystemExit("school bell missing")
+          p.write_text(t, encoding="utf-8")
+          print("patched", p.stat().st_size)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apac-christmas-lunch.html
+          if git diff --cached --quiet; then
+            echo "already using local MP3s"
+          else
+            git commit -m "Play saved MP3s instead of YouTube so ads do not pop"
+            git push origin HEAD:cursor/apac-christmas-lunch-presentation-0a48
+          fi
