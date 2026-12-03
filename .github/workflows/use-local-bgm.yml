@@ -1,0 +1,49 @@
+name: use-local-bgm
+on:
+  push:
+    branches: [cursor/apac-christmas-lunch-presentation-0a48]
+    paths:
+      - .github/workflows/use-local-bgm.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove phase music buttons
+        run: |
+          python3 - << 'PY'
+          from pathlib import Path
+          p = Path("apac-christmas-lunch.html")
+          lines = p.read_text(encoding="utf-8").splitlines(True)
+          kept = []
+          removed = 0
+          for line in lines:
+              drop = (
+                  'id="bgmPhaseSelect"' in line
+                  or '>Phase MP3<' in line
+                  or 'onclick="promptPhaseYouTube()"' in line
+              )
+              if drop:
+                  removed += 1
+                  continue
+              kept.append(line)
+          if removed != 3:
+              raise SystemExit(f"expected to remove 3 controls, removed {removed}")
+          text = "".join(kept)
+          if 'id="bgmPhaseSelect"' in text or '>Phase MP3<' in text or 'onclick="promptPhaseYouTube()"' in text:
+              raise SystemExit("controls still present")
+          p.write_text(text, encoding="utf-8")
+          print("removed controls", p.stat().st_size)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apac-christmas-lunch.html
+          if git diff --cached --quiet; then
+            echo "buttons already gone"
+          else
+            git commit -m "Remove the Opening, Phase MP3, and YouTube buttons"
+            git push origin HEAD:cursor/apac-christmas-lunch-presentation-0a48
+          fi
