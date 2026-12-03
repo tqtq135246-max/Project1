@@ -12,38 +12,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Remove phase music buttons
+      - name: Use the small YouTube player
         run: |
           python3 - << 'PY'
           from pathlib import Path
           p = Path("apac-christmas-lunch.html")
-          lines = p.read_text(encoding="utf-8").splitlines(True)
-          kept = []
-          removed = 0
-          for line in lines:
-              drop = (
-                  'id="bgmPhaseSelect"' in line
-                  or '>Phase MP3<' in line
-                  or 'onclick="promptPhaseYouTube()"' in line
-              )
-              if drop:
-                  removed += 1
-                  continue
-              kept.append(line)
-          if removed != 3:
-              raise SystemExit(f"expected to remove 3 controls, removed {removed}")
-          text = "".join(kept)
-          if 'id="bgmPhaseSelect"' in text or '>Phase MP3<' in text or 'onclick="promptPhaseYouTube()"' in text:
-              raise SystemExit("controls still present")
-          p.write_text(text, encoding="utf-8")
-          print("removed controls", p.stat().st_size)
+          t = p.read_text(encoding="utf-8")
+          old = "let forceLocalBgm = true; // /audio MP3s by default so YouTube ads never load. Bulb still switches to YouTube."
+          new = "let forceLocalBgm = false; // YouTube in the small embed. Bulb still switches to local MP3."
+          if old not in t and "let forceLocalBgm = false;" not in t:
+              raise SystemExit("forceLocalBgm line not found")
+          t = t.replace(old, new, 1)
+          t = t.replace('id="bgmSourceSwitch" data-mode="local"', 'id="bgmSourceSwitch" data-mode="youtube"', 1)
+          t = t.replace(
+              '<span class="bgm-source-tip" id="bgmSourceTip">Local MP3</span>',
+              '<span class="bgm-source-tip" id="bgmSourceTip">YouTube</span>',
+              1,
+          )
+          t = t.replace(
+              "// MP3s in /audio have no ads. YouTube only if the presenter flips the bulb.\n      const useLocal = forceLocalBgm || !ytId;",
+              "// YouTube embed in the small player whenever a video id is set.\n      const useLocal = forceLocalBgm || !ytId;",
+              1,
+          )
+          if "let forceLocalBgm = false;" not in t:
+              raise SystemExit("did not switch to YouTube")
+          if 'height: 84px' not in t:
+              raise SystemExit("small player missing")
+          p.write_text(t, encoding="utf-8")
+          print("patched", p.stat().st_size)
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add apac-christmas-lunch.html
           if git diff --cached --quiet; then
-            echo "buttons already gone"
+            echo "already on YouTube"
           else
-            git commit -m "Remove the Opening, Phase MP3, and YouTube buttons"
+            git commit -m "Play YouTube music in the small embed player"
             git push origin HEAD:cursor/apac-christmas-lunch-presentation-0a48
           fi
