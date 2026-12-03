@@ -1383,10 +1383,10 @@
       max-width: min(92vw, 40rem);
     }
     #modalPrizePhoto.modal-prize-voucher {
-      width: min(100%, 34rem);
+      width: min(100%, 36rem);
       height: auto;
       aspect-ratio: 4 / 3;
-      max-height: min(42vh, 22rem);
+      max-height: min(52vh, 26rem);
     }
     #modalPrizePhoto.modal-prize-voucher img {
       object-fit: contain !important;
@@ -3965,7 +3965,7 @@
         Shared class pool — Christmas gift winners stay out · advance to spin
       </p>
       <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-4 max-w-3xl mx-auto leading-relaxed">
-        6th Garmin · 5th &amp; 4th HKDL tickets · 3rd Kobo Clara · 2nd PowerShot V10 · 1st iPhone 17e
+        6th Garmin · 5th &amp; 4th HKDL tickets · 3rd Kobo Clara Colour · 2nd PowerShot V10 · 1st iPhone 17e
       </p>
     </div>
   </section>
@@ -3985,7 +3985,7 @@
           </h1>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <span id="grandPoolHint" class="px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-xs font-black">Shared pool · no re-draws</span>
+          <span id="grandPoolHint" class="px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-xs font-black">Shared pool · absent re-draw OK</span>
         </div>
       </div>
 
@@ -4152,7 +4152,7 @@
       <p id="modalCongratsText" class="text-xs text-slate-500 font-semibold mb-4">🎄 Congratulations!</p>
       <p id="modalHoldHint" class="text-[10px] font-bold text-slate-400 mb-4">Tap Continue when ready</p>
       <div id="modalActionRow" class="flex flex-col sm:flex-row gap-2.5 opacity-40 pointer-events-none transition-opacity">
-        <button type="button" id="modalSpinAgainBtn" class="flex-1 py-3 px-4 rounded-xl bg-[#23486A] hover:bg-[#1a3650] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer"><i class="fa-solid fa-rotate-right"></i> Spin Again</button>
+        <button type="button" id="modalRedrawBtn" class="flex-1 py-3 px-4 rounded-xl bg-[#23486A] hover:bg-[#1a3650] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer" title="Void this win and draw again — use when the winner is not present"><i class="fa-solid fa-user-xmark"></i> Re-draw · absent</button>
         <button type="button" id="modalContinueBtn" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#C8372D] to-[#DC2626] hover:from-[#b91c1c] hover:to-[#C8372D] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg cursor-pointer"><i class="fa-solid fa-check"></i> Continue</button>
       </div>
       <button type="button" id="closeModalBtn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 p-2 rounded-lg cursor-pointer opacity-40 pointer-events-none"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -4181,22 +4181,10 @@
           <span id="bgmLabel" class="max-w-[110px] sm:max-w-[150px] truncate">Opening</span>
         </button>
 
-        <select id="bgmPhaseSelect" class="bg-slate-800 text-white font-bold rounded-xl px-2 py-1.5 border border-slate-600 focus:outline-none max-w-[130px] cursor-pointer" title="BGM phase for upload"></select>
-        <button type="button" onclick="document.getElementById('bgmFileInput').click()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold flex items-center gap-1 transition cursor-pointer" title="Upload BGM for selected phase"><i class="fa-solid fa-folder-open"></i><span class="hidden lg:inline">Phase MP3</span></button>
-        <button type="button" onclick="promptPhaseYouTube()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 font-bold flex items-center gap-1 transition cursor-pointer" title="Set YouTube URL as BGM for selected phase"><i class="fa-brands fa-youtube"></i><span class="hidden lg:inline">YouTube</span></button>
-        <button type="button" onclick="document.getElementById('schoolBellFileInput').click()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold flex items-center gap-1 transition cursor-pointer" title="Upload Bell Sound"><i class="fa-solid fa-bell"></i><span id="bellMp3Label" class="hidden xl:inline max-w-[80px] truncate">Bell</span></button>
         <button type="button" onclick="document.getElementById('logoFileInput').click()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold flex items-center gap-1 transition cursor-pointer" title="Upload company logo"><i class="fa-solid fa-image"></i><span class="hidden md:inline">Logo</span></button>
 
         <input type="range" id="bgmVolumeSlider" min="0" max="1" step="0.05" value="0.4" oninput="setBGMVolume(this.value)" class="w-12 sm:w-16 accent-[#C8372D] cursor-pointer hidden lg:block" title="Background BGM volume" />
 
-        <div class="h-5 w-px bg-slate-700 mx-0.5"></div>
-        <button type="button" onclick="document.getElementById('bestDressedWinnerFileInput').click()" class="px-2.5 py-1.5 rounded-xl bg-amber-700/90 hover:bg-amber-600 text-amber-50 font-bold flex items-center gap-1 transition cursor-pointer border border-amber-300/40" title="Upload Best Dressed winner JSON (prepare offline, load anytime)">
-          <i class="fa-solid fa-user-group"></i><span class="hidden lg:inline">Best Dressed</span>
-        </button>
-        <span id="bestDressedLoadStatus" class="hidden xl:inline max-w-[140px] truncate text-[10px] font-bold text-amber-200/80" title="Loaded Best Dressed winner">Not loaded</span>
-
-        <div class="h-5 w-px bg-slate-700 mx-0.5"></div>
-        <button type="button" onclick="saveCustomizedHTML()" class="px-2.5 py-1.5 rounded-xl bg-[#23486A] hover:bg-[#1a3650] text-white font-bold flex items-center gap-1.5 transition cursor-pointer border border-sky-400/30" title="Save HTML"><i class="fa-solid fa-floppy-disk text-amber-300"></i><span class="hidden sm:inline">Save HTML</span></button>
         <button type="button" onclick="togglePresentationFullscreen()" class="p-2 rounded-xl bg-[#C8372D] hover:bg-[#b91c1c] text-white transition shadow cursor-pointer" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
       </div>
     </div>
@@ -4270,28 +4258,41 @@
     const SLIDE_SOCK_GUESS = 16; // after grand prize draw
     const SLIDE_GROUP = 17;
     const SOCK_GUESS_COUNT = 3;
-    const CHRISTMAS_SLOTS = 14; // 3+3+4+3+1
+    const CHRISTMAS_SLOTS = 19; // 3+3+4+4+3+1+1
     const GRAND_SLOTS = 6;
     let winnerModalHoldTimer = null;
     let winnerModalResolver = null;
+    let lastDrawModalContext = null; // { phase, names, giftIndex?, rankIndex? }
+    let absentNames = []; // #SAVE:absentNames — voided as not present; stay off the wheel
     const WINNER_HOLD_MS = 2500;
     const BATCH_HOLD_MS = 2200;
 
     const CHRISTMAS_BATCHES = [
-      { id: 'giftA', qty: 3, name: 'Christmas Gift A', color: '#C8372D' },
-      { id: 'giftB', qty: 3, name: 'Christmas Gift B', color: '#1E6B3B' },
-      { id: 'giftC', qty: 4, name: 'Christmas Gift C', color: '#23486A' },
-      { id: 'giftD', qty: 3, name: 'Christmas Gift D', color: '#D97724' },
-      { id: 'giftE', qty: 1, name: 'Christmas Gift E', color: '#991B1B' }
+      { id: 'giftA', qty: 3, name: "City'super · HKD 200", color: '#C8372D', short: "City'super $200" },
+      { id: 'giftB', qty: 3, name: 'Starbucks · HKD 300', color: '#1E6B3B', short: 'Starbucks $300' },
+      { id: 'giftC', qty: 4, name: 'Kyra Lounge · for 2', color: '#7C3AED', short: 'Kyra Lounge' },
+      { id: 'giftD', qty: 4, name: 'Wellcome · HKD 500', color: '#23486A', short: 'Wellcome $500' },
+      { id: 'giftE', qty: 3, name: 'Watsons · HKD 800', color: '#D97724', short: 'Watsons $800' },
+      { id: 'giftF', qty: 1, name: 'YAMM buffet for 2', color: '#991B1B', short: 'YAMM buffet' },
+      { id: 'giftG', qty: 1, name: 'Ritual Premium Advent Calendar', color: '#14532D', short: 'Ritual calendar' }
     ];
     const GRAND_PRIZES = [
       { id: 'gp1', rank: 1, name: '1st · iPhone 17e 256GB', color: '#C8372D', short: 'iPhone 17e' },
       { id: 'gp2', rank: 2, name: '2nd · Canon PowerShot V10', color: '#D97724', short: 'PowerShot V10' },
-      { id: 'gp3', rank: 3, name: '3rd · Kobo Clara Colour', color: '#1E6B3B', short: 'Kobo Clara' },
+      { id: 'gp3', rank: 3, name: '3rd · Rakuten Kobo Clara Colour', color: '#1E6B3B', short: 'Kobo Clara' },
       { id: 'gp4', rank: 4, name: '4th · HK Disneyland ×2', color: '#23486A', short: 'HKDL tickets' },
       { id: 'gp5', rank: 5, name: '5th · HK Disneyland ×2', color: '#991B1B', short: 'HKDL tickets' },
       { id: 'gp6', rank: 6, name: '6th · Garmin Forerunner 165', color: '#14532D', short: 'Garmin 165' }
     ];
+    const DEFAULT_CHRISTMAS_GIFT_PHOTOS = {
+      0: 'media/christmas-gifts/voucher-a.jpg',
+      1: 'media/christmas-gifts/voucher-b.jpg',
+      2: 'media/christmas-gifts/voucher-c.jpg',
+      3: 'media/christmas-gifts/voucher-d.jpg',
+      4: 'media/christmas-gifts/voucher-e.jpg',
+      5: 'media/christmas-gifts/voucher-f.jpg',
+      6: 'media/christmas-gifts/voucher-g.jpg'
+    };
     const DEFAULT_GRAND_PRIZE_PHOTOS = {
       0: 'media/grand-prizes/voucher-1st.jpg',
       1: 'media/grand-prizes/voucher-2nd.jpg',
@@ -4308,7 +4309,7 @@
       4: 'media/grand-prizes/announce-5th.jpg',
       5: 'media/grand-prizes/announce-6th.jpg'
     };
-    let christmasGiftPhotos = {}; // #SAVE:christmasGiftPhotos
+    let christmasGiftPhotos = { ...DEFAULT_CHRISTMAS_GIFT_PHOTOS }; // #SAVE:christmasGiftPhotos
     let grandPrizePhotos = { ...DEFAULT_GRAND_PRIZE_PHOTOS }; // #SAVE:grandPrizePhotos
     let christmasGiftNames = CHRISTMAS_BATCHES.map(g => g.name); // #SAVE:christmasGiftNames
     let grandPrizeNames = GRAND_PRIZES.map(g => g.name); // #SAVE:grandPrizeNames
@@ -4333,8 +4334,10 @@
 
     function sharedPoolRemaining(source, opts = {}) {
       // Default: Christmas winners blocked (Grand eligibility). Optionally also block Grand winners.
+      // Absent/revoked names stay off the wheel for the rest of the session.
       const blocked = opts.excludeGrand ? allDrawnNames() : christmasWinnerNames();
-      const list = (source && source.length ? source : masterRoster).filter(n => !blocked.has(n));
+      const absent = new Set((absentNames || []).map(n => String(n).trim()));
+      const list = (source && source.length ? source : masterRoster).filter(n => !blocked.has(n) && !absent.has(String(n).trim()));
       return list;
     }
 
@@ -4483,7 +4486,7 @@
           : 'px-3 py-1 rounded-xl bg-[#D97724] text-white font-black text-xs uppercase tracking-wider shadow';
       }
       if (hint) {
-        hint.textContent = drawPhase === 1 ? 'Christmas · shared pool' : 'Grand · shared pool (no re-draws)';
+        hint.textContent = drawPhase === 1 ? 'Christmas · shared pool' : 'Grand · shared pool (absent re-draw OK)';
         hint.className = drawPhase === 1
           ? 'px-3 py-1.5 rounded-xl bg-white border-2 border-slate-200 text-slate-700 text-xs font-black'
           : 'px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-xs font-black';
@@ -4656,8 +4659,16 @@
           || DEFAULT_GRAND_PRIZE_PHOTOS[entry.rankIndex]
           || '';
       }
-      if (entry.giftIndex != null) return christmasGiftPhotos[entry.giftIndex] || '';
+      if (entry.giftIndex != null) {
+        return christmasGiftPhotos[entry.giftIndex]
+          || DEFAULT_CHRISTMAS_GIFT_PHOTOS[entry.giftIndex]
+          || '';
+      }
       return '';
+    }
+
+    function sameDrawName(a, b) {
+      return String(a || '').trim() === String(b || '').trim();
     }
 
     function setModalControlsLocked(locked) {
@@ -5013,7 +5024,7 @@
       }).join('');
       CHRISTMAS_BATCHES.forEach((_, idx) => {
         const el = document.getElementById(`phase1PhotoBox${idx}`);
-        const photo = christmasGiftPhotos[idx];
+        const photo = christmasGiftPhotos[idx] || DEFAULT_CHRISTMAS_GIFT_PHOTOS[idx];
         if (photo) setElementImage(el, photo, `Gift ${idx + 1}`);
         else setPrizePhotoPlaceholder(el, { iconClass: 'fa-solid fa-camera text-xl mb-1', label: 'Pin a photo' });
       });
@@ -5074,13 +5085,23 @@
       const showPhoto = opts.showPhoto !== false;
       const waitUntilContinue = opts.waitUntilContinue !== false;
       const last = opts.entry || (drawPhase === 2 ? winnersPhase2 : winnersPhase1).slice(-1)[0];
+      lastDrawModalContext = {
+        phase: drawPhase,
+        names: names.slice(),
+        giftIndex: last?.giftIndex != null ? last.giftIndex : (opts.entry?.giftIndex ?? null),
+        rankIndex: last?.rankIndex != null ? last.rankIndex : (opts.entry?.rankIndex ?? null),
+        batch: names.length > 1
+      };
       if (names.length > 1) {
         nameEl.classList.add('hidden');
         if (listEl) {
           listEl.classList.remove('hidden');
           listEl.innerHTML = names.map((n, i) =>
-            `<div class="py-2 px-3 rounded-xl bg-red-50 border border-red-200 text-slate-900 font-black text-sm">${i + 1}. ${escapeHTML(n)}</div>`
+            `<div class="py-2 px-3 rounded-xl bg-red-50 border border-red-200 text-slate-900 font-black text-sm flex items-center justify-between gap-2"><span>${i + 1}. ${escapeHTML(n)}</span><button type="button" data-absent-idx="${i}" class="shrink-0 px-2 py-1 rounded-lg bg-[#23486A] text-white text-[10px] font-black cursor-pointer">Not here</button></div>`
           ).join('');
+          listEl.querySelectorAll('[data-absent-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => redrawAbsentWinner(names[Number(btn.getAttribute('data-absent-idx'))]));
+          });
         }
       } else {
         nameEl.classList.remove('hidden');
@@ -5092,17 +5113,20 @@
       }
       if (photoEl) {
         photoEl.classList.toggle('hidden', !showPhoto);
-        const isGrandVoucher = showPhoto && last && last.rankIndex != null;
-        photoEl.classList.toggle('modal-prize-voucher', !!isGrandVoucher);
-        modal.classList.toggle('winner-modal-voucher', !!isGrandVoucher);
+        const isVoucherCard = showPhoto && last && (last.rankIndex != null || last.giftIndex != null);
+        photoEl.classList.toggle('modal-prize-voucher', !!isVoucherCard);
+        modal.classList.toggle('winner-modal-voucher', !!isVoucherCard);
         if (showPhoto) {
-          const photo = opts.photo || getPrizePhotoForWinner(last);
+          const photo = opts.photo
+            || getPrizePhotoForWinner(last)
+            || (last?.giftIndex != null ? DEFAULT_CHRISTMAS_GIFT_PHOTOS[last.giftIndex] : '')
+            || '';
           if (photo) {
             setElementImage(
               photoEl,
               photo,
-              isGrandVoucher ? 'Gift voucher' : 'Prize',
-              isGrandVoucher ? 'w-full h-full object-contain' : 'w-full h-full object-cover'
+              isVoucherCard ? 'Gift voucher' : 'Prize',
+              isVoucherCard ? 'w-full h-full object-contain' : 'w-full h-full object-cover'
             );
             photoEl.classList.remove('border-dashed');
             photoEl.classList.add('border-solid', 'border-[#C8372D]');
@@ -5133,8 +5157,13 @@
           ? 'fa-solid fa-crown text-3xl animate-bounce text-amber-500'
           : 'fa-solid fa-trophy text-3xl animate-bounce';
       }
-      const spinAgainBtn = document.getElementById('modalSpinAgainBtn');
-      if (spinAgainBtn) spinAgainBtn.classList.toggle('hidden', !!opts.hideSpinAgain);
+      const redrawBtn = document.getElementById('modalRedrawBtn');
+      if (redrawBtn) {
+        redrawBtn.classList.toggle('hidden', !!opts.hideRedraw || !!opts.hideSpinAgain);
+        redrawBtn.innerHTML = names.length > 1
+          ? '<i class="fa-solid fa-user-xmark"></i> Tap who is absent'
+          : '<i class="fa-solid fa-user-xmark"></i> Re-draw · absent';
+      }
       modal.classList.toggle('winner-modal-mega', intensity >= 3);
       modal.classList.remove('opacity-0', 'pointer-events-none');
       const card = modal.querySelector('.festive-card');
@@ -5142,10 +5171,13 @@
         card.classList.remove('scale-90');
         card.style.borderColor = intensity >= 3 ? '#D97724' : '#C8372D';
       }
-      // Batch/prize reveal stays until Continue — unlock controls immediately
       setModalControlsLocked(false);
       const hint = document.getElementById('modalHoldHint');
-      if (hint) hint.textContent = 'Tap Continue when ready';
+      if (hint) {
+        hint.textContent = names.length > 1
+          ? 'Not here cancels only that person, then this prize is drawn again'
+          : 'Not present? Re-draw cancels them and spins this prize again';
+      }
       return new Promise((resolve) => {
         resolveWinnerModalWait();
         winnerModalResolver = resolve;
@@ -5168,6 +5200,87 @@
       setModalControlsLocked(false);
       resolveWinnerModalWait();
     }
+
+    function revokeOneAbsentWinner(name, ctx) {
+      const giftIndex = ctx.giftIndex != null ? ctx.giftIndex : christmasBatchIndex;
+      const rankIndex = ctx.rankIndex;
+      if (ctx.phase === 2) {
+        winnersPhase2 = winnersPhase2.filter(w => !(sameDrawName(w.name, name) && (rankIndex == null || w.rankIndex === rankIndex)));
+        if (rankIndex != null) grandPrizeIndex = Math.max(grandPrizeIndex, rankIndex);
+        else if (!winnersPhase2.length) grandPrizeIndex = GRAND_PRIZES.length - 1;
+      } else {
+        winnersPhase1 = winnersPhase1.filter(w => !(sameDrawName(w.name, name) && (ctx.giftIndex == null || w.giftIndex === giftIndex)));
+        if (giftIndex != null) christmasBatchIndex = Math.min(christmasBatchIndex, giftIndex);
+      }
+      const absentSet = new Set((absentNames || []).map(n => String(n).trim()));
+      absentSet.add(String(name).trim());
+      absentNames = [...absentSet];
+      items = items.filter(n => !sameDrawName(n, name));
+      masterRoster = masterRoster.filter(n => !sameDrawName(n, name));
+      syncInputFromItems();
+      winners = ctx.phase === 2 ? winnersPhase2 : winnersPhase1;
+      updateBatchLabels();
+      updateWinnersListUI();
+      syncPrizeWinnersGrid1();
+      syncPrizeWinnersGrid2();
+      drawWheel();
+      updateSharedPoolHud();
+    }
+
+    async function resumeDrawAfterRevoke(ctx) {
+      await sleep(650);
+      if (ctx.phase === 2) {
+        if (drawPhase !== 2) setDrawPhase(2, { silent: true });
+        if (items.length === 0) { showToast('No names left to re-draw', 'error'); return; }
+        await spinWheel();
+        return;
+      }
+      if (drawPhase !== 1) setDrawPhase(1, { silent: true });
+      const giftIndex = ctx.giftIndex != null ? ctx.giftIndex : christmasBatchIndex;
+      christmasBatchIndex = giftIndex;
+      updateBatchLabels();
+      const gift = CHRISTMAS_BATCHES[giftIndex];
+      if (!gift) { showToast('Prize is no longer open', 'error'); return; }
+      const already = winnersPhase1.filter(w => w.giftIndex === giftIndex).length;
+      if (already >= gift.qty) { showToast('This prize is already filled'); return; }
+      if (items.length === 0) { showToast('No names left to re-draw', 'error'); return; }
+      // Single-slot re-draw for the revoked seat (not a full batch re-run)
+      const name = await spinWheel({
+        batchMode: false,
+        skipModal: false,
+        intensity: 2,
+        meta: { giftIndex, advance: already + 1 >= gift.qty }
+      });
+      if (!name) return;
+    }
+
+    async function redrawAbsentWinner(onlyName) {
+      if (isSpinning || isBatchRunning) {
+        showToast('Wait for the current spin to finish', 'error');
+        return;
+      }
+      const ctx = lastDrawModalContext;
+      if (!ctx || !ctx.names?.length) {
+        showToast('No winner to re-draw', 'error');
+        return;
+      }
+      let name = onlyName;
+      if (!name) {
+        if (ctx.names.length === 1) name = ctx.names[0];
+        else { showToast('Tap the person who is not here', 'error'); return; }
+      }
+      const saved = {
+        phase: ctx.phase,
+        giftIndex: ctx.giftIndex,
+        rankIndex: ctx.rankIndex
+      };
+      revokeOneAbsentWinner(name, saved);
+      lastDrawModalContext = null;
+      hideWinnerModal();
+      showToast(`${name} cancelled — removed from pool, drawing again`);
+      await resumeDrawAfterRevoke(saved);
+    }
+
 
     // Snow
     const snowCanvas = document.getElementById('snowCanvas');
@@ -5603,7 +5716,7 @@
       }
     }
 
-    schoolBellFileInput.addEventListener('change', (e) => {
+    schoolBellFileInput?.addEventListener('change', (e) => {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = function (ev) {
@@ -6441,7 +6554,7 @@
           photo: getPrizePhotoForWinner(entry),
           showPhoto: true,
           waitUntilContinue: true,
-          hideSpinAgain: drawPhase === 2
+          hideRedraw: false
         });
       }
       return winnerName;
@@ -6544,10 +6657,10 @@
         await showWinnerModal(drawn[0], {
           names: drawn,
           label: prizeName,
-          photo: christmasGiftPhotos[giftIndex] || '',
+          photo: christmasGiftPhotos[giftIndex] || DEFAULT_CHRISTMAS_GIFT_PHOTOS[giftIndex] || '',
           showPhoto: true,
           waitUntilContinue: true,
-          hideSpinAgain: true,
+          hideRedraw: false,
           intensity: 2,
           entry: { giftIndex, prizeName }
         });
@@ -6658,6 +6771,7 @@
     document.getElementById('resetWinnersBtn').addEventListener('click', () => {
       if (drawPhase === 2) { winnersPhase2 = []; grandPrizeIndex = GRAND_PRIZES.length - 1; }
       else { winnersPhase1 = []; christmasBatchIndex = 0; }
+      absentNames = [];
       winners = drawPhase === 2 ? winnersPhase2 : winnersPhase1;
       updateBatchLabels();
       updateWinnersListUI(); syncPrizeWinnersGrid1(); syncPrizeWinnersGrid2();
@@ -6704,10 +6818,8 @@
     });
 
     document.getElementById('closeModalBtn').addEventListener('click', hideWinnerModal);
-    document.getElementById('modalSpinAgainBtn').addEventListener('click', () => {
-      hideWinnerModal();
-      if (drawPhase === 1) runBatchDraw();
-      else spinWheel();
+    document.getElementById('modalRedrawBtn').addEventListener('click', () => {
+      redrawAbsentWinner();
     });
     document.getElementById('modalContinueBtn').addEventListener('click', hideWinnerModal);
     document.getElementById('winnerModal').addEventListener('click', (e) => {
