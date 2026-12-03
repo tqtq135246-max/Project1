@@ -3133,9 +3133,9 @@
   <canvas id="snowCanvas"></canvas>
   <div id="festiveScatter" aria-hidden="true"></div>
   <div id="bgmSourceHitZone" title="Hover for BGM source">
-    <button type="button" id="bgmSourceSwitch" data-mode="youtube" onclick="toggleBgmSourceMode()" aria-label="Toggle BGM source between YouTube and Local MP3">
+    <button type="button" id="bgmSourceSwitch" data-mode="local" onclick="toggleBgmSourceMode()" aria-label="Toggle BGM source between YouTube and Local MP3">
       <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
-      <span class="bgm-source-tip" id="bgmSourceTip">YouTube</span>
+      <span class="bgm-source-tip" id="bgmSourceTip">Local MP3</span>
     </button>
   </div>
   <div id="companyLogoBadge"><img id="companyLogoImg" alt="Company logo" /></div>
@@ -5437,7 +5437,7 @@
     let ytWantPlaying = false;
     let ytEmbedGen = 0;
     let ytLoopHooked = false;
-    let forceLocalBgm = false; // top-left bulb: off = Local MP3, on = YouTube
+    let forceLocalBgm = true; // /audio MP3s by default so YouTube ads never load. Bulb still switches to YouTube.
     let musicStartDelayTimer = null;
     const MUSIC_START_DELAY_MS = 1000; // let slide motion settle while YouTube boots
 
@@ -5888,8 +5888,7 @@
       const customTrack = customPhaseMp3s[phase.id];
       const ytId = resolveYoutubeId(customTrack);
       const localSrc = resolveTrackSrc(customTrack);
-      // Prefer YouTube whenever a video id is set (including saved file:// HTML).
-      // Local MP3 only when the presenter flips the bulb, or when there is no youtubeId.
+      // MP3s in /audio have no ads. YouTube only if the presenter flips the bulb.
       const useLocal = forceLocalBgm || !ytId;
       const trackSrc = useLocal ? localSrc : '';
       const desiredKey = (!useLocal && ytId)
