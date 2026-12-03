@@ -75,6 +75,42 @@
     .font-festive-script { font-family: 'Caveat', cursive; }
     .font-festive-display { font-family: 'Fredoka', sans-serif; }
 
+/* ========== GAME 1 — festive quiz board (matches Game 2 / deck chrome) ========== */
+    .g1-quiz-board {
+      width: 100%;
+      margin-inline: auto;
+      color: #1e293b;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      position: relative;
+      border-radius: 1.5rem;
+    }
+    .g1-quiz-board.theme-rail::after {
+      content: '🎄 ❓ 📱 🎁 ❄️ ⭐';
+    }
+    .g1-aha-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 auto;
+      padding: 0.85rem 1.45rem;
+      border-radius: 1rem;
+      border: 2px solid #fde68a;
+      background: linear-gradient(145deg, #C8372D, #D97724);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      box-shadow: 0 14px 28px -16px rgba(200, 55, 45, 0.65);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .g1-aha-cta:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      color: #fff;
+    }
+
     /* ========== GAME 1 — HKCEE exam booklet (monochrome cover) ========== */
     .hkcee-exam-cta {
       display: inline-block;
@@ -253,6 +289,56 @@
     @media (max-width: 640px) {
       .g2-intro-stations { grid-template-columns: 1fr; }
     }
+.g2-intro-stations.is-roles {
+      max-width: min(48rem, 94vw);
+      gap: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .g2-intro-stations { grid-template-columns: 1fr; }
+    }
+    .g2-intro-station {
+      padding: 0.7rem 0.55rem;
+      border-radius: 0.85rem;
+      border: 2px dashed rgba(30, 107, 59, 0.35);
+      background: rgba(255, 255, 255, 0.72);
+    }
+    .g2-intro-station i {
+      display: block;
+      font-size: 1.35rem;
+      color: #C8372D;
+      margin-bottom: 0.25rem;
+    }
+    .g2-intro-station strong {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #1E6B3B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .g2-intro-station span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 0.1rem;
+    }
+    .g2-intro-station .role-rr-en {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.3;
+    }
+    .g2-intro-station .role-rr-zh {
+      margin-top: 0.15rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.3;
+    }
+
     .g2-intro-station {
       padding: 0.7rem 0.55rem;
       border-radius: 0.85rem;
@@ -623,13 +709,13 @@
       object-position: center;
       display: block;
     }
-    .slide[data-title="10. Game 2: Order & Prepare"] .stage-board {
+    .slide[data-title="REMOVED Order & Prepare"] .stage-board {
       max-width: min(96rem, 96vw);
     }
-    .slide[data-title="10. Game 2: Order & Prepare"] .menu-board-shell {
+    .slide[data-title="REMOVED Order & Prepare"] .menu-board-shell {
       padding: 0.55rem 0.55rem 0.7rem;
     }
-    .slide[data-title="10. Game 2: Order & Prepare"] .menu-board-chalk {
+    .slide[data-title="REMOVED Order & Prepare"] .menu-board-chalk {
       padding: 0.55rem 0.6rem 0.7rem;
     }
     /* Game 2 — How to Play (horizontal role swimlanes, L→R) */
@@ -812,14 +898,13 @@
     .hswim-node.c-exam .node-icon,
     .hswim-node.c-exam .node-num { background: #7C3AED; }
     /* Positions: cols 2–6 = flow stages; rows 1–5 = roles */
-    .hswim-node.n1 { grid-row: 1; grid-column: 2; }
-    .hswim-node.n2 { grid-row: 2; grid-column: 3; }
-    .hswim-node.n3a { grid-row: 2; grid-column: 4; }
-    .hswim-node.n3b { grid-row: 3; grid-column: 4; }
-    .hswim-node.n3c { grid-row: 4; grid-column: 4; }
-    .hswim-node.n4 { grid-row: 4; grid-column: 5; }
-    .hswim-node.n5 { grid-row: 1; grid-column: 6; }
-    .hswim-node.n6 { grid-row: 5; grid-column: 6; }
+    .hswim-node.n1 { grid-row: 2; grid-column: 2; }
+    .hswim-node.n2a { grid-row: 2; grid-column: 3; }
+    .hswim-node.n2b { grid-row: 3; grid-column: 3; }
+    .hswim-node.n2c { grid-row: 4; grid-column: 3; }
+    .hswim-node.n3 { grid-row: 4; grid-column: 4; }
+    .hswim-node.n4 { grid-row: 1; grid-column: 5; }
+    .hswim-node.n5 { grid-row: 5; grid-column: 5; }
     .hswim-arrows {
       position: absolute;
       inset: 0;
@@ -857,39 +942,37 @@
       }
       .hswim-label small { display: none; }
       .hswim-node.n1,
-      .hswim-node.n2,
-      .hswim-node.n3a,
-      .hswim-node.n3b,
-      .hswim-node.n3c,
+      .hswim-node.n2a,
+      .hswim-node.n2b,
+      .hswim-node.n2c,
+      .hswim-node.n3,
       .hswim-node.n4,
-      .hswim-node.n5,
-      .hswim-node.n6 {
+      .hswim-node.n5 {
         grid-column: 2;
       }
       .hswim-node.n1 { grid-row: 1; }
-      .hswim-node.n2 { grid-row: 2; }
-      .hswim-node.n3a { grid-row: 3; }
-      .hswim-node.n3b { grid-row: 4; }
-      .hswim-node.n3c { grid-row: 5; }
+      .hswim-node.n2a { grid-row: 2; }
+      .hswim-node.n2b { grid-row: 3; }
+      .hswim-node.n2c { grid-row: 4; }
+      .hswim-node.n3 { grid-row: 5; }
       .hswim-node.n4 { grid-row: 6; }
       .hswim-node.n5 { grid-row: 7; }
-      .hswim-node.n6 { grid-row: 8; }
-      .hswim-label.r1 { grid-row: 1; }
-      .hswim-label.r2 { grid-row: 2; }
-      .hswim-label.r3 { grid-row: 4; }
-      .hswim-label.r4 { grid-row: 5 / span 2; }
-      .hswim-label.r5 { grid-row: 8; }
+      .hswim-label.r1 { grid-row: 6; }
+      .hswim-label.r2 { grid-row: 1 / span 2; }
+      .hswim-label.r3 { grid-row: 3; }
+      .hswim-label.r4 { grid-row: 4 / span 2; }
+      .hswim-label.r5 { grid-row: 7; }
       .hswim-arrows { display: none; }
     }
 
     /* Game 2 — Order & Prepare (kitchen pass) */
-    .slide[data-title="10. Game 2: Order & Prepare"] {
+    .slide[data-title="REMOVED Order & Prepare"] {
       padding-top: 3.0rem;
       padding-bottom: 3.5rem;
       padding-left: 0.75rem;
       padding-right: 0.75rem;
     }
-    .slide[data-title="10. Game 2: Order & Prepare"] .order-prep-board {
+    .slide[data-title="REMOVED Order & Prepare"] .order-prep-board {
       width: 100%;
       max-width: min(98rem, 98vw);
       flex: 1 1 auto;
@@ -901,13 +984,13 @@
       padding: 1.15rem 0.75rem 0.75rem;
       margin-inline: auto;
     }
-    .slide[data-title="10. Game 2: Order & Prepare"] .menu-set-card {
+    .slide[data-title="REMOVED Order & Prepare"] .menu-set-card {
       border-radius: 0;
       border: 1.5px solid #111 !important;
       background: #fffef8;
       box-shadow: none;
     }
-    .slide[data-title="10. Game 2: Order & Prepare"] .order-prep-form {
+    .slide[data-title="REMOVED Order & Prepare"] .order-prep-form {
       border-radius: 0;
       border: 1.5px solid #111 !important;
       background: #fff;
@@ -1011,10 +1094,105 @@
       transform: rotate(-6deg);
       opacity: 0.85;
     }
-    /* Game 2 kitchen mission brief */
-    .slide[data-title="8. Game 2: Mission Brief"] {
+    /* Game 2 — How to win, then reveal order form */
+    .slide[data-title="8. Game 2: Win Rules & Order Form"] {
       padding-top: 2.4rem;
       padding-bottom: 3rem;
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    .slide[data-title="8. Game 2: Win Rules & Order Form"] .rules-form-board {
+      width: 100%;
+      max-width: min(56rem, 96vw);
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 1.15rem 1.15rem 1rem;
+      margin-inline: auto;
+    }
+    .slide[data-title="8. Game 2: Win Rules & Order Form"].is-form-revealed .rules-form-board {
+      max-width: min(98rem, 98vw);
+    }
+    .win-how-panel,
+    .win-form-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide[data-title="8. Game 2: Win Rules & Order Form"].is-form-revealed .win-how-panel,
+    .slide[data-title="8. Game 2: Win Rules & Order Form"]:not(.is-form-revealed) .win-form-panel {
+      display: none;
+    }
+    .win-how-panel .g2-brief-rules {
+      margin-top: 1rem;
+      gap: 1rem;
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+    .win-how-panel .g2-brief-rules li {
+      padding-bottom: 1rem;
+    }
+    .win-how-panel .g2-brief-rules strong {
+      font-size: clamp(1.15rem, 2.4vh, 1.55rem);
+    }
+    .win-how-panel .g2-brief-rules .en {
+      font-size: clamp(1rem, 2.1vh, 1.25rem);
+      margin-top: 0.3rem;
+    }
+    .win-how-panel .g2-brief-rules .zh {
+      font-size: clamp(0.88rem, 1.8vh, 1.05rem);
+      margin-top: 0.2rem;
+    }
+    .win-how-panel .g2-brief-num {
+      width: 2.25rem;
+      height: 2.25rem;
+      font-size: 1.15rem;
+    }
+    .win-reveal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin: 1.1rem auto 0;
+      padding: 0.85rem 1.45rem;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 800;
+      font-size: clamp(0.95rem, 2vh, 1.15rem);
+      color: #fff;
+      background: linear-gradient(145deg, #1E6B3B, #14532D);
+      box-shadow: 0 12px 28px -16px rgba(30, 107, 59, 0.7);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .win-reveal-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .win-reveal-btn.secondary {
+      background: linear-gradient(145deg, #23486A, #1e3a55);
+      box-shadow: 0 12px 28px -16px rgba(35, 72, 106, 0.7);
+    }
+    .win-form-panel {
+      gap: 0.45rem;
+    }
+    .win-form-panel .order-sheet-frame {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
+    }
+    .win-form-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.85rem;
+      flex: 0 0 auto;
     }
     /* Game 2 boards share festive-card chrome; accent classes above */
 
@@ -1203,22 +1381,22 @@
     .menu-board-grid-light {
       margin-top: 0.35rem;
     }
-    .slide[data-title="10. Game 2: Order & Prepare"] .menu-board-grid {
+    .slide[data-title="REMOVED Order & Prepare"] .menu-board-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.85rem;
     }
     @media (max-width: 900px) {
-      .slide[data-title="10. Game 2: Order & Prepare"] .menu-board-grid {
+      .slide[data-title="REMOVED Order & Prepare"] .menu-board-grid {
         grid-template-columns: 1fr;
       }
     }
-    .slide[data-title="10. Game 2: Order & Prepare"] .order-sheet-slide {
+    .slide[data-title="REMOVED Order & Prepare"] .order-sheet-slide {
       width: 100%;
       max-width: min(72rem, 96vw);
       margin-inline: auto;
     }
-    .slide[data-title="10. Game 2: Order & Prepare"] .order-sheet-frame {
+    .slide[data-title="REMOVED Order & Prepare"] .order-sheet-frame {
       max-height: min(58vh, 560px);
       margin-top: 0.35rem;
     }
@@ -2803,7 +2981,7 @@
     }
 
     /* Slide 20 — school awards assembly / yearbook honor board */
-    .slide[data-title="17. Grand Prizes Wall"] {
+    .slide[data-title="16. Grand Prizes Wall"] {
       padding-top: 3.25rem;
       padding-bottom: 3.75rem;
       padding-left: 1rem;
@@ -3313,83 +3491,60 @@
 
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 6: GAME 1 SESSION INTRO (HKCEE EXAM COVER)                      -->
+    <!-- SLIDE 6: GAME 1 SESSION INTRO (FESTIVE — MATCHES DECK CHROME)         -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center" data-title="6. Game 1: Make a Guess — Intro">
-    <div class="hkcee-cover" role="document" aria-label="Game 1 HKCEE-style exam booklet cover">
-      <div class="hkcee-main">
-        <div class="hkcee-paper-code" contenteditable="true">2026-XMAS GAME 1 · PAPER A</div>
-        <div class="hkcee-diag" aria-hidden="true"></div>
-        <div class="hkcee-authority" contenteditable="true">
-          APAC CHRISTMAS LUNCH AUTHORITY<br />
-          SCHOOL QUIZ EXAMINATION 2026
+  <section class="slide flex-col items-center justify-center text-center" data-title="6. Game 1: Make a Guess — Intro">
+    <div class="g1-quiz-board festive-card theme-rail canteen-frame stage-card rounded-3xl border-4 border-[#C8372D] px-6 py-8 sm:px-10 sm:py-10 text-center">
+      <div class="relative z-10">
+        <span class="g2-ticket mb-3" style="background:linear-gradient(145deg,#C8372D,#D97724);"><i class="fa-solid fa-mobile-screen"></i> Live class quiz · 即時課堂測驗</span>
+        <p class="g2-kitchen-kicker mb-2" contenteditable="true">Phones out · AhaSlides · 2026-XMAS GAME 1</p>
+        <h1 class="g2-kitchen-title text-3xl sm:text-5xl md:text-6xl text-[#C8372D]" contenteditable="true">
+          MAKE A GUESS
+        </h1>
+        <h2 class="g2-kitchen-sub text-xl sm:text-2xl mt-2" contenteditable="true">
+          遊戲一：猜一猜
+        </h2>
+        <div class="g2-intro-icons" aria-hidden="true">
+          <div class="g2-intro-icon ticket" title="Phone quiz"><i class="fa-solid fa-mobile-screen-button"></i></div>
+          <div class="g2-intro-icon board" title="Questions"><i class="fa-solid fa-circle-question"></i></div>
+          <div class="g2-intro-icon chef" title="Guess"><i class="fa-solid fa-lightbulb"></i></div>
+          <div class="g2-intro-icon tray" title="Fast answers"><i class="fa-solid fa-bolt"></i></div>
+          <div class="g2-intro-icon timer" title="Live scores"><i class="fa-solid fa-ranking-star"></i></div>
+          <div class="g2-intro-icon pass" title="Team cheer"><i class="fa-solid fa-hands-clapping"></i></div>
         </div>
-        <h1 class="hkcee-paper-title" contenteditable="true">GAME 1: MAKE A GUESS</h1>
-        <div class="hkcee-paper-sub" contenteditable="true">Question-Answer Book · 遊戲一：猜一猜</div>
-        <div class="hkcee-time" contenteditable="true">
-          Phones out · Live class quiz<br />
-          This paper must be answered on your phone
+        <div class="g2-intro-stations">
+          <div class="g2-intro-station">
+            <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+            <strong contenteditable="true">Join on phone</strong>
+            <span contenteditable="true">掃碼入場 · AhaSlides</span>
+          </div>
+          <div class="g2-intro-station">
+            <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>
+            <strong contenteditable="true">Tap your guess</strong>
+            <span contenteditable="true">快答 · 猜一猜</span>
+          </div>
+          <div class="g2-intro-station">
+            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+            <strong contenteditable="true">Cheer the leaders</strong>
+            <span contenteditable="true">排行榜 · 歡呼</span>
+          </div>
         </div>
-        <div class="hkcee-instructions-label">INSTRUCTIONS</div>
-        <ol class="hkcee-instructions" contenteditable="true">
-          <li>Write nothing on this cover until the quiz opens.
-            <span class="zh">測驗開始前請勿在封面書寫。</span>
-          </li>
-          <li>When instructed, use your phone to join the live class quiz.
-            <span class="zh">按指示用手機加入即時課堂測驗。</span>
-          </li>
-          <li>Answer all questions. Guess wisely.
-            <span class="zh">請回答全部題目，小心作答。</span>
-          </li>
-          <li>Do not turn over until told to do so.
-            <span class="zh">未獲指示前請勿翻頁。</span>
-          </li>
-        </ol>
-        <div style="text-align:center;margin-top:0.65rem;">
+        <p class="mt-4 text-sm sm:text-base font-bold text-slate-700" contenteditable="true">
+          Answer every question · Guess wisely · 請回答全部題目
+        </p>
+        <div class="mt-5">
           <a id="ahaPresenterLaunchBtn" href="https://presenter.ahaslides.com/share/1793154443570-hpjbw2yzme/present" target="_blank" rel="noopener noreferrer"
-             onclick="pauseBgmForPresenterTab()" class="hkcee-exam-cta">
-            OPEN AHASLIDES · 開卷
+             onclick="pauseBgmForPresenterTab()" class="g1-aha-cta">
+            <i class="fa-solid fa-play"></i> Open AhaSlides · 開始測驗
           </a>
         </div>
-        <div class="hkcee-footer" contenteditable="true">
-          © Hong Kong Examinations style homage · APAC Christmas Lunch 2026<br />
-          考試卷封面格式致敬 · 聖誕午餐活動專用
-        </div>
       </div>
-
-        <aside class="hkcee-side" aria-label="Examination administration panel">
-          <div class="hkcee-barcode">Please stick the<br />barcode label here</div>
-          <div class="hkcee-cand-label">Candidate Number</div>
-          <div class="hkcee-cand-boxes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <div class="hkcee-mark-caption">Marker’s Use Only</div>
-          <table class="hkcee-mark-table" aria-hidden="true">
-            <thead><tr><th>Question No.</th><th>Marks</th><th>Marks</th></tr></thead>
-            <tbody>
-              <tr><td>1–2</td><td class="tall"></td><td class="tall shade"></td></tr>
-              <tr><td>3–4</td><td class="tall"></td><td class="tall shade"></td></tr>
-              <tr><td>5–6</td><td class="tall"></td><td class="tall shade"></td></tr>
-              <tr><td>7–8</td><td class="tall"></td><td class="tall shade"></td></tr>
-              <tr><td>Total</td><td class="tall"></td><td class="tall shade"></td></tr>
-            </tbody>
-          </table>
-          <div class="hkcee-check-box">Checker’s Use Only</div>
-          <div class="hkcee-mark-caption">Examiner’s Use Only</div>
-          <table class="hkcee-mark-table" aria-hidden="true">
-            <thead><tr><th>Question No.</th><th>Marks</th><th>Marks</th></tr></thead>
-            <tbody>
-              <tr><td>9</td><td class="tall"></td><td class="tall shade"></td></tr>
-              <tr><td>10</td><td class="tall"></td><td class="tall shade"></td></tr>
-              <tr><td>Total</td><td class="tall"></td><td class="tall shade"></td></tr>
-            </tbody>
-          </table>
-          <div class="hkcee-check-box">Checker’s Use Only</div>
-          <p style="font-size:0.62rem;margin:0.2rem 0 0;line-height:1.3;">* To be filled in by the candidate</p>
-        </aside>
     </div>
   </section>
 
+
   <!-- ===================================================================== -->
-  <!-- SLIDE 7: GAME 2 SESSION INTRO (BILINGUAL)                             -->
+    <!-- SLIDE 7: GAME 2 SESSION INTRO (BILINGUAL)                             -->
   <!-- ===================================================================== -->
   <section class="slide flex-col items-center justify-center text-center" data-title="7. Game 2: The Culinary Fanatic — Intro">
     <div class="g2-kitchen-board festive-card theme-rail canteen-frame stage-card rounded-3xl border-4 border-[#1E6B3B] px-6 py-8 sm:px-10 sm:py-10 text-center">
@@ -3410,71 +3565,107 @@
           <div class="g2-intro-icon timer" title="10-minute rush"><i class="fa-solid fa-stopwatch"></i></div>
           <div class="g2-intro-icon pass" title="Kitchen pass"><i class="fa-solid fa-kitchen-set"></i></div>
         </div>
-        <div class="g2-intro-stations">
-          <div class="g2-intro-station">
-            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-            <strong contenteditable="true">Take orders</strong>
-            <span contenteditable="true">落單 · tickets</span>
+        <p class="g2-kitchen-kicker mt-3 mb-1" contenteditable="true">Team of 3 · Roles &amp; responsibilities · 三人職責</p>
+        <div class="g2-intro-stations is-roles">
+          <div class="g2-intro-station is-ot">
+            <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+            <strong contenteditable="true">Order Taker</strong>
+            <span contenteditable="true">落單員</span>
+            <p class="role-rr-en" contenteditable="true">Collect forms from tables · brief the Chef</p>
+            <p class="role-rr-zh" contenteditable="true">到各枱收單 · 向大廚講單</p>
           </div>
-          <div class="g2-intro-station">
+          <div class="g2-intro-station is-chef">
             <i class="fa-solid fa-fire-burner" aria-hidden="true"></i>
-            <strong contenteditable="true">Cook on the pass</strong>
-            <span contenteditable="true">廚房衝刺 · plates</span>
+            <strong contenteditable="true">Chef</strong>
+            <span contenteditable="true">大廚</span>
+            <p class="role-rr-en" contenteditable="true">Fetch the right ingredients from the pool</p>
+            <p class="role-rr-zh" contenteditable="true">按單到食材池取料</p>
           </div>
-          <div class="g2-intro-station">
+          <div class="g2-intro-station is-server">
             <i class="fa-solid fa-bell-concierge" aria-hidden="true"></i>
-            <strong contenteditable="true">Serve &amp; check</strong>
-            <span contenteditable="true">送餐 · examiner</span>
+            <strong contenteditable="true">Server</strong>
+            <span contenteditable="true">樓面侍應</span>
+            <p class="role-rr-en" contenteditable="true">Load tray · deliver with form · help verify</p>
+            <p class="role-rr-zh" contenteditable="true">上托盤 · 連單送回 · 協助核對</p>
           </div>
         </div>
         <p class="mt-4 text-sm sm:text-base font-bold text-slate-700" contenteditable="true">
-          Team of 3 · Tickets flying · 十分鐘廚房衝刺
+          Forms ready first · clock starts when Order Takers collect · 十分鐘廚房衝刺
         </p>
       </div>
     </div>
   </section>
 
+
   <!-- ===================================================================== -->
-  <!-- SLIDE 8: GAME 2 — MISSION BRIEF                                       -->
+    <!-- SLIDE 8: GAME 2 — HOW TO WIN → reveal order form                      -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center" data-title="8. Game 2: Mission Brief">
-    <div class="g2-brief-card festive-card theme-rail canteen-frame rounded-3xl border-4 border-[#1E6B3B]" role="document" aria-label="Game 2 mission brief">
-      <p class="g2-kitchen-kicker mb-1" contenteditable="true">Game 2 rules · 遊戲二規則</p>
-      <h1 class="g2-kitchen-title text-3xl sm:text-4xl" contenteditable="true">MISSION BRIEF</h1>
-      <h2 class="g2-kitchen-sub text-base sm:text-lg mt-1 mb-1" contenteditable="true">料理狂熱者 · Team of 3 · 10 minutes</h2>
-      <ol class="g2-brief-rules">
-        <li>
-          <span class="g2-brief-num">1</span>
-          <div contenteditable="true">
-            <strong>Form up</strong>
-            <span class="en">Each table forms a team of 3.</span>
-            <span class="zh">每桌組成三人小組。</span>
+  <section id="winRulesOrderSlide" class="slide flex-col items-stretch justify-center" data-title="8. Game 2: Win Rules & Order Form">
+    <div class="stage-board g2-kitchen-board festive-card theme-rail canteen-frame rules-form-board" role="document" aria-label="Game 2 how to win and order form">
+      <input type="file" id="productPhotoInput" accept="image/*" class="hidden" />
+
+      <div class="win-how-panel" id="winHowPanel">
+        <div class="shrink-0 text-center relative z-10">
+          <span class="g2-ticket mb-1.5"><i class="fa-solid fa-trophy"></i> Game 2 rules</span>
+          <h1 class="g2-kitchen-title text-2xl sm:text-4xl md:text-5xl" contenteditable="true">How to win</h1>
+          <h2 class="g2-kitchen-sub text-base sm:text-xl mt-1" contenteditable="true">勝出規則</h2>
+        </div>
+        <ol class="g2-brief-rules">
+          <li>
+            <span class="g2-brief-num">1</span>
+            <div contenteditable="true">
+              <strong>Two orders · 10 minutes</strong>
+              <span class="en">Each team must complete two orders within 10 minutes.</span>
+              <span class="zh">每隊須於 10 分鐘內完成兩張訂單。</span>
+            </div>
+          </li>
+          <li>
+            <span class="g2-brief-num">2</span>
+            <div contenteditable="true">
+              <strong>Forms on your tables</strong>
+              <span class="en">You’ll find order forms on your tables.</span>
+              <span class="zh">落單紙已放在各枱上。</span>
+            </div>
+          </li>
+          <li>
+            <span class="g2-brief-num">3</span>
+            <div contenteditable="true">
+              <strong>Fastest correct wins</strong>
+              <span class="en">The fastest team to get both orders right wins!</span>
+              <span class="zh">最快且兩單都正確的隊伍勝出！</span>
+            </div>
+          </li>
+        </ol>
+        <button type="button" id="revealOrderFormBtn" class="win-reveal-btn" onclick="setOrderFormReveal(true)">
+          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+          Show order form · 顯示落單紙
+        </button>
+      </div>
+
+      <div class="win-form-panel" id="winFormPanel">
+        <div class="win-form-toolbar">
+          <div class="text-left min-w-0">
+            <p class="g2-exam-sub text-base sm:text-lg leading-tight" contenteditable="true">Sample Order Form · 範本落單紙</p>
+            <p class="text-[11px] sm:text-sm text-slate-600 font-semibold mt-0.5" contenteditable="true">This is what the form looks like · 落單紙長這樣</p>
           </div>
-        </li>
-        <li>
-          <span class="g2-brief-num">2</span>
-          <div contenteditable="true">
-            <strong>Double orders</strong>
-            <span class="en">Complete 1 head-table order + 1 other-table order.</span>
-            <span class="zh">完成主桌 1 張訂單 + 其他桌 1 張訂單。</span>
-          </div>
-        </li>
-        <li>
-          <span class="g2-brief-num">3</span>
-          <div contenteditable="true">
-            <strong>Fastest wins</strong>
-            <span class="en">Within 10 minutes, the fastest correct team wins.</span>
-            <span class="zh">限時 10 分鐘，最快且正確的隊伍勝出。</span>
-          </div>
-        </li>
-      </ol>
+          <button type="button" class="win-reveal-btn secondary" onclick="setOrderFormReveal(false)">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            Back to How to win
+          </button>
+        </div>
+        <div id="orderFormPhotoBox" class="order-sheet-frame rounded-xl border-2 border-solid border-[#23486A]/40 overflow-hidden">
+          <img src="media/order-sheet/order-sheet.png" alt="SSOB School Home Economics exam order sheet — Orders A–C" class="order-sheet-img" />
+        </div>
+      </div>
     </div>
   </section>
 
+
   <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
   <!-- SLIDE 9: GAME 2: HOW TO PLAY (HORIZONTAL ROLE SWIMLANES)               -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-stretch justify-center" data-title="9. Game 2: How to Play">
+<section class="slide flex-col items-stretch justify-center" data-title="9. Game 2: How to Play">
     <div class="stage-board g2-kitchen-board g2-exam-sheet festive-card theme-rail canteen-frame how-play-board">
       <div class="shrink-0 text-center pt-1 relative z-10">
         <span class="g2-ticket mb-1.5"><i class="fa-solid fa-diagram-project"></i> Horizontal swimlanes</span>
@@ -3482,8 +3673,11 @@
           How the game is played
         </h1>
         <h2 class="g2-kitchen-sub text-sm sm:text-base mt-0.5" contenteditable="true">
-          遊戲玩法 · 食堂六步 · 三人小組
+          遊戲玩法 · 鐘響即計時 · 五步衝刺
         </h2>
+        <p class="text-[11px] sm:text-sm font-bold text-slate-600 mt-1" contenteditable="true">
+          Forms ready before start · Step 1 Collect starts the clock · 開鐘前表格已填妥，落單員收單即計時
+        </p>
       </div>
 
       <div class="hswim" id="howPlayHSwim" role="group" aria-label="Game 2 how to play horizontal swimlanes">
@@ -3524,66 +3718,58 @@
           <span class="hswim-role-text"><strong>Examiner</strong><small>考官</small></span>
         </div>
 
-        <article class="hswim-node c-tables n1" data-hswim="n1">
-          <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-pen-to-square"></i></span>
-          <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">1</span>Place order</p>
-            <p class="node-zh" contenteditable="true">按落單紙落單</p>
-          </div>
-        </article>
-
-        <article class="hswim-node c-ot n2" data-hswim="n2">
+        <article class="hswim-node c-ot n1" data-hswim="n1">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">2</span>Collect orders</p>
-            <p class="node-zh" contenteditable="true">向負責枱收單</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">1</span>Collect forms</p>
+            <p class="node-zh" contenteditable="true">落單員到各枱收單</p>
           </div>
         </article>
 
-        <article class="hswim-node c-ot n3a" data-hswim="n3a">
+        <article class="hswim-node c-ot n2a" data-hswim="n2a">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">3</span>Brief Chef</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">2</span>Brief Chef</p>
             <p class="node-zh" contenteditable="true">向大廚講單</p>
           </div>
         </article>
 
-        <article class="hswim-node c-chef n3b" data-hswim="n3b">
+        <article class="hswim-node c-chef n2b" data-hswim="n2b">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-basket-shopping"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">3</span>Fetch food</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">2</span>Fetch food</p>
             <p class="node-zh" contenteditable="true">食材池取料</p>
           </div>
         </article>
 
-        <article class="hswim-node c-server n3c" data-hswim="n3c">
+        <article class="hswim-node c-server n2c" data-hswim="n2c">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">3</span>Load tray</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">2</span>Load tray</p>
             <p class="node-zh" contenteditable="true">食材上托盤</p>
           </div>
         </article>
 
-        <article class="hswim-node c-server n4" data-hswim="n4">
+        <article class="hswim-node c-server n3" data-hswim="n3">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-bell-concierge"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">4</span>Deliver Tray with Order Form</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">3</span>Deliver tray + form</p>
             <p class="node-zh" contenteditable="true">送回托盤連落單紙</p>
           </div>
         </article>
 
-        <article class="hswim-node c-tables n5" data-hswim="n5">
+        <article class="hswim-node c-tables n4" data-hswim="n4">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">5</span>Verify & tick</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">4</span>Verify & tick</p>
             <p class="node-zh" contenteditable="true">核對並勾選完成</p>
           </div>
         </article>
 
-        <article class="hswim-node c-exam n6" data-hswim="n6">
+        <article class="hswim-node c-exam n5" data-hswim="n5">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">6</span>Fastest wins</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">5</span>Fastest wins</p>
             <p class="node-zh" contenteditable="true">兩單完成找考官</p>
           </div>
         </article>
@@ -3601,86 +3787,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 10: GAME 2: ORDER & PREPARE (MENUS + FORM)                      -->
+  <!-- SLIDE 10: GAME 2: TIMER & LIVESTREAM (DEMO)                            -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-stretch justify-center" data-title="10. Game 2: Order & Prepare">
-    <div class="stage-board g2-kitchen-board g2-exam-sheet festive-card theme-rail canteen-frame order-prep-board">
-      <div class="shrink-0 text-center pt-2 relative z-10">
-        <span class="g2-ticket mb-2"><i class="fa-solid fa-burger"></i> Order station</span>
-        <p class="g2-kitchen-kicker mb-1" contenteditable="true">2026-XMAS GAME 2 · Menus on the pass</p>
-        <h1 class="g2-kitchen-title text-xl sm:text-3xl md:text-4xl" contenteditable="true">
-          MENUS + ORDER FORM
-        </h1>
-        <h2 class="g2-kitchen-sub text-sm sm:text-lg mt-1" contenteditable="true">
-          餐牌 + 落單紙
-        </h2>
-        <p class="text-[11px] sm:text-sm text-slate-600 font-semibold mt-1" style="font-family: Arial, Helvetica, sans-serif;" contenteditable="true">
-          Pick a set · fill the form · pass to Order Taker · 選套餐 · 填表格 · 交接單員
-        </p>
-      </div>
-
-      <input type="file" id="productPhotoInput" accept="image/*" class="hidden" />
-
-      <div class="order-prep-grid">
-        <div class="order-prep-menus min-h-0">
-          <div class="festive-card menu-set-card rounded-2xl border-2 border-[#C8372D]/40 flex flex-col bg-white/90">
-            <div class="flex items-center justify-between mb-1 gap-1">
-              <span class="px-2 py-0.5 bg-[#C8372D] text-white font-black text-[10px] sm:text-xs uppercase tracking-wide" style="font-family:Arial,Helvetica,sans-serif;">Order A</span>
-              <button type="button" onclick="triggerProductPhotoUpload(1)" class="text-[10px] sm:text-[11px] font-bold text-[#23486A] hover:underline cursor-pointer shrink-0"><i class="fa-solid fa-image"></i></button>
-            </div>
-            <div id="setPhotoBox1" onclick="triggerProductPhotoUpload(1)" class="menu-photo-box hover:border-[#C8372D]" title="Replace Order A photo">
-              <img src="media/menus/order-a-classic-beef.jpg" alt="Order A Classic Beef" />
-            </div>
-            <h3 class="font-black text-slate-800 text-sm sm:text-base" contenteditable="true">Classic Beef</h3>
-            <p class="menu-set-sub text-slate-600 font-semibold text-[11px] sm:text-xs mt-0.5" contenteditable="true">Order A · 經典牛肉堡</p>
-          </div>
-
-          <div class="festive-card menu-set-card rounded-2xl border-2 border-[#1E6B3B]/40 flex flex-col bg-white/90">
-            <div class="flex items-center justify-between mb-1 gap-1">
-              <span class="px-2 py-0.5 bg-[#1E6B3B] text-white font-black text-[10px] sm:text-xs uppercase tracking-wide" style="font-family:Arial,Helvetica,sans-serif;">Order B</span>
-              <button type="button" onclick="triggerProductPhotoUpload(2)" class="text-[10px] sm:text-[11px] font-bold text-[#23486A] hover:underline cursor-pointer shrink-0"><i class="fa-solid fa-image"></i></button>
-            </div>
-            <div id="setPhotoBox2" onclick="triggerProductPhotoUpload(2)" class="menu-photo-box hover:border-[#1E6B3B]" title="Replace Order B photo">
-              <img src="media/menus/order-b-fish.jpg" alt="Order B Fish" />
-            </div>
-            <h3 class="font-black text-slate-800 text-sm sm:text-base" contenteditable="true">Fish</h3>
-            <p class="menu-set-sub text-slate-600 font-semibold text-[11px] sm:text-xs mt-0.5" contenteditable="true">Order B · 魚柳堡</p>
-          </div>
-
-          <div class="festive-card menu-set-card rounded-2xl border-2 border-[#23486A]/40 flex flex-col bg-white/90">
-            <div class="flex items-center justify-between mb-1 gap-1">
-              <span class="px-2 py-0.5 bg-[#23486A] text-white font-black text-[10px] sm:text-xs uppercase tracking-wide" style="font-family:Arial,Helvetica,sans-serif;">Order C</span>
-              <button type="button" onclick="triggerProductPhotoUpload(3)" class="text-[10px] sm:text-[11px] font-bold text-[#23486A] hover:underline cursor-pointer shrink-0"><i class="fa-solid fa-image"></i></button>
-            </div>
-            <div id="setPhotoBox3" onclick="triggerProductPhotoUpload(3)" class="menu-photo-box hover:border-[#23486A]" title="Replace Order C photo">
-              <img src="media/menus/order-c-chicken.jpg" alt="Order C Chicken" />
-            </div>
-            <h3 class="font-black text-slate-800 text-sm sm:text-base" contenteditable="true">Chicken</h3>
-            <p class="menu-set-sub text-slate-600 font-semibold text-[11px] sm:text-xs mt-0.5" contenteditable="true">Order C · 雞肉堡</p>
-          </div>
-        </div>
-
-        <div class="order-prep-form p-2 sm:p-3 flex flex-col min-h-0">
-          <div class="flex items-center justify-between gap-2 mb-1 shrink-0">
-            <p class="g2-exam-sub text-sm sm:text-base leading-tight" contenteditable="true">Sample Order Form · 範本落單紙</p>
-            <span class="g2-exam-kicker text-[10px] sm:text-xs">Worksheet</span>
-          </div>
-          <div id="orderFormPhotoBox" class="order-sheet-frame rounded-xl border-2 border-solid border-[#23486A]/40 overflow-hidden flex-1 min-h-0">
-            <img src="media/order-sheet/order-sheet.png" alt="SSOB School Home Economics exam order sheet — Orders A–C" class="order-sheet-img" />
-          </div>
-          <p class="text-[10px] sm:text-xs text-slate-600 font-semibold mt-1 leading-snug shrink-0" contenteditable="true">
-            Tick your order · table guests fill this · pass to Order Taker · 每桌勾選訂單 · 交予落單員
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- ===================================================================== -->
-  <!-- SLIDE 11: GAME 2: TIMER & LIVESTREAM (DEMO)                            -->
-  <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center" style="padding-top: 1.25rem; padding-bottom: 4.5rem; padding-left: 1.5rem; padding-right: 1.5rem;" data-title="11. Game 2: Cook — Timer & Livestream">
+  <section class="slide flex-col items-center justify-center" style="padding-top: 1.25rem; padding-bottom: 4.5rem; padding-left: 1.5rem; padding-right: 1.5rem;" data-title="10. Game 2: Cook — Timer & Livestream">
     <div class="max-w-[1520px] w-full h-full flex flex-col gap-2.5 justify-center">
 
       <div class="g2-kitchen-board g2-exam-sheet festive-card theme-rail canteen-frame lab-live-bar px-5 py-3 flex flex-wrap items-center justify-between gap-3" style="padding-top:1.15rem;border-radius:1rem;">
@@ -3771,7 +3880,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 12: CHRISTMAS GIFTS SPINNER (BEFORE 2ND BUFFET)                  -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="12. Christmas Gifts Spinner">
+  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="11. Christmas Gifts Spinner">
     <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col justify-center">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1 px-1">
         <div class="flex items-center gap-3 flex-wrap">
@@ -3876,7 +3985,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 13: 2ND ROUND BUFFET (DESSERT & COFFEE)                          -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="13. 2nd Round Buffet — Dessert & Coffee">
+  <section class="slide flex-col items-center justify-center text-center" data-title="12. 2nd Round Buffet — Dessert & Coffee">
     <div class="festive-card canteen-frame theme-rail stage-card rounded-3xl border-4 border-[#1E6B3B]">
       <div class="w-24 h-24 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-[#1E6B3B] to-[#23486A] flex items-center justify-center text-white text-4xl shadow-lg animate-float">
         <i class="fa-solid fa-cookie-bite"></i>
@@ -3916,7 +4025,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 14: BEST DRESSED — CATWALK                                      -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="14. Best Dressed — Catwalk">
+  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="13. Best Dressed — Catwalk">
     <div class="stage-card festive-card yearbook-card theme-rail rounded-3xl border-4 border-[#C8372D] relative catwalk-yearbook" id="bestDressedRevealStage">
       <div class="cc-walkers cc-walkers-on-yearbook" aria-hidden="true">
         <i class="fa-solid fa-person-walking cc-w1"></i>
@@ -3944,7 +4053,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 15: GRAND PRIZES INTRO                                          -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="15. Grand Prizes Intro">
+  <section class="slide flex-col items-center justify-center text-center" data-title="14. Grand Prizes Intro">
     <div class="festive-card finale-card theme-rail stage-card rounded-3xl border-4 border-[#D97724]">
       <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] text-white flex items-center justify-center text-4xl shadow-lg animate-float">
         <i class="fa-solid fa-gift"></i>
@@ -3973,7 +4082,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 16: GRAND PRIZES SPINNER                                        -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="16. Grand Prizes Spinner">
+  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="15. Grand Prizes Spinner">
     <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col justify-center">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1 px-1">
         <div class="flex items-center gap-3 flex-wrap">
@@ -4061,7 +4170,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 17: SOCK GUESS REVEAL (AFTER GRAND DRAW)                        -->
   <!-- ===================================================================== -->
-<section class="slide flex-col items-center justify-center text-center" data-title="17. Sock Guess Reveal">
+<section class="slide flex-col items-center justify-center text-center" data-title="16. Sock Guess Reveal">
     <div id="sockGuessRevealStage" class="sock-reveal-stage stage-board stage-board-pad rounded-3xl border-4 relative shadow-2xl">
       <div class="sock-twinkle" aria-hidden="true"></div>
       <div class="sock-flash" aria-hidden="true"></div>
@@ -4102,7 +4211,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 18: GROUP PHOTO BACKDROP                                        -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-between text-center" data-title="18. Group Photo Backdrop">
+  <section class="slide flex-col items-center justify-between text-center" data-title="17. Group Photo Backdrop">
     <div class="w-full max-w-5xl mx-auto pt-2">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C8372D] text-white text-xs font-black uppercase tracking-widest shadow mb-2">
         <i class="fa-solid fa-camera"></i> Group Photo • 畢業大合照
@@ -4229,7 +4338,7 @@
       headmaster: { name: 'Headmaster (YouTube)', youtubeId: '7gswtbX8G7Q', url: 'audio/headmaster.mp3', volumeGain: 1.0 },
       buffet: { name: 'Buffet (YouTube)', youtubeId: 'E8gmARGvPlI', url: 'audio/buffet.mp3', volumeGain: 0.95 },
       sockGuess: { name: 'Sock Guess Reveal (YouTube)', youtubeId: 'lAwiWIBOz24', url: 'audio/LuckyDraw.mp3', volumeGain: 0.95 },
-      game1: { name: 'Game 1 (YouTube)', youtubeId: 'o0QK_V9ZsgM', url: 'audio/Game1.mp3', volumeGain: 0.88 },
+      game1: { name: 'Retro Gameshow Theme (YouTube)', youtubeId: '9rJi02Jq8FM', url: 'audio/Game1.mp3', volumeGain: 0.9 },
       game2: { name: 'Game 2 (YouTube)', youtubeId: 'r_3RN7688rE', url: 'audio/Game2.mp3', volumeGain: 0.92 },
       recess: { name: 'Recess (YouTube)', youtubeId: 'E8gmARGvPlI', url: 'audio/buffet.mp3', volumeGain: 0.95 },
       // Prize draws keep Inkpot; local LuckyDraw.mp3 if embed is blocked / offline
@@ -4248,15 +4357,15 @@
     let orderFormPhotoDataUrl = ''; // #SAVE:orderFormPhotoDataUrl
     let menuPhotos = {}; // #SAVE:menuPhotos
     // Stable slide indices (0-based)
-    // 18 slides (0..17): Game Time before Game 1; sock reveal after grand prize draw
-    const SLIDE_COOK = 10;
-    const SLIDE_XMAS_SPIN = 11; // first lucky draw — before 2nd buffet
-    const SLIDE_RECESS = 12; // 2nd round buffet (dessert & coffee)
-    const SLIDE_BEST_REVEAL = 13; // catwalk yearbook backdrop
-    const SLIDE_GRAND_INTRO = 14;
-    const SLIDE_GRAND_SPIN = 15;
-    const SLIDE_SOCK_GUESS = 16; // after grand prize draw
-    const SLIDE_GROUP = 17;
+    // 17 slides (0..16): Order & Prepare removed; sock reveal after grand prize draw
+    const SLIDE_COOK = 9;
+    const SLIDE_XMAS_SPIN = 10; // first lucky draw — before 2nd buffet
+    const SLIDE_RECESS = 11; // 2nd round buffet (dessert & coffee)
+    const SLIDE_BEST_REVEAL = 12; // catwalk yearbook backdrop
+    const SLIDE_GRAND_INTRO = 13;
+    const SLIDE_GRAND_SPIN = 14;
+    const SLIDE_SOCK_GUESS = 15; // after grand prize draw
+    const SLIDE_GROUP = 16;
     const SOCK_GUESS_COUNT = 3;
     const CHRISTMAS_SLOTS = 19; // 3+3+4+4+3+1+1
     const GRAND_SLOTS = 6;
@@ -5745,16 +5854,16 @@
       { id: 'mcs', label: 'MCs Intro', slides: [1], trackKey: 'maruko' },
       { id: 'headmaster', label: 'Headmaster Intro', slides: [2], trackKey: 'dumbledore' },
       { id: 'buffet', label: 'Buffet', slides: [3], trackKey: 'buffet' },
-      // Game Time + Game 1 share Game 1 YouTube (o0QK_V9ZsgM); 1s muted lead-in via MUSIC_START_DELAY_MS
+      // Game Time + Game 1 share gameshow BGM (9rJi02Jq8FM); 1s muted lead-in via MUSIC_START_DELAY_MS
       { id: 'game1', label: 'Game Time / Game 1', slides: [4, 5], trackKey: 'game1' },
       // Game 2 music (r_3RN7688rE) throughout all Game 2 slides
-      { id: 'game2', label: 'Game 2 Culinary Fanatic', slides: [6, 7, 8, 9, 10], trackKey: 'game2' },
-      { id: 'christmasGifts', label: 'Christmas Gifts', slides: [11], trackKey: 'luckyDraw' },
-      { id: 'recess', label: '2nd Round Buffet', slides: [12], trackKey: 'recess' },
-      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [13], trackKey: 'bestDressed' },
-      { id: 'grandPrizes', label: 'Grand Prizes', slides: [14, 15], trackKey: 'luckyDraw' },
-      { id: 'sockGuess', label: 'Sock Guess Reveal', slides: [16], trackKey: 'luckyDraw' },
-      { id: 'finale', label: 'Finale', slides: [17], trackKey: 'finale' }
+      { id: 'game2', label: 'Game 2 Culinary Fanatic', slides: [6, 7, 8, 9], trackKey: 'game2' },
+      { id: 'christmasGifts', label: 'Christmas Gifts', slides: [10], trackKey: 'luckyDraw' },
+      { id: 'recess', label: '2nd Round Buffet', slides: [11], trackKey: 'recess' },
+      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [12], trackKey: 'bestDressed' },
+      { id: 'grandPrizes', label: 'Grand Prizes', slides: [13, 14], trackKey: 'luckyDraw' },
+      { id: 'sockGuess', label: 'Sock Guess Reveal', slides: [15], trackKey: 'luckyDraw' },
+      { id: 'finale', label: 'Finale', slides: [16], trackKey: 'finale' }
     ];
 
     function getPhaseForSlide(slideIdx) {
@@ -5945,6 +6054,21 @@
       slideSelector.appendChild(opt);
     });
 
+function setOrderFormReveal(show, opts = {}) {
+      const slide = document.getElementById('winRulesOrderSlide')
+        || slides.find?.(s => s.dataset?.title === '8. Game 2: Win Rules & Order Form')
+        || document.querySelector('[data-title="8. Game 2: Win Rules & Order Form"]');
+      if (!slide) return;
+      slide.classList.toggle('is-form-revealed', !!show);
+      const how = document.getElementById('winHowPanel');
+      const form = document.getElementById('winFormPanel');
+      if (how) how.setAttribute('aria-hidden', show ? 'true' : 'false');
+      if (form) form.setAttribute('aria-hidden', show ? 'false' : 'true');
+      if (!opts.silent) {
+        showToast(show ? 'Order form revealed' : 'How to win');
+      }
+    }
+
     function drawHowPlaySwimArrows() {
       const board = document.getElementById('howPlayHSwim');
       const svg = board?.querySelector('svg.hswim-arrows');
@@ -5976,13 +6100,12 @@
         return { x, y };
       };
       const links = [
-        ['n1', 'bottom', 'n2', 'top'],
-        ['n2', 'right', 'n3a', 'left'],
-        ['n3a', 'bottom', 'n3b', 'top'],
-        ['n3b', 'bottom', 'n3c', 'top'],
-        ['n3c', 'right', 'n4', 'left'],
-        ['n4', 'top', 'n5', 'bottom'],
-        ['n5', 'bottom', 'n6', 'top'],
+        ['n1', 'right', 'n2a', 'left'],
+        ['n2a', 'bottom', 'n2b', 'top'],
+        ['n2b', 'bottom', 'n2c', 'top'],
+        ['n2c', 'right', 'n3', 'left'],
+        ['n3', 'top', 'n4', 'bottom'],
+        ['n4', 'bottom', 'n5', 'top'],
       ];
       const paths = links.map(([a, ae, b, be]) => {
         const from = pt(a, ae);
@@ -6024,13 +6147,13 @@
       if (currentSlideIdx === SLIDE_SOCK_GUESS && prevIdx !== SLIDE_SOCK_GUESS) resetSockGuessReveal({ silent: true });
       // Always sync VDO room + viewer when entering the cook slide (room may already exist from boot)
       if (currentSlideIdx === SLIDE_COOK) connectTonyVdoStream({ silent: true });
-      if (slides[currentSlideIdx]?.dataset?.title === '8. Game 2: How to Play') {
+      if (slides[currentSlideIdx]?.dataset?.title === '9. Game 2: How to Play') {
         requestAnimationFrame(() => requestAnimationFrame(drawHowPlaySwimArrows));
       }
     }
 
     window.addEventListener('resize', () => {
-      if (slides[currentSlideIdx]?.dataset?.title === '8. Game 2: How to Play') drawHowPlaySwimArrows();
+      if (slides[currentSlideIdx]?.dataset?.title === '9. Game 2: How to Play') drawHowPlaySwimArrows();
     });
 
     let bestDressedRevealBusy = false;
