@@ -1565,34 +1565,37 @@
       padding-bottom: 0.75rem;
     }
     #winnerModal.winner-modal-voucher .festive-card {
-      max-width: min(92vw, 34rem);
-      width: min(92vw, 34rem);
+      max-width: min(94vw, 38rem);
+      width: min(94vw, 38rem);
       overflow: visible;
-      padding-top: 1rem;
-      padding-bottom: 1rem;
+      padding-top: 0.9rem;
+      padding-bottom: 0.9rem;
     }
     #modalPrizePhoto.modal-prize-voucher {
-      width: min(100%, 30rem) !important;
+      width: min(100%, 34rem) !important;
       height: auto !important;
       max-height: none !important;
       aspect-ratio: auto !important;
       overflow: visible !important;
       border-radius: 0.85rem;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.45rem;
       display: flex !important;
       align-items: center;
       justify-content: center;
+      border-style: solid;
+      background: #fff;
     }
     #modalPrizePhoto.modal-prize-voucher img {
-      /* Cap either edge so the full voucher stays visible without squish/crop */
+      /* Landscape simplified cards — keep full graphic, cap height so overlay stays compact */
       width: auto !important;
       height: auto !important;
       max-width: 100% !important;
-      max-height: min(42vh, 19rem) !important;
+      max-height: min(38vh, 17.5rem) !important;
       object-fit: contain !important;
       object-position: center center !important;
       display: block;
       background: #fff;
+      border-radius: 0.55rem;
     }
     .next-grand-preview {
       width: 100%;
