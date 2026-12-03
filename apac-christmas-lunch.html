@@ -4,12 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>APAC Christmas Lunch — Back to School Edition</title>
-  <!-- Local vendor copies (no third-party executable without integrity) -->
-  <script src="vendor/tailwindcss-3.4.16.js"></script>
-  <script src="vendor/confetti.browser.min.js"></script>
-  <script src="vendor/qrcode.min.js"></script>
-  <!-- Font Awesome (pinned + SRI; CDN allows CORS) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- QR Code CDN (for VDO.ninja phone broadcast) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -73,40 +75,29 @@
     .font-festive-script { font-family: 'Caveat', cursive; }
     .font-festive-display { font-family: 'Fredoka', sans-serif; }
 
-    /* ========== GAME 1 — festive quiz board (matches Game 2 / deck chrome) ========== */
-    .g1-quiz-board {
-      width: 100%;
-      margin-inline: auto;
-      color: #1e293b;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      position: relative;
-      border-radius: 1.5rem;
-    }
-    .g1-quiz-board.theme-rail::after {
-      content: '🎄 ❓ 📱 🎁 ❄️ ⭐';
-    }
-    .g1-aha-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      margin: 0 auto;
-      padding: 0.85rem 1.45rem;
-      border-radius: 1rem;
-      border: 2px solid #fde68a;
-      background: linear-gradient(145deg, #C8372D, #D97724);
+    /* ========== GAME 1 — HKCEE exam booklet (monochrome cover) ========== */
+    .hkcee-exam-cta {
+      display: inline-block;
+      margin: 0.85rem auto 0;
+      padding: 0.55rem 1.1rem;
+      border: 1.5px solid #111;
+      background: #111;
       color: #fff;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       text-decoration: none;
-      box-shadow: 0 14px 28px -16px rgba(200, 55, 45, 0.65);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      text-align: center;
     }
-    .g1-aha-cta:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-      color: #fff;
+    .hkcee-exam-cta:hover { background: #222; color: #fff; }
+    .hkcee-mark-caption {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 0.15rem 0 0.1rem;
     }
     .g2-brief-card {
       width: min(42rem, 94vw);
@@ -259,10 +250,6 @@
       max-width: 36rem;
       margin: 1rem auto 0;
     }
-    .g2-intro-stations.is-roles {
-      max-width: min(48rem, 94vw);
-      gap: 0.75rem;
-    }
     @media (max-width: 640px) {
       .g2-intro-stations { grid-template-columns: 1fr; }
     }
@@ -294,29 +281,6 @@
       color: #64748b;
       margin-top: 0.1rem;
     }
-    .g2-intro-station .role-rr-en {
-      margin-top: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #334155;
-      line-height: 1.3;
-    }
-    .g2-intro-station .role-rr-zh {
-      margin-top: 0.15rem;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #64748b;
-      line-height: 1.3;
-    }
-    .g2-intro-station.is-ot { border-color: rgba(217, 119, 36, 0.45); }
-    .g2-intro-station.is-ot i,
-    .g2-intro-station.is-ot strong { color: #D97724; }
-    .g2-intro-station.is-chef { border-color: rgba(200, 55, 45, 0.45); }
-    .g2-intro-station.is-chef i,
-    .g2-intro-station.is-chef strong { color: #C8372D; }
-    .g2-intro-station.is-server { border-color: rgba(30, 107, 59, 0.45); }
-    .g2-intro-station.is-server i,
-    .g2-intro-station.is-server strong { color: #1E6B3B; }
 
     /* ========== GAME 2 — kitchen accents on shared festive chrome ========== */
     .g2-kitchen-board {
@@ -659,8 +623,14 @@
       object-position: center;
       display: block;
     }
-    .slide[data-title="8. Game 2: Win Rules & Order Form"] .stage-board {
+    .slide[data-title="10. Game 2: Order & Prepare"] .stage-board {
       max-width: min(96rem, 96vw);
+    }
+    .slide[data-title="10. Game 2: Order & Prepare"] .menu-board-shell {
+      padding: 0.55rem 0.55rem 0.7rem;
+    }
+    .slide[data-title="10. Game 2: Order & Prepare"] .menu-board-chalk {
+      padding: 0.55rem 0.6rem 0.7rem;
     }
     /* Game 2 — How to Play (horizontal role swimlanes, L→R) */
     .slide[data-title="9. Game 2: How to Play"] {
@@ -683,7 +653,7 @@
       flex: 1 1 auto;
       min-height: 0;
       display: grid;
-      grid-template-columns: var(--lane-label) repeat(4, minmax(0, 1fr));
+      grid-template-columns: var(--lane-label) repeat(5, minmax(0, 1fr));
       grid-template-rows: repeat(5, minmax(0, 1fr));
       gap: 0.28rem 0.45rem;
       border: 2px solid rgba(35, 72, 106, 0.16);
@@ -815,7 +785,7 @@
       color: #1c1917;
       line-height: 1.15;
     }
-    .hswim-node.n3 .node-en {
+    .hswim-node.n4 .node-en {
       font-size: clamp(0.62rem, 1.2vh, 0.78rem);
     }
     .hswim-node .node-zh {
@@ -842,13 +812,14 @@
     .hswim-node.c-exam .node-icon,
     .hswim-node.c-exam .node-num { background: #7C3AED; }
     /* Positions: cols 2–6 = flow stages; rows 1–5 = roles */
-    .hswim-node.n1 { grid-row: 2; grid-column: 2; }
-    .hswim-node.n2a { grid-row: 2; grid-column: 3; }
-    .hswim-node.n2b { grid-row: 3; grid-column: 3; }
-    .hswim-node.n2c { grid-row: 4; grid-column: 3; }
-    .hswim-node.n3 { grid-row: 4; grid-column: 4; }
-    .hswim-node.n4 { grid-row: 1; grid-column: 5; }
-    .hswim-node.n5 { grid-row: 5; grid-column: 5; }
+    .hswim-node.n1 { grid-row: 1; grid-column: 2; }
+    .hswim-node.n2 { grid-row: 2; grid-column: 3; }
+    .hswim-node.n3a { grid-row: 2; grid-column: 4; }
+    .hswim-node.n3b { grid-row: 3; grid-column: 4; }
+    .hswim-node.n3c { grid-row: 4; grid-column: 4; }
+    .hswim-node.n4 { grid-row: 4; grid-column: 5; }
+    .hswim-node.n5 { grid-row: 1; grid-column: 6; }
+    .hswim-node.n6 { grid-row: 5; grid-column: 6; }
     .hswim-arrows {
       position: absolute;
       inset: 0;
@@ -886,189 +857,105 @@
       }
       .hswim-label small { display: none; }
       .hswim-node.n1,
-      .hswim-node.n2a,
-      .hswim-node.n2b,
-      .hswim-node.n2c,
-      .hswim-node.n3,
+      .hswim-node.n2,
+      .hswim-node.n3a,
+      .hswim-node.n3b,
+      .hswim-node.n3c,
       .hswim-node.n4,
-      .hswim-node.n5 {
+      .hswim-node.n5,
+      .hswim-node.n6 {
         grid-column: 2;
       }
       .hswim-node.n1 { grid-row: 1; }
-      .hswim-node.n2a { grid-row: 2; }
-      .hswim-node.n2b { grid-row: 3; }
-      .hswim-node.n2c { grid-row: 4; }
-      .hswim-node.n3 { grid-row: 5; }
+      .hswim-node.n2 { grid-row: 2; }
+      .hswim-node.n3a { grid-row: 3; }
+      .hswim-node.n3b { grid-row: 4; }
+      .hswim-node.n3c { grid-row: 5; }
       .hswim-node.n4 { grid-row: 6; }
       .hswim-node.n5 { grid-row: 7; }
-      .hswim-label.r1 { grid-row: 6; }
-      .hswim-label.r2 { grid-row: 1 / span 2; }
-      .hswim-label.r3 { grid-row: 3; }
-      .hswim-label.r4 { grid-row: 4 / span 2; }
-      .hswim-label.r5 { grid-row: 7; }
+      .hswim-node.n6 { grid-row: 8; }
+      .hswim-label.r1 { grid-row: 1; }
+      .hswim-label.r2 { grid-row: 2; }
+      .hswim-label.r3 { grid-row: 4; }
+      .hswim-label.r4 { grid-row: 5 / span 2; }
+      .hswim-label.r5 { grid-row: 8; }
       .hswim-arrows { display: none; }
     }
 
-    /* Game 2 — How to win, then reveal order form */
-    .slide[data-title="8. Game 2: Win Rules & Order Form"] {
-      padding-top: 2.4rem;
-      padding-bottom: 3rem;
+    /* Game 2 — Order & Prepare (kitchen pass) */
+    .slide[data-title="10. Game 2: Order & Prepare"] {
+      padding-top: 3.0rem;
+      padding-bottom: 3.5rem;
       padding-left: 0.75rem;
       padding-right: 0.75rem;
     }
-    .slide[data-title="8. Game 2: Win Rules & Order Form"] .rules-form-board {
+    .slide[data-title="10. Game 2: Order & Prepare"] .order-prep-board {
       width: 100%;
-      max-width: min(56rem, 96vw);
+      max-width: min(98rem, 98vw);
       flex: 1 1 auto;
       min-height: 0;
       max-height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
-      padding: 1.15rem 1.15rem 1rem;
+      gap: 0.55rem;
+      padding: 1.15rem 0.75rem 0.75rem;
       margin-inline: auto;
     }
-    .slide[data-title="8. Game 2: Win Rules & Order Form"].is-form-revealed .rules-form-board {
-      max-width: min(98rem, 98vw);
+    .slide[data-title="10. Game 2: Order & Prepare"] .menu-set-card {
+      border-radius: 0;
+      border: 1.5px solid #111 !important;
+      background: #fffef8;
+      box-shadow: none;
     }
-    .win-how-panel,
-    .win-form-panel {
+    .slide[data-title="10. Game 2: Order & Prepare"] .order-prep-form {
+      border-radius: 0;
+      border: 1.5px solid #111 !important;
+      background: #fff;
+      box-shadow: none;
+    }
+    .order-prep-grid {
       flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      align-items: stretch;
+    }
+    @media (min-width: 1024px) {
+      .order-prep-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      }
+    }
+    .order-prep-menus {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+      min-height: 0;
+    }
+    @media (max-width: 640px) {
+      .order-prep-menus {
+        grid-template-columns: 1fr;
+      }
+    }
+    .order-prep-menus .menu-set-card {
+      padding: 0.45rem 0.45rem 0.55rem;
+      min-width: 0;
+    }
+    .order-prep-menus .menu-photo-box {
+      width: 100%;
+      max-height: min(42vh, 320px);
+      margin-bottom: 0.3rem;
+    }
+    .order-prep-form {
       min-height: 0;
       display: flex;
       flex-direction: column;
+      gap: 0.35rem;
     }
-    .slide[data-title="8. Game 2: Win Rules & Order Form"].is-form-revealed .win-how-panel,
-    .slide[data-title="8. Game 2: Win Rules & Order Form"]:not(.is-form-revealed) .win-form-panel {
-      display: none;
-    }
-    .win-how-panel .g2-brief-rules {
-      margin-top: 1rem;
-      gap: 1rem;
-      flex: 1 1 auto;
-      justify-content: center;
-    }
-    .win-how-panel .g2-brief-rules li {
-      padding-bottom: 1rem;
-    }
-    .win-how-panel .g2-brief-rules strong {
-      font-size: clamp(1.15rem, 2.4vh, 1.55rem);
-    }
-    .win-how-panel .g2-brief-rules .en {
-      font-size: clamp(1rem, 2.1vh, 1.25rem);
-      margin-top: 0.3rem;
-    }
-    .win-how-panel .g2-brief-rules .zh {
-      font-size: clamp(0.88rem, 1.8vh, 1.05rem);
-      margin-top: 0.2rem;
-    }
-    .win-how-panel .g2-brief-num {
-      width: 2.25rem;
-      height: 2.25rem;
-      font-size: 1.15rem;
-    }
-    .win-reveal-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      margin: 1.1rem auto 0;
-      padding: 0.85rem 1.45rem;
-      border-radius: 999px;
-      border: 0;
-      cursor: pointer;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 800;
-      font-size: clamp(0.95rem, 2vh, 1.15rem);
-      color: #fff;
-      background: linear-gradient(145deg, #1E6B3B, #14532D);
-      box-shadow: 0 12px 28px -16px rgba(30, 107, 59, 0.7);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-    .win-reveal-btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.05);
-    }
-    .win-reveal-btn.secondary {
-      background: linear-gradient(145deg, #23486A, #1e3a55);
-      box-shadow: 0 12px 28px -16px rgba(35, 72, 106, 0.7);
-    }
-    .win-form-panel {
-      gap: 0.45rem;
-    }
-    .win-form-panel .order-sheet-frame {
+    .order-prep-form .order-sheet-frame {
       flex: 1 1 auto;
       min-height: 0;
-      max-height: none;
-    }
-    .win-form-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 0.85rem;
-      flex: 0 0 auto;
-    }
-    /* Game 2 — Floor get ready */
-    .slide[data-title="10. Game 2: Floor — Get Ready"] {
-      padding-top: 2.4rem;
-      padding-bottom: 3rem;
-    }
-    .floor-ready-card {
-      width: min(52rem, 94vw);
-      margin-inline: auto;
-      background:
-        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(217, 119, 36, 0.16), transparent 70%),
-        rgba(255, 255, 255, 0.96);
-    }
-    .floor-ready-card.theme-rail::after {
-      background: linear-gradient(180deg, #D97724, #C8372D, #1E6B3B);
-    }
-    .floor-ready-points {
-      display: grid;
-      gap: 0.85rem;
-      max-width: 36rem;
-      margin: 1.35rem auto 0;
-      text-align: left;
-    }
-    .floor-ready-point {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 0.85rem;
-      align-items: start;
-      padding: 0.85rem 1rem;
-      border-radius: 1rem;
-      border: 1.5px solid rgba(217, 119, 36, 0.35);
-      background: rgba(255, 251, 235, 0.9);
-    }
-    .floor-ready-num {
-      width: 2rem;
-      height: 2rem;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
-      color: #fff;
-      background: #D97724;
-      flex-shrink: 0;
-    }
-    .floor-ready-point strong {
-      display: block;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #C8372D;
-      line-height: 1.2;
-    }
-    .floor-ready-point span {
-      display: block;
-      margin-top: 0.25rem;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #475569;
-      line-height: 1.35;
+      max-height: min(58vh, 560px);
     }
     .order-sheet-toolbar {
       display: flex;
@@ -1124,8 +1011,177 @@
       transform: rotate(-6deg);
       opacity: 0.85;
     }
+    /* Game 2 kitchen mission brief */
+    .slide[data-title="8. Game 2: Mission Brief"] {
+      padding-top: 2.4rem;
+      padding-bottom: 3rem;
+    }
     /* Game 2 boards share festive-card chrome; accent classes above */
 
+    .hkcee-cover {
+      width: 100%;
+      max-width: min(58rem, 96vw);
+      margin-inline: auto;
+      background: #fff;
+      color: #111;
+      border: 1.5px solid #111;
+      border-radius: 0;
+      box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.7),
+        0 18px 40px -22px rgba(35, 72, 106, 0.28);
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(12rem, 0.72fr);
+      min-height: min(78vh, 44rem);
+      font-family: Arial, Helvetica, sans-serif;
+      position: relative;
+    }
+    @media (max-width: 900px) {
+      .hkcee-cover { grid-template-columns: 1fr; }
+      .hkcee-side { border-left: 0; border-top: 1.5px solid #111; }
+    }
+    .hkcee-main {
+      padding: 1.15rem 1.05rem 0.9rem 1.15rem;
+      border-right: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .hkcee-paper-code {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .hkcee-diag {
+      width: 4.6rem;
+      height: 1.05rem;
+      margin: 0.4rem 0 0.7rem;
+      background: #111;
+      transform: skewX(-32deg);
+      transform-origin: left center;
+    }
+    .hkcee-authority {
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+    .hkcee-paper-title {
+      text-align: center;
+      margin-top: 0.85rem;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+    .hkcee-paper-sub {
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+    .hkcee-time {
+      text-align: center;
+      font-size: 0.82rem;
+      margin-top: 0.55rem;
+      line-height: 1.45;
+    }
+    .hkcee-instructions-label {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      margin: 1.1rem 0 0.55rem;
+      text-align: left;
+    }
+    .hkcee-instructions {
+      margin: 0;
+      padding-left: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: clamp(0.88rem, 1.55vw, 1.02rem);
+      line-height: 1.45;
+    }
+    .hkcee-instructions li { padding-left: 0.15rem; }
+    .hkcee-instructions .zh {
+      display: block;
+      font-size: 0.86em;
+      color: #333;
+      margin-top: 0.15rem;
+    }
+    .hkcee-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      font-size: 0.68rem;
+      text-align: center;
+      color: #222;
+      line-height: 1.4;
+    }
+    .hkcee-side {
+      padding: 1.15rem 0.65rem 0.75rem;
+      border-left: 1.5px solid #111;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .hkcee-barcode {
+      border: 1.5px solid #111;
+      min-height: 4.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.5rem;
+    }
+    .hkcee-cand-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+    .hkcee-cand-boxes {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      border: 1.5px solid #111;
+    }
+    .hkcee-cand-boxes span {
+      aspect-ratio: 1;
+      border-right: 1px solid #111;
+    }
+    .hkcee-cand-boxes span:last-child { border-right: 0; }
+    .hkcee-mark-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.65rem;
+      line-height: 1.2;
+    }
+    .hkcee-mark-table th,
+    .hkcee-mark-table td {
+      border: 1px solid #111;
+      padding: 0.28rem 0.2rem;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .hkcee-mark-table th {
+      font-weight: 700;
+      background: #f0f0f0;
+    }
+    .hkcee-mark-table .shade { background: #e6e6e6; }
+    .hkcee-mark-table .tall { height: 1.55rem; }
+    .hkcee-check-box {
+      border: 1.5px solid #111;
+      padding: 0.4rem 0.35rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-align: center;
+    }
     .lab-live-bar {
       background:
         linear-gradient(90deg, rgba(200,55,45,0.08), rgba(30,107,59,0.08)),
@@ -1145,6 +1201,25 @@
       border: 1px solid rgba(35, 72, 106, 0.2);
     }
     .menu-board-grid-light {
+      margin-top: 0.35rem;
+    }
+    .slide[data-title="10. Game 2: Order & Prepare"] .menu-board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    @media (max-width: 900px) {
+      .slide[data-title="10. Game 2: Order & Prepare"] .menu-board-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .slide[data-title="10. Game 2: Order & Prepare"] .order-sheet-slide {
+      width: 100%;
+      max-width: min(72rem, 96vw);
+      margin-inline: auto;
+    }
+    .slide[data-title="10. Game 2: Order & Prepare"] .order-sheet-frame {
+      max-height: min(58vh, 560px);
       margin-top: 0.35rem;
     }
     .catwalk-yearbook {
@@ -1304,31 +1379,17 @@
       from { transform: scale(1); }
       to { transform: scale(1.03); }
     }
-    #winnerModal.winner-modal-voucher {
-      overflow-y: auto;
-      align-items: flex-start;
-      padding-top: 1.25rem;
-      padding-bottom: 1.25rem;
-    }
     #winnerModal.winner-modal-voucher .festive-card {
-      max-width: min(96vw, 76rem);
-      width: min(96vw, 76rem);
-      overflow: visible;
+      max-width: min(92vw, 40rem);
     }
     #modalPrizePhoto.modal-prize-voucher {
-      width: 100% !important;
-      height: auto !important;
-      max-height: none !important;
-      aspect-ratio: auto !important;
-      overflow: visible !important;
+      width: min(100%, 34rem);
+      height: auto;
+      aspect-ratio: 4 / 3;
+      max-height: min(42vh, 22rem);
     }
     #modalPrizePhoto.modal-prize-voucher img {
-      width: 100% !important;
-      height: auto !important;
-      max-height: none !important;
       object-fit: contain !important;
-      object-position: center center !important;
-      display: block;
       background: #fff;
     }
     .next-grand-preview {
@@ -1452,184 +1513,6 @@
       opacity: 1;
       transform: translate(-50%, 0);
       pointer-events: auto;
-    }
-
-    /* Presenter rundown tracker — hover hit-zone (hidden until mouse over / panel open / R) */
-    #rundownChip {
-      position: fixed;
-      top: 0;
-      right: 0;
-      z-index: 62;
-      width: 11rem;
-      min-height: 3.25rem;
-      padding: 0.55rem 0.65rem 0.35rem;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.35rem;
-      max-width: min(22rem, calc(100vw - 1.5rem));
-      pointer-events: auto;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    #rundownChipBtn {
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(15, 23, 42, 0.88);
-      color: #fff;
-      border-radius: 999px;
-      padding: 0.4rem 0.75rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      cursor: pointer;
-      box-shadow: 0 10px 28px -12px rgba(15,23,42,0.55);
-      backdrop-filter: blur(10px);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      visibility: hidden;
-      opacity: 0;
-      transform: translateY(-6px);
-      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-      pointer-events: none;
-    }
-    #rundownChip:hover #rundownChipBtn,
-    #rundownChip:focus-within #rundownChipBtn,
-    #rundownChip.is-open #rundownChipBtn {
-      visibility: visible;
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    #rundownChipBtn .rd-clock { font-variant-numeric: tabular-nums; font-family: ui-monospace, monospace; }
-    #rundownChipBtn .rd-seg { max-width: 9.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #rundownChipBtn .rd-remain {
-      font-variant-numeric: tabular-nums;
-      font-family: ui-monospace, monospace;
-      padding: 0.1rem 0.4rem;
-      border-radius: 999px;
-      background: rgba(30,107,59,0.95);
-    }
-    #rundownChipBtn.is-warn .rd-remain { background: rgba(217,119,36,0.95); }
-    #rundownChipBtn.is-over .rd-remain { background: rgba(200,55,45,0.98); animation: rdPulse 1s ease-in-out infinite; }
-    @keyframes rdPulse {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.18); }
-    }
-    #rundownPanel {
-      width: min(22rem, calc(100vw - 1.5rem));
-      background: rgba(15, 23, 42, 0.94);
-      color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 1rem;
-      padding: 0.75rem 0.8rem 0.85rem;
-      box-shadow: 0 18px 40px -18px rgba(0,0,0,0.55);
-      backdrop-filter: blur(12px);
-      display: none;
-      margin-right: 0.1rem;
-    }
-    #rundownPanel.is-open { display: block; }
-    #rundownChip.is-open {
-      width: auto;
-      max-width: min(22rem, calc(100vw - 1.5rem));
-    }
-    #rundownPanel h3 {
-      margin: 0 0 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #fde68a;
-    }
-    #rundownPanel .rd-meta {
-      font-size: 0.68rem;
-      color: #cbd5e1;
-      margin-bottom: 0.55rem;
-      line-height: 1.35;
-    }
-    #rundownPanel .rd-modes {
-      display: flex;
-      gap: 0.3rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.55rem;
-    }
-    #rundownPanel .rd-modes button {
-      border: 1px solid rgba(148,163,184,0.45);
-      background: rgba(30,41,59,0.9);
-      color: #e2e8f0;
-      font-size: 0.62rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      border-radius: 999px;
-      padding: 0.28rem 0.55rem;
-      cursor: pointer;
-    }
-    #rundownPanel .rd-modes button.is-active {
-      background: #1E6B3B;
-      border-color: #4ade80;
-      color: #fff;
-    }
-    #rundownList {
-      max-height: min(42vh, 22rem);
-      overflow: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      padding-right: 0.15rem;
-    }
-    .rd-item {
-      text-align: left;
-      width: 100%;
-      border: 1px solid rgba(71,85,105,0.7);
-      background: rgba(30,41,59,0.75);
-      color: #e2e8f0;
-      border-radius: 0.65rem;
-      padding: 0.4rem 0.5rem;
-      cursor: pointer;
-      display: grid;
-      grid-template-columns: 4.4rem 1fr auto;
-      gap: 0.35rem;
-      align-items: start;
-    }
-    .rd-item:hover { border-color: rgba(251,191,36,0.55); }
-    .rd-item.is-current {
-      border-color: #4ade80;
-      background: rgba(30,107,59,0.35);
-      box-shadow: inset 0 0 0 1px rgba(74,222,128,0.25);
-    }
-    .rd-item.is-over {
-      border-color: #f87171;
-      background: rgba(200,55,45,0.28);
-    }
-    .rd-item .rd-time {
-      font-family: ui-monospace, monospace;
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #93c5fd;
-      line-height: 1.25;
-    }
-    .rd-item .rd-title {
-      font-size: 0.68rem;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-    .rd-item .rd-sub {
-      grid-column: 2 / -1;
-      font-size: 0.58rem;
-      color: #94a3b8;
-      line-height: 1.3;
-    }
-    .rd-item .rd-badge {
-      font-size: 0.58rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: #fef3c7;
-    }
-    #rundownHint {
-      margin-top: 0.45rem;
-      font-size: 0.58rem;
-      color: #94a3b8;
-      line-height: 1.35;
     }
 
     /* Hover-only BGM light-bulb switch (top-left hit zone) */
@@ -2649,7 +2532,7 @@
       to { height: 34px; }
     }
 
-    /* Sock Guess reveal — after 2nd buffet */
+    /* Sock Guess reveal — after grand prize draw */
     .sock-reveal-stage {
       position: relative;
       overflow: hidden;
@@ -3430,56 +3313,78 @@
 
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 6: GAME 1 SESSION INTRO (FESTIVE — MATCHES DECK CHROME)         -->
+  <!-- SLIDE 6: GAME 1 SESSION INTRO (HKCEE EXAM COVER)                      -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="6. Game 1: Make a Guess — Intro">
-    <div class="g1-quiz-board festive-card theme-rail canteen-frame stage-card rounded-3xl border-4 border-[#C8372D] px-6 py-8 sm:px-10 sm:py-10 text-center">
-      <div class="relative z-10">
-        <span class="g2-ticket mb-3" style="background:linear-gradient(145deg,#C8372D,#D97724);"><i class="fa-solid fa-mobile-screen"></i> Live class quiz · 即時課堂測驗</span>
-        <p class="g2-kitchen-kicker mb-2" contenteditable="true">Phones out · AhaSlides · 2026-XMAS GAME 1</p>
-        <h1 class="g2-kitchen-title text-3xl sm:text-5xl md:text-6xl text-[#C8372D]" contenteditable="true">
-          MAKE A GUESS
-        </h1>
-        <h2 class="g2-kitchen-sub text-xl sm:text-2xl mt-2" contenteditable="true">
-          遊戲一：猜一猜
-        </h2>
-        <div class="g2-intro-icons" aria-hidden="true">
-          <div class="g2-intro-icon ticket" title="Phone quiz"><i class="fa-solid fa-mobile-screen-button"></i></div>
-          <div class="g2-intro-icon board" title="Questions"><i class="fa-solid fa-circle-question"></i></div>
-          <div class="g2-intro-icon chef" title="Guess"><i class="fa-solid fa-lightbulb"></i></div>
-          <div class="g2-intro-icon tray" title="Fast answers"><i class="fa-solid fa-bolt"></i></div>
-          <div class="g2-intro-icon timer" title="Live scores"><i class="fa-solid fa-ranking-star"></i></div>
-          <div class="g2-intro-icon pass" title="Team cheer"><i class="fa-solid fa-hands-clapping"></i></div>
+  <section class="slide flex-col items-center justify-center" data-title="6. Game 1: Make a Guess — Intro">
+    <div class="hkcee-cover" role="document" aria-label="Game 1 HKCEE-style exam booklet cover">
+      <div class="hkcee-main">
+        <div class="hkcee-paper-code" contenteditable="true">2026-XMAS GAME 1 · PAPER A</div>
+        <div class="hkcee-diag" aria-hidden="true"></div>
+        <div class="hkcee-authority" contenteditable="true">
+          APAC CHRISTMAS LUNCH AUTHORITY<br />
+          SCHOOL QUIZ EXAMINATION 2026
         </div>
-        <div class="g2-intro-stations">
-          <div class="g2-intro-station">
-            <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
-            <strong contenteditable="true">Join on phone</strong>
-            <span contenteditable="true">掃碼入場 · AhaSlides</span>
-          </div>
-          <div class="g2-intro-station">
-            <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>
-            <strong contenteditable="true">Tap your guess</strong>
-            <span contenteditable="true">快答 · 猜一猜</span>
-          </div>
-          <div class="g2-intro-station">
-            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
-            <strong contenteditable="true">Cheer the leaders</strong>
-            <span contenteditable="true">排行榜 · 歡呼</span>
-          </div>
+        <h1 class="hkcee-paper-title" contenteditable="true">GAME 1: MAKE A GUESS</h1>
+        <div class="hkcee-paper-sub" contenteditable="true">Question-Answer Book · 遊戲一：猜一猜</div>
+        <div class="hkcee-time" contenteditable="true">
+          Phones out · Live class quiz<br />
+          This paper must be answered on your phone
         </div>
-        <p class="mt-4 text-sm sm:text-base font-bold text-slate-700" contenteditable="true">
-          Answer every question · Guess wisely · 請回答全部題目
-        </p>
-        <div class="mt-5 flex flex-col items-center gap-2">
-          <button type="button" id="ahaPresenterLaunchBtn" onclick="openAhaSlidesSession()" class="g1-aha-cta cursor-pointer">
-            <i class="fa-solid fa-play"></i> Open AhaSlides · 開始測驗
-          </button>
-          <p class="text-[11px] sm:text-xs font-semibold text-slate-500 max-w-md" contenteditable="true">
-            Paste the audience / join link at event time (never ship a presenter control URL).
-          </p>
+        <div class="hkcee-instructions-label">INSTRUCTIONS</div>
+        <ol class="hkcee-instructions" contenteditable="true">
+          <li>Write nothing on this cover until the quiz opens.
+            <span class="zh">測驗開始前請勿在封面書寫。</span>
+          </li>
+          <li>When instructed, use your phone to join the live class quiz.
+            <span class="zh">按指示用手機加入即時課堂測驗。</span>
+          </li>
+          <li>Answer all questions. Guess wisely.
+            <span class="zh">請回答全部題目，小心作答。</span>
+          </li>
+          <li>Do not turn over until told to do so.
+            <span class="zh">未獲指示前請勿翻頁。</span>
+          </li>
+        </ol>
+        <div style="text-align:center;margin-top:0.65rem;">
+          <a id="ahaPresenterLaunchBtn" href="https://presenter.ahaslides.com/share/1793154443570-hpjbw2yzme/present" target="_blank" rel="noopener noreferrer"
+             onclick="pauseBgmForPresenterTab()" class="hkcee-exam-cta">
+            OPEN AHASLIDES · 開卷
+          </a>
+        </div>
+        <div class="hkcee-footer" contenteditable="true">
+          © Hong Kong Examinations style homage · APAC Christmas Lunch 2026<br />
+          考試卷封面格式致敬 · 聖誕午餐活動專用
         </div>
       </div>
+
+        <aside class="hkcee-side" aria-label="Examination administration panel">
+          <div class="hkcee-barcode">Please stick the<br />barcode label here</div>
+          <div class="hkcee-cand-label">Candidate Number</div>
+          <div class="hkcee-cand-boxes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="hkcee-mark-caption">Marker’s Use Only</div>
+          <table class="hkcee-mark-table" aria-hidden="true">
+            <thead><tr><th>Question No.</th><th>Marks</th><th>Marks</th></tr></thead>
+            <tbody>
+              <tr><td>1–2</td><td class="tall"></td><td class="tall shade"></td></tr>
+              <tr><td>3–4</td><td class="tall"></td><td class="tall shade"></td></tr>
+              <tr><td>5–6</td><td class="tall"></td><td class="tall shade"></td></tr>
+              <tr><td>7–8</td><td class="tall"></td><td class="tall shade"></td></tr>
+              <tr><td>Total</td><td class="tall"></td><td class="tall shade"></td></tr>
+            </tbody>
+          </table>
+          <div class="hkcee-check-box">Checker’s Use Only</div>
+          <div class="hkcee-mark-caption">Examiner’s Use Only</div>
+          <table class="hkcee-mark-table" aria-hidden="true">
+            <thead><tr><th>Question No.</th><th>Marks</th><th>Marks</th></tr></thead>
+            <tbody>
+              <tr><td>9</td><td class="tall"></td><td class="tall shade"></td></tr>
+              <tr><td>10</td><td class="tall"></td><td class="tall shade"></td></tr>
+              <tr><td>Total</td><td class="tall"></td><td class="tall shade"></td></tr>
+            </tbody>
+          </table>
+          <div class="hkcee-check-box">Checker’s Use Only</div>
+          <p style="font-size:0.62rem;margin:0.2rem 0 0;line-height:1.3;">* To be filled in by the candidate</p>
+        </aside>
     </div>
   </section>
 
@@ -3505,97 +3410,64 @@
           <div class="g2-intro-icon timer" title="10-minute rush"><i class="fa-solid fa-stopwatch"></i></div>
           <div class="g2-intro-icon pass" title="Kitchen pass"><i class="fa-solid fa-kitchen-set"></i></div>
         </div>
-        <p class="g2-kitchen-kicker mt-3 mb-1" contenteditable="true">Team of 3 · Roles &amp; responsibilities · 三人職責</p>
-        <div class="g2-intro-stations is-roles">
-          <div class="g2-intro-station is-ot">
-            <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
-            <strong contenteditable="true">Order Taker</strong>
-            <span contenteditable="true">落單員</span>
-            <p class="role-rr-en" contenteditable="true">Collect forms from tables · brief the Chef</p>
-            <p class="role-rr-zh" contenteditable="true">到各枱收單 · 向大廚講單</p>
+        <div class="g2-intro-stations">
+          <div class="g2-intro-station">
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            <strong contenteditable="true">Take orders</strong>
+            <span contenteditable="true">落單 · tickets</span>
           </div>
-          <div class="g2-intro-station is-chef">
+          <div class="g2-intro-station">
             <i class="fa-solid fa-fire-burner" aria-hidden="true"></i>
-            <strong contenteditable="true">Chef</strong>
-            <span contenteditable="true">大廚</span>
-            <p class="role-rr-en" contenteditable="true">Fetch the right ingredients from the pool</p>
-            <p class="role-rr-zh" contenteditable="true">按單到食材池取料</p>
+            <strong contenteditable="true">Cook on the pass</strong>
+            <span contenteditable="true">廚房衝刺 · plates</span>
           </div>
-          <div class="g2-intro-station is-server">
+          <div class="g2-intro-station">
             <i class="fa-solid fa-bell-concierge" aria-hidden="true"></i>
-            <strong contenteditable="true">Server</strong>
-            <span contenteditable="true">樓面侍應</span>
-            <p class="role-rr-en" contenteditable="true">Load tray · deliver with form · help verify</p>
-            <p class="role-rr-zh" contenteditable="true">上托盤 · 連單送回 · 協助核對</p>
+            <strong contenteditable="true">Serve &amp; check</strong>
+            <span contenteditable="true">送餐 · examiner</span>
           </div>
         </div>
         <p class="mt-4 text-sm sm:text-base font-bold text-slate-700" contenteditable="true">
-          Forms ready first · clock starts when Order Takers collect · 十分鐘廚房衝刺
+          Team of 3 · Tickets flying · 十分鐘廚房衝刺
         </p>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 8: GAME 2 — HOW TO WIN → reveal order form                      -->
+  <!-- SLIDE 8: GAME 2 — MISSION BRIEF                                       -->
   <!-- ===================================================================== -->
-  <section id="winRulesOrderSlide" class="slide flex-col items-stretch justify-center" data-title="8. Game 2: Win Rules & Order Form">
-    <div class="stage-board g2-kitchen-board festive-card theme-rail canteen-frame rules-form-board" role="document" aria-label="Game 2 how to win and order form">
-      <input type="file" id="productPhotoInput" accept="image/*" class="hidden" />
-
-      <div class="win-how-panel" id="winHowPanel">
-        <div class="shrink-0 text-center relative z-10">
-          <span class="g2-ticket mb-1.5"><i class="fa-solid fa-trophy"></i> Game 2 rules</span>
-          <h1 class="g2-kitchen-title text-2xl sm:text-4xl md:text-5xl" contenteditable="true">How to win</h1>
-          <h2 class="g2-kitchen-sub text-base sm:text-xl mt-1" contenteditable="true">勝出規則</h2>
-        </div>
-        <ol class="g2-brief-rules">
-          <li>
-            <span class="g2-brief-num">1</span>
-            <div contenteditable="true">
-              <strong>Two orders · 10 minutes</strong>
-              <span class="en">Each team must complete two orders within 10 minutes.</span>
-              <span class="zh">每隊須於 10 分鐘內完成兩張訂單。</span>
-            </div>
-          </li>
-          <li>
-            <span class="g2-brief-num">2</span>
-            <div contenteditable="true">
-              <strong>Forms on your tables</strong>
-              <span class="en">You’ll find order forms on your tables.</span>
-              <span class="zh">落單紙已放在各枱上。</span>
-            </div>
-          </li>
-          <li>
-            <span class="g2-brief-num">3</span>
-            <div contenteditable="true">
-              <strong>Fastest correct wins</strong>
-              <span class="en">The fastest team to get both orders right wins!</span>
-              <span class="zh">最快且兩單都正確的隊伍勝出！</span>
-            </div>
-          </li>
-        </ol>
-        <button type="button" id="revealOrderFormBtn" class="win-reveal-btn" onclick="setOrderFormReveal(true)">
-          <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-          Show order form · 顯示落單紙
-        </button>
-      </div>
-
-      <div class="win-form-panel" id="winFormPanel">
-        <div class="win-form-toolbar">
-          <div class="text-left min-w-0">
-            <p class="g2-exam-sub text-base sm:text-lg leading-tight" contenteditable="true">Sample Order Form · 範本落單紙</p>
-            <p class="text-[11px] sm:text-sm text-slate-600 font-semibold mt-0.5" contenteditable="true">This is what the form looks like · 落單紙長這樣</p>
+  <section class="slide flex-col items-center justify-center" data-title="8. Game 2: Mission Brief">
+    <div class="g2-brief-card festive-card theme-rail canteen-frame rounded-3xl border-4 border-[#1E6B3B]" role="document" aria-label="Game 2 mission brief">
+      <p class="g2-kitchen-kicker mb-1" contenteditable="true">Game 2 rules · 遊戲二規則</p>
+      <h1 class="g2-kitchen-title text-3xl sm:text-4xl" contenteditable="true">MISSION BRIEF</h1>
+      <h2 class="g2-kitchen-sub text-base sm:text-lg mt-1 mb-1" contenteditable="true">料理狂熱者 · Team of 3 · 10 minutes</h2>
+      <ol class="g2-brief-rules">
+        <li>
+          <span class="g2-brief-num">1</span>
+          <div contenteditable="true">
+            <strong>Form up</strong>
+            <span class="en">Each table forms a team of 3.</span>
+            <span class="zh">每桌組成三人小組。</span>
           </div>
-          <button type="button" class="win-reveal-btn secondary" onclick="setOrderFormReveal(false)">
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-            Back to How to win
-          </button>
-        </div>
-        <div id="orderFormPhotoBox" class="order-sheet-frame rounded-xl border-2 border-solid border-[#23486A]/40 overflow-hidden">
-          <img src="media/order-sheet/order-sheet.png" alt="SSOB School Home Economics exam order sheet — Orders A–C" class="order-sheet-img" />
-        </div>
-      </div>
+        </li>
+        <li>
+          <span class="g2-brief-num">2</span>
+          <div contenteditable="true">
+            <strong>Double orders</strong>
+            <span class="en">Complete 1 head-table order + 1 other-table order.</span>
+            <span class="zh">完成主桌 1 張訂單 + 其他桌 1 張訂單。</span>
+          </div>
+        </li>
+        <li>
+          <span class="g2-brief-num">3</span>
+          <div contenteditable="true">
+            <strong>Fastest wins</strong>
+            <span class="en">Within 10 minutes, the fastest correct team wins.</span>
+            <span class="zh">限時 10 分鐘，最快且正確的隊伍勝出。</span>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -3610,11 +3482,8 @@
           How the game is played
         </h1>
         <h2 class="g2-kitchen-sub text-sm sm:text-base mt-0.5" contenteditable="true">
-          遊戲玩法 · 鐘響即計時 · 五步衝刺
+          遊戲玩法 · 食堂六步 · 三人小組
         </h2>
-        <p class="text-[11px] sm:text-sm font-bold text-slate-600 mt-1" contenteditable="true">
-          Forms ready before start · Step 1 Collect starts the clock · 開鐘前表格已填妥，落單員收單即計時
-        </p>
       </div>
 
       <div class="hswim" id="howPlayHSwim" role="group" aria-label="Game 2 how to play horizontal swimlanes">
@@ -3655,58 +3524,66 @@
           <span class="hswim-role-text"><strong>Examiner</strong><small>考官</small></span>
         </div>
 
-        <article class="hswim-node c-ot n1" data-hswim="n1">
-          <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span>
+        <article class="hswim-node c-tables n1" data-hswim="n1">
+          <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-pen-to-square"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">1</span>Collect forms</p>
-            <p class="node-zh" contenteditable="true">落單員到各枱收單</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">1</span>Place order</p>
+            <p class="node-zh" contenteditable="true">按落單紙落單</p>
           </div>
         </article>
 
-        <article class="hswim-node c-ot n2a" data-hswim="n2a">
+        <article class="hswim-node c-ot n2" data-hswim="n2">
+          <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span>
+          <div class="node-copy">
+            <p class="node-en" contenteditable="true"><span class="node-num">2</span>Collect orders</p>
+            <p class="node-zh" contenteditable="true">向負責枱收單</p>
+          </div>
+        </article>
+
+        <article class="hswim-node c-ot n3a" data-hswim="n3a">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-comments"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">2</span>Brief Chef</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">3</span>Brief Chef</p>
             <p class="node-zh" contenteditable="true">向大廚講單</p>
           </div>
         </article>
 
-        <article class="hswim-node c-chef n2b" data-hswim="n2b">
+        <article class="hswim-node c-chef n3b" data-hswim="n3b">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-basket-shopping"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">2</span>Fetch food</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">3</span>Fetch food</p>
             <p class="node-zh" contenteditable="true">食材池取料</p>
           </div>
         </article>
 
-        <article class="hswim-node c-server n2c" data-hswim="n2c">
+        <article class="hswim-node c-server n3c" data-hswim="n3c">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">2</span>Load tray</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">3</span>Load tray</p>
             <p class="node-zh" contenteditable="true">食材上托盤</p>
           </div>
         </article>
 
-        <article class="hswim-node c-server n3" data-hswim="n3">
+        <article class="hswim-node c-server n4" data-hswim="n4">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-bell-concierge"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">3</span>Deliver tray + form</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">4</span>Deliver Tray with Order Form</p>
             <p class="node-zh" contenteditable="true">送回托盤連落單紙</p>
           </div>
         </article>
 
-        <article class="hswim-node c-tables n4" data-hswim="n4">
+        <article class="hswim-node c-tables n5" data-hswim="n5">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">4</span>Verify & tick</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">5</span>Verify & tick</p>
             <p class="node-zh" contenteditable="true">核對並勾選完成</p>
           </div>
         </article>
 
-        <article class="hswim-node c-exam n5" data-hswim="n5">
+        <article class="hswim-node c-exam n6" data-hswim="n6">
           <span class="node-icon" aria-hidden="true"><i class="fa-solid fa-trophy"></i></span>
           <div class="node-copy">
-            <p class="node-en" contenteditable="true"><span class="node-num">5</span>Fastest wins</p>
+            <p class="node-en" contenteditable="true"><span class="node-num">6</span>Fastest wins</p>
             <p class="node-zh" contenteditable="true">兩單完成找考官</p>
           </div>
         </article>
@@ -3724,39 +3601,82 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 10: GAME 2 — FLOOR GET READY                                    -->
+  <!-- SLIDE 10: GAME 2: ORDER & PREPARE (MENUS + FORM)                      -->
   <!-- ===================================================================== -->
-  <section class="slide floor-ready-slide flex-col items-center justify-center text-center" data-title="10. Game 2: Floor — Get Ready">
-    <div class="g2-kitchen-board festive-card theme-rail canteen-frame stage-card floor-ready-card rounded-3xl border-4 border-[#D97724] px-6 py-8 sm:px-12 sm:py-11">
-      <div class="relative z-10">
-        <span class="g2-ticket mb-3"><i class="fa-solid fa-bullhorn"></i> Floor call</span>
-        <p class="g2-kitchen-kicker mb-2" contenteditable="true">Last call before the clock · 開鐘前最後提醒</p>
-        <h1 class="g2-kitchen-title text-3xl sm:text-5xl md:text-6xl" contenteditable="true">
-          FLOOR — GET READY
+  <section class="slide flex-col items-stretch justify-center" data-title="10. Game 2: Order & Prepare">
+    <div class="stage-board g2-kitchen-board g2-exam-sheet festive-card theme-rail canteen-frame order-prep-board">
+      <div class="shrink-0 text-center pt-2 relative z-10">
+        <span class="g2-ticket mb-2"><i class="fa-solid fa-burger"></i> Order station</span>
+        <p class="g2-kitchen-kicker mb-1" contenteditable="true">2026-XMAS GAME 2 · Menus on the pass</p>
+        <h1 class="g2-kitchen-title text-xl sm:text-3xl md:text-4xl" contenteditable="true">
+          MENUS + ORDER FORM
         </h1>
-        <h2 class="g2-kitchen-sub text-xl sm:text-2xl mt-2" contenteditable="true">
-          現場準備 · 各就各位
+        <h2 class="g2-kitchen-sub text-sm sm:text-lg mt-1" contenteditable="true">
+          餐牌 + 落單紙
         </h2>
-        <div class="floor-ready-points" role="list">
-          <div class="floor-ready-point" role="listitem">
-            <span class="floor-ready-num" aria-hidden="true">1</span>
-            <div>
-              <strong contenteditable="true">Tables — finish your orders</strong>
-              <span contenteditable="true">Fill and check every order form now · 各枱現在填妥並核對落單紙</span>
+        <p class="text-[11px] sm:text-sm text-slate-600 font-semibold mt-1" style="font-family: Arial, Helvetica, sans-serif;" contenteditable="true">
+          Pick a set · fill the form · pass to Order Taker · 選套餐 · 填表格 · 交接單員
+        </p>
+      </div>
+
+      <input type="file" id="productPhotoInput" accept="image/*" class="hidden" />
+
+      <div class="order-prep-grid">
+        <div class="order-prep-menus min-h-0">
+          <div class="festive-card menu-set-card rounded-2xl border-2 border-[#C8372D]/40 flex flex-col bg-white/90">
+            <div class="flex items-center justify-between mb-1 gap-1">
+              <span class="px-2 py-0.5 bg-[#C8372D] text-white font-black text-[10px] sm:text-xs uppercase tracking-wide" style="font-family:Arial,Helvetica,sans-serif;">Order A</span>
+              <button type="button" onclick="triggerProductPhotoUpload(1)" class="text-[10px] sm:text-[11px] font-bold text-[#23486A] hover:underline cursor-pointer shrink-0"><i class="fa-solid fa-image"></i></button>
             </div>
-          </div>
-          <div class="floor-ready-point" role="listitem">
-            <span class="floor-ready-num" aria-hidden="true">2</span>
-            <div>
-              <strong contenteditable="true">Teams — get ready</strong>
-              <span contenteditable="true">Order Taker / Chef / Server stand by · 落單員／大廚／侍應就位待命</span>
+            <div id="setPhotoBox1" onclick="triggerProductPhotoUpload(1)" class="menu-photo-box hover:border-[#C8372D]" title="Replace Order A photo">
+              <img src="media/menus/order-a-classic-beef.jpg" alt="Order A Classic Beef" />
             </div>
+            <h3 class="font-black text-slate-800 text-sm sm:text-base" contenteditable="true">Classic Beef</h3>
+            <p class="menu-set-sub text-slate-600 font-semibold text-[11px] sm:text-xs mt-0.5" contenteditable="true">Order A · 經典牛肉堡</p>
           </div>
+
+          <div class="festive-card menu-set-card rounded-2xl border-2 border-[#1E6B3B]/40 flex flex-col bg-white/90">
+            <div class="flex items-center justify-between mb-1 gap-1">
+              <span class="px-2 py-0.5 bg-[#1E6B3B] text-white font-black text-[10px] sm:text-xs uppercase tracking-wide" style="font-family:Arial,Helvetica,sans-serif;">Order B</span>
+              <button type="button" onclick="triggerProductPhotoUpload(2)" class="text-[10px] sm:text-[11px] font-bold text-[#23486A] hover:underline cursor-pointer shrink-0"><i class="fa-solid fa-image"></i></button>
+            </div>
+            <div id="setPhotoBox2" onclick="triggerProductPhotoUpload(2)" class="menu-photo-box hover:border-[#1E6B3B]" title="Replace Order B photo">
+              <img src="media/menus/order-b-fish.jpg" alt="Order B Fish" />
+            </div>
+            <h3 class="font-black text-slate-800 text-sm sm:text-base" contenteditable="true">Fish</h3>
+            <p class="menu-set-sub text-slate-600 font-semibold text-[11px] sm:text-xs mt-0.5" contenteditable="true">Order B · 魚柳堡</p>
+          </div>
+
+          <div class="festive-card menu-set-card rounded-2xl border-2 border-[#23486A]/40 flex flex-col bg-white/90">
+            <div class="flex items-center justify-between mb-1 gap-1">
+              <span class="px-2 py-0.5 bg-[#23486A] text-white font-black text-[10px] sm:text-xs uppercase tracking-wide" style="font-family:Arial,Helvetica,sans-serif;">Order C</span>
+              <button type="button" onclick="triggerProductPhotoUpload(3)" class="text-[10px] sm:text-[11px] font-bold text-[#23486A] hover:underline cursor-pointer shrink-0"><i class="fa-solid fa-image"></i></button>
+            </div>
+            <div id="setPhotoBox3" onclick="triggerProductPhotoUpload(3)" class="menu-photo-box hover:border-[#23486A]" title="Replace Order C photo">
+              <img src="media/menus/order-c-chicken.jpg" alt="Order C Chicken" />
+            </div>
+            <h3 class="font-black text-slate-800 text-sm sm:text-base" contenteditable="true">Chicken</h3>
+            <p class="menu-set-sub text-slate-600 font-semibold text-[11px] sm:text-xs mt-0.5" contenteditable="true">Order C · 雞肉堡</p>
+          </div>
+        </div>
+
+        <div class="order-prep-form p-2 sm:p-3 flex flex-col min-h-0">
+          <div class="flex items-center justify-between gap-2 mb-1 shrink-0">
+            <p class="g2-exam-sub text-sm sm:text-base leading-tight" contenteditable="true">Sample Order Form · 範本落單紙</p>
+            <span class="g2-exam-kicker text-[10px] sm:text-xs">Worksheet</span>
+          </div>
+          <div id="orderFormPhotoBox" class="order-sheet-frame rounded-xl border-2 border-solid border-[#23486A]/40 overflow-hidden flex-1 min-h-0">
+            <img src="media/order-sheet/order-sheet.png" alt="SSOB School Home Economics exam order sheet — Orders A–C" class="order-sheet-img" />
+          </div>
+          <p class="text-[10px] sm:text-xs text-slate-600 font-semibold mt-1 leading-snug shrink-0" contenteditable="true">
+            Tick your order · table guests fill this · pass to Order Taker · 每桌勾選訂單 · 交予落單員
+          </p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ===================================================================== -->
   <!-- ===================================================================== -->
   <!-- SLIDE 11: GAME 2: TIMER & LIVESTREAM (DEMO)                            -->
   <!-- ===================================================================== -->
@@ -3774,10 +3694,10 @@
           <div class="vdo-link-banner">
             <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 shrink-0">Livestream</span>
             <a id="vdoViewLinkDisplay"
-               href="#"
+               href="https://vdo.ninja/?view=ssp_christmas_2026&amp;room=SSP_Christmas_Party_2026&amp;solo"
                target="_blank" rel="noopener noreferrer"
                class="font-mono text-[11px] sm:text-xs font-bold text-[#23486A] hover:underline break-all">
-              Connect to create a private room
+              https://vdo.ninja/?view=ssp_christmas_2026&amp;room=SSP_Christmas_Party_2026&amp;solo
             </a>
             <input id="vdoPasswordInput" type="password" autocomplete="off" spellcheck="false" placeholder="Password (session)" aria-label="Stream password for this session" class="w-[8.5rem] shrink-0 font-mono text-[11px] font-bold text-[#23486A] bg-white border border-slate-200 rounded-lg px-2 py-1" />
             <button type="button" onclick="applyVdoPasswordFromUi()" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-black cursor-pointer">
@@ -3902,7 +3822,7 @@
                   <label class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-layer-group text-[#1E6B3B]"></i> Next batch</label>
                   <span id="nextBatchLabel" class="text-[11px] font-black text-[#C8372D]">3× Gift A</span>
                 </div>
-                <p class="text-[10px] text-slate-500 font-semibold">Sequence: 3 → 3 → 4 → 4 → 3 → 1 → 1 · use the center DRAW / Space</p>
+                <p class="text-[10px] text-slate-500 font-semibold">Sequence: 3 → 3 → 4 → 3 → 1 · use the center DRAW / Space</p>
                 <div id="sharedPoolHandoff" class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-2 text-[10px] font-semibold text-amber-900 leading-relaxed">
                   Shared pool · <span id="sharedPoolLeftLabel">28</span> names left after Christmas winners are removed · need 6 for Grand
                 </div>
@@ -3978,7 +3898,7 @@
           <i class="fa-solid fa-camera"></i> Up Next • 緊接活動
         </div>
         <h3 class="text-xl sm:text-2xl font-black text-slate-800" contenteditable="true">
-          Sock Guess reveal next! • 接下來是襪子猜謎揭曉！
+          Best Dressed catwalk next! • 接下來是最佳服裝走秀！
         </h3>
       </div>
 
@@ -3994,50 +3914,9 @@
   <!-- (unused award intro comment kept for history)                         -->
   <!-- ===================================================================== -->
   <!-- ===================================================================== -->
-  <!-- SLIDE 14: SOCK GUESS REVEAL (AFTER 2ND BUFFET)                        -->
+  <!-- SLIDE 14: BEST DRESSED — CATWALK                                      -->
   <!-- ===================================================================== -->
-<section class="slide flex-col items-center justify-center text-center" data-title="14. Sock Guess Reveal">
-    <div id="sockGuessRevealStage" class="sock-reveal-stage stage-board stage-board-pad rounded-3xl border-4 relative shadow-2xl">
-      <div class="sock-twinkle" aria-hidden="true"></div>
-      <div class="sock-flash" aria-hidden="true"></div>
-
-      <span class="relative z-10 px-4 py-1.5 rounded-full bg-rose-200/20 border border-rose-100/50 text-rose-50 text-xs font-extrabold uppercase tracking-widest backdrop-blur-sm">
-        Surprise reveal · 驚喜揭曉
-      </span>
-
-      <div class="sock-sealed mt-4">
-        <div class="sock-icon-badge" aria-hidden="true"><i class="fa-solid fa-socks"></i></div>
-        <div class="bd-drum-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <p class="text-sm sm:text-base font-bold text-rose-50/95 max-w-xl mx-auto leading-snug" contenteditable="true">
-          Dessert break done — sock guess surprise! · 甜品小休後——襪子猜謎驚喜！
-        </p>
-        <p id="sockGuessDrumStatus" class="text-sm font-bold text-amber-100/90 mt-2">Sock guess winners · 襪子猜謎得獎者</p>
-        <button type="button" id="sockGuessRevealBtn" onclick="startSockGuessReveal()" class="mt-2 inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#C8372D] to-[#D97724] hover:from-[#b91c1c] hover:to-[#b45309] text-white font-black text-base sm:text-lg tracking-wide shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-amber-200">
-          <i class="fa-solid fa-drum"></i> Drumroll &amp; Reveal · 擊鼓揭曉
-        </button>
-        <p class="text-[11px] font-semibold text-rose-50/60 mt-1">or press <kbd class="px-1.5 py-0.5 rounded bg-black/30 border border-rose-100/40 font-mono">SPACE</kbd></p>
-      </div>
-
-      <div class="sock-results mt-2">
-        <h1 class="font-festive-display text-3xl sm:text-5xl font-bold tracking-tight text-amber-100 mb-1 drop-shadow" contenteditable="true">
-          SOCK GUESS WINNERS · 襪子猜謎得獎者
-        </h1>
-        <p class="text-sm font-bold text-rose-50/85 mb-3" contenteditable="true">
-          Tap each sock to attach the reveal photo · 點擊襪子貼上揭曉照片（每襪 1 張）
-        </p>
-        <div id="sockGuessRevealGrid" class="sock-guess-grid"></div>
-        <button type="button" onclick="resetSockGuessReveal()" class="mt-4 text-xs font-bold text-rose-50/70 hover:text-rose-50 underline cursor-pointer">
-          Reset seal · 重設封印（綵排）
-        </button>
-      </div>
-    </div>
-    <input type="file" id="sockGuessPhotoInput" accept="image/*" class="hidden" />
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- SLIDE 15: BEST DRESSED — CATWALK                                      -->
-  <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="15. Best Dressed — Catwalk">
+  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="14. Best Dressed — Catwalk">
     <div class="stage-card festive-card yearbook-card theme-rail rounded-3xl border-4 border-[#C8372D] relative catwalk-yearbook" id="bestDressedRevealStage">
       <div class="cc-walkers cc-walkers-on-yearbook" aria-hidden="true">
         <i class="fa-solid fa-person-walking cc-w1"></i>
@@ -4063,9 +3942,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 16: GRAND PRIZES INTRO                                          -->
+  <!-- SLIDE 15: GRAND PRIZES INTRO                                          -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="16. Grand Prizes Intro">
+  <section class="slide flex-col items-center justify-center text-center" data-title="15. Grand Prizes Intro">
     <div class="festive-card finale-card theme-rail stage-card rounded-3xl border-4 border-[#D97724]">
       <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] text-white flex items-center justify-center text-4xl shadow-lg animate-float">
         <i class="fa-solid fa-gift"></i>
@@ -4076,16 +3955,25 @@
       <h1 class="font-festive-display text-5xl sm:text-7xl font-bold text-[#C8372D] tracking-tight mt-4 mb-3" contenteditable="true">
         GRAND PRIZES
       </h1>
-      <h2 class="text-2xl sm:text-3xl font-black text-[#D97724]" contenteditable="true">
+      <h2 class="text-2xl sm:text-3xl font-black text-[#D97724] mb-4" contenteditable="true">
         豪華大獎 · 學期榮譽
       </h2>
+      <p class="text-lg sm:text-2xl text-slate-600 font-bold max-w-2xl mx-auto" contenteditable="true">
+        Six top prizes · drawn #6 → #1 · gift vouchers reveal on each win
+      </p>
+      <p class="text-sm text-slate-500 font-semibold mt-3" id="grandIntroPoolHint">
+        Shared class pool — Christmas gift winners stay out · advance to spin
+      </p>
+      <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-4 max-w-3xl mx-auto leading-relaxed">
+        6th Garmin · 5th &amp; 4th HKDL tickets · 3rd Kobo Clara · 2nd PowerShot V10 · 1st iPhone 17e
+      </p>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 17: GRAND PRIZES SPINNER                                        -->
+  <!-- SLIDE 16: GRAND PRIZES SPINNER                                        -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="17. Grand Prizes Spinner">
+  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="16. Grand Prizes Spinner">
     <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col justify-center">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1 px-1">
         <div class="flex items-center gap-3 flex-wrap">
@@ -4097,7 +3985,7 @@
           </h1>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <span id="grandPoolHint" class="px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-xs font-black">Shared pool · re-draw if absent</span>
+          <span id="grandPoolHint" class="px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-xs font-black">Shared pool · no re-draws</span>
         </div>
       </div>
 
@@ -4121,7 +4009,7 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <label class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-crown text-amber-500"></i> Next prize</label>
-                <span id="nextGrandLabel" class="text-[11px] font-black text-[#D97724]">Next rank</span>
+                <span id="nextGrandLabel" class="text-[11px] font-black text-[#D97724]">6th · Garmin</span>
               </div>
               <div id="nextGrandPreview" class="next-grand-preview is-empty" aria-live="polite">Up next</div>
               <p id="nextGrandDetail" class="text-[10px] text-slate-600 font-semibold leading-snug">Drawn #6 → #1 · announce card shows next · voucher opens on win</p>
@@ -4169,6 +4057,47 @@
     </div>
   </section>
 
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE 17: SOCK GUESS REVEAL (AFTER GRAND DRAW)                        -->
+  <!-- ===================================================================== -->
+<section class="slide flex-col items-center justify-center text-center" data-title="17. Sock Guess Reveal">
+    <div id="sockGuessRevealStage" class="sock-reveal-stage stage-board stage-board-pad rounded-3xl border-4 relative shadow-2xl">
+      <div class="sock-twinkle" aria-hidden="true"></div>
+      <div class="sock-flash" aria-hidden="true"></div>
+
+      <span class="relative z-10 px-4 py-1.5 rounded-full bg-rose-200/20 border border-rose-100/50 text-rose-50 text-xs font-extrabold uppercase tracking-widest backdrop-blur-sm">
+        Surprise reveal · 驚喜揭曉
+      </span>
+
+      <div class="sock-sealed mt-4">
+        <div class="sock-icon-badge" aria-hidden="true"><i class="fa-solid fa-socks"></i></div>
+        <div class="bd-drum-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="text-sm sm:text-base font-bold text-rose-50/95 max-w-xl mx-auto leading-snug" contenteditable="true">
+          Grand prizes are in — one more surprise! · 大獎已揭曉——再來一個驚喜！
+        </p>
+        <p id="sockGuessDrumStatus" class="text-sm font-bold text-amber-100/90 mt-2">Sock guess winners · 襪子猜謎得獎者</p>
+        <button type="button" id="sockGuessRevealBtn" onclick="startSockGuessReveal()" class="mt-2 inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#C8372D] to-[#D97724] hover:from-[#b91c1c] hover:to-[#b45309] text-white font-black text-base sm:text-lg tracking-wide shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-amber-200">
+          <i class="fa-solid fa-drum"></i> Drumroll &amp; Reveal · 擊鼓揭曉
+        </button>
+        <p class="text-[11px] font-semibold text-rose-50/60 mt-1">or press <kbd class="px-1.5 py-0.5 rounded bg-black/30 border border-rose-100/40 font-mono">SPACE</kbd></p>
+      </div>
+
+      <div class="sock-results mt-2">
+        <h1 class="font-festive-display text-3xl sm:text-5xl font-bold tracking-tight text-amber-100 mb-1 drop-shadow" contenteditable="true">
+          SOCK GUESS WINNERS · 襪子猜謎得獎者
+        </h1>
+        <p class="text-sm font-bold text-rose-50/85 mb-3" contenteditable="true">
+          Tap each sock to attach the reveal photo · 點擊襪子貼上揭曉照片（每襪 1 張）
+        </p>
+        <div id="sockGuessRevealGrid" class="sock-guess-grid"></div>
+        <button type="button" onclick="resetSockGuessReveal()" class="mt-4 text-xs font-bold text-rose-50/70 hover:text-rose-50 underline cursor-pointer">
+          Reset seal · 重設封印（綵排）
+        </button>
+      </div>
+    </div>
+    <input type="file" id="sockGuessPhotoInput" accept="image/*" class="hidden" />
+  </section>
 
   <!-- ===================================================================== -->
   <!-- SLIDE 18: GROUP PHOTO BACKDROP                                        -->
@@ -4223,7 +4152,7 @@
       <p id="modalCongratsText" class="text-xs text-slate-500 font-semibold mb-4">🎄 Congratulations!</p>
       <p id="modalHoldHint" class="text-[10px] font-bold text-slate-400 mb-4">Tap Continue when ready</p>
       <div id="modalActionRow" class="flex flex-col sm:flex-row gap-2.5 opacity-40 pointer-events-none transition-opacity">
-        <button type="button" id="modalRedrawBtn" class="flex-1 py-3 px-4 rounded-xl bg-[#23486A] hover:bg-[#1a3650] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer" title="Void this win and draw again — use when the winner is not present"><i class="fa-solid fa-user-xmark"></i> Re-draw · absent</button>
+        <button type="button" id="modalSpinAgainBtn" class="flex-1 py-3 px-4 rounded-xl bg-[#23486A] hover:bg-[#1a3650] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer"><i class="fa-solid fa-rotate-right"></i> Spin Again</button>
         <button type="button" id="modalContinueBtn" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-[#C8372D] to-[#DC2626] hover:from-[#b91c1c] hover:to-[#C8372D] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg cursor-pointer"><i class="fa-solid fa-check"></i> Continue</button>
       </div>
       <button type="button" id="closeModalBtn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 p-2 rounded-lg cursor-pointer opacity-40 pointer-events-none"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -4252,6 +4181,9 @@
           <span id="bgmLabel" class="max-w-[110px] sm:max-w-[150px] truncate">Opening</span>
         </button>
 
+        <select id="bgmPhaseSelect" class="bg-slate-800 text-white font-bold rounded-xl px-2 py-1.5 border border-slate-600 focus:outline-none max-w-[130px] cursor-pointer" title="BGM phase for upload"></select>
+        <button type="button" onclick="document.getElementById('bgmFileInput').click()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold flex items-center gap-1 transition cursor-pointer" title="Upload BGM for selected phase"><i class="fa-solid fa-folder-open"></i><span class="hidden lg:inline">Phase MP3</span></button>
+        <button type="button" onclick="promptPhaseYouTube()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 font-bold flex items-center gap-1 transition cursor-pointer" title="Set YouTube URL as BGM for selected phase"><i class="fa-brands fa-youtube"></i><span class="hidden lg:inline">YouTube</span></button>
         <button type="button" onclick="document.getElementById('schoolBellFileInput').click()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold flex items-center gap-1 transition cursor-pointer" title="Upload Bell Sound"><i class="fa-solid fa-bell"></i><span id="bellMp3Label" class="hidden xl:inline max-w-[80px] truncate">Bell</span></button>
         <button type="button" onclick="document.getElementById('logoFileInput').click()" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold flex items-center gap-1 transition cursor-pointer" title="Upload company logo"><i class="fa-solid fa-image"></i><span class="hidden md:inline">Logo</span></button>
 
@@ -4264,44 +4196,28 @@
         <span id="bestDressedLoadStatus" class="hidden xl:inline max-w-[140px] truncate text-[10px] font-bold text-amber-200/80" title="Loaded Best Dressed winner">Not loaded</span>
 
         <div class="h-5 w-px bg-slate-700 mx-0.5"></div>
-        <button type="button" onclick="toggleRundownPanel(true)" class="px-2.5 py-1.5 rounded-xl bg-amber-800/90 hover:bg-amber-700 text-amber-50 font-bold flex items-center gap-1.5 transition cursor-pointer border border-amber-300/35" title="Rundown tracker (R)"><i class="fa-solid fa-stopwatch"></i><span class="hidden sm:inline">Rundown</span></button>
         <button type="button" onclick="saveCustomizedHTML()" class="px-2.5 py-1.5 rounded-xl bg-[#23486A] hover:bg-[#1a3650] text-white font-bold flex items-center gap-1.5 transition cursor-pointer border border-sky-400/30" title="Save HTML"><i class="fa-solid fa-floppy-disk text-amber-300"></i><span class="hidden sm:inline">Save HTML</span></button>
         <button type="button" onclick="togglePresentationFullscreen()" class="p-2 rounded-xl bg-[#C8372D] hover:bg-[#b91c1c] text-white transition shadow cursor-pointer" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
       </div>
     </div>
   </div>
 
-  <!-- Presenter rundown tracker: clock + segment countdown / overrun -->
-  <div id="rundownChip" aria-live="polite">
-    <button type="button" id="rundownChipBtn" onclick="toggleRundownPanel()" title="Rundown tracker — press R">
-      <i class="fa-solid fa-stopwatch"></i>
-      <span class="rd-clock" id="rundownClock">--:--:--</span>
-      <span class="rd-seg" id="rundownChipSeg">Rundown</span>
-      <span class="rd-remain" id="rundownChipRemain">--:--</span>
-    </button>
-    <div id="rundownPanel" role="dialog" aria-label="Event rundown tracker">
-      <h3>Christmas Lunch Rundown · 11 Dec 2026</h3>
-      <div class="rd-meta" id="rundownMeta">Tracks planned windows so sessions do not overrun. Uses today’s clock (HH:MM).</div>
-      <div class="rd-modes" role="group" aria-label="Rundown mode">
-        <button type="button" id="rdModeClock" class="is-active" onclick="setRundownMode('clock')">Clock</button>
-        <button type="button" id="rdModeSlides" onclick="setRundownMode('slides')">Follow slides</button>
-        <button type="button" id="rdModeManual" onclick="setRundownMode('manual')">Manual pin</button>
-      </div>
-      <div id="rundownList"></div>
-      <p id="rundownHint">Tip: hover top-right to show the chip · press <strong>R</strong> to open/close · click a row to pin · Clock follows wall time (rehearsal-friendly).</p>
-    </div>
-  </div>
-
   <script>
     let currentSlideIdx = 0;
-    // Anonymous sample placeholders only — load the real roster at the event (do not publish real names).
-    const DEFAULT_ROSTER = Array.from({ length: 28 }, (_, i) => `Guest ${String(i + 1).padStart(2, '0')}`);
+    const DEFAULT_ROSTER = [
+      "Alexander Wright", "Beatrix Potter", "Charles Darwin", "Diana Prince",
+      "Edward Norton", "Fiona Gallagher", "George Lucas", "Hannah Abbott",
+      "Ian Malcolm", "Julia Roberts", "Kevin Morgan", "Laura Cox",
+      "Michael Scott", "Nancy Drew", "Oliver Twist", "Patricia Quinn",
+      "Quincy Adams", "Rachel Clark", "Samuel Wright", "Tina Robinson",
+      "Uma Sharma", "Victor Hugo", "Wendy Hall", "Xavier Young",
+      "Yvonne Strahovski", "Zachary Quinto", "Amy Pond", "Brian Cox"
+    ];
     let items = [...DEFAULT_ROSTER]; // #SAVE:items
     let masterRoster = [...DEFAULT_ROSTER]; // #SAVE:masterRoster
     let winners = [];
     let winnersPhase1 = []; // #SAVE:winnersPhase1
     let winnersPhase2 = []; // #SAVE:winnersPhase2
-    let absentNames = []; // #SAVE:absentNames — voided as not present; stay off the wheel
     let drawPhase = 1; // 1 = Christmas Gifts, 2 = Grand Prizes
     let isSpinning = false;
     let isBatchRunning = false;
@@ -4309,13 +4225,13 @@
     let soundEnabled = true;
     let currentWinningItem = null;
     let activeProductSetIdx = 1;
-    // No fixed public room IDs in the shipped bundle — generate per session.
-    const VDO_ROOM_SESSION_KEY = 'apacVdoRoomId';
+    const DEFAULT_VDO_STREAM_ID = 'ssp_christmas_2026';
+    const DEFAULT_VDO_ROOM_ID = 'SSP_Christmas_Party_2026';
+    // No room password in shipped defaults — enter at event time (sessionStorage only).
+    const DEFAULT_VDO_VIEW_URL = `https://vdo.ninja/?view=${DEFAULT_VDO_STREAM_ID}&room=${DEFAULT_VDO_ROOM_ID}&solo`;
+    const DEFAULT_VDO_PUSH_URL = `https://vdo.ninja/?push=${DEFAULT_VDO_STREAM_ID}&room=${DEFAULT_VDO_ROOM_ID}&webcam&autostart&label=${encodeURIComponent('FloorCam')}&quality=0`;
     const VDO_PASSWORD_SESSION_KEY = 'apacVdoStreamPassword';
-    const AHA_JOIN_SESSION_KEY = 'apacAhaJoinUrl';
-    let vdoRoomId = ''; // session-only until Connect
-    let customVdoNinjaUrl = ''; // session view base only — never #SAVE (password must not export)
-    let vdoPushUrl = '';
+    let customVdoNinjaUrl = DEFAULT_VDO_VIEW_URL; // session view base only — never #SAVE (password must not export)
     let companyLogoDataUrl = ''; // #SAVE:companyLogoDataUrl
     // Phase BGM: { name, url?, dataUrl?, youtubeId? }. YouTube preferred when set (no dataUrl override).
     const DEFAULT_PHASE_MP3S = {
@@ -4325,7 +4241,7 @@
       headmaster: { name: 'Headmaster (YouTube)', youtubeId: '7gswtbX8G7Q', url: 'audio/headmaster.mp3', volumeGain: 1.0 },
       buffet: { name: 'Buffet (YouTube)', youtubeId: 'E8gmARGvPlI', url: 'audio/buffet.mp3', volumeGain: 0.95 },
       sockGuess: { name: 'Sock Guess Reveal (YouTube)', youtubeId: 'lAwiWIBOz24', url: 'audio/LuckyDraw.mp3', volumeGain: 0.95 },
-      game1: { name: 'Retro Gameshow Theme (YouTube)', youtubeId: '9rJi02Jq8FM', url: 'audio/Game1.mp3', volumeGain: 0.9 },
+      game1: { name: 'Game 1 (YouTube)', youtubeId: 'o0QK_V9ZsgM', url: 'audio/Game1.mp3', volumeGain: 0.88 },
       game2: { name: 'Game 2 (YouTube)', youtubeId: 'r_3RN7688rE', url: 'audio/Game2.mp3', volumeGain: 0.92 },
       recess: { name: 'Recess (YouTube)', youtubeId: 'E8gmARGvPlI', url: 'audio/buffet.mp3', volumeGain: 0.95 },
       // Prize draws keep Inkpot; local LuckyDraw.mp3 if embed is blocked / offline
@@ -4335,6 +4251,8 @@
       finale: { name: 'finale.mp3', url: 'audio/finale.mp3', volumeGain: 1.0 }
     };
     let customPhaseMp3s = { ...DEFAULT_PHASE_MP3S }; // #SAVE:customPhaseMp3s
+    let vdoRoomId = DEFAULT_VDO_ROOM_ID; // #SAVE:vdoRoomId
+    let vdoPushUrl = DEFAULT_VDO_PUSH_URL;
     let vdoStreamPassword = ''; // session only — never #SAVE / never baked into HTML
     let christmasBatchIndex = 0; // #SAVE:christmasBatchIndex
     let grandPrizeIndex = 5; // #SAVE:grandPrizeIndex
@@ -4346,69 +4264,34 @@
     const SLIDE_COOK = 10;
     const SLIDE_XMAS_SPIN = 11; // first lucky draw — before 2nd buffet
     const SLIDE_RECESS = 12; // 2nd round buffet (dessert & coffee)
-    const SLIDE_SOCK_GUESS = 13; // right after 2nd buffet
-    const SLIDE_BEST_REVEAL = 14; // catwalk yearbook backdrop
-    const SLIDE_GRAND_INTRO = 15;
-    const SLIDE_GRAND_SPIN = 16;
+    const SLIDE_BEST_REVEAL = 13; // catwalk yearbook backdrop
+    const SLIDE_GRAND_INTRO = 14;
+    const SLIDE_GRAND_SPIN = 15;
+    const SLIDE_SOCK_GUESS = 16; // after grand prize draw
     const SLIDE_GROUP = 17;
     const SOCK_GUESS_COUNT = 3;
-
-    // Event rundown (from Christmas Lunch_Rundown 2026_v1). Times are local HH:MM.
-    // slideFrom/slideTo are 0-based inclusive deck indices for Follow-slides mode.
-    const RUNDOWN = [
-      { id: 'setup', start: '10:45', end: '12:00', session: '0', title: 'Pre-event set-up & rehearsal', detail: 'Booths · MC/game/lucky-draw rehearsal', slideFrom: 0, slideTo: 0, soft: true },
-      { id: 'standby', start: '12:00', end: '12:10', session: '0', title: 'Crew standby', detail: 'Final checks · hold positions by 12:10', slideFrom: 0, slideTo: 0, soft: true },
-      { id: 'registration', start: '12:10', end: '12:28', session: '1', title: 'Registration · welcome drink', detail: 'Nametags · sock guess QR · Santa photos', slideFrom: 0, slideTo: 0, soft: true },
-      { id: 'seating', start: '12:28', end: '12:30', session: '1', title: 'Guests to seating', detail: 'Guide by seating plan', slideFrom: 0, slideTo: 0, soft: true },
-      { id: 'welcome', start: '12:30', end: '12:40', session: '2', title: 'Welcoming · CEO kick-off', detail: 'Bell · MC open · CEO speech & toast · 10 min', slideFrom: 0, slideTo: 2 },
-      { id: 'buffet1', start: '12:40', end: '13:10', session: '3', title: '1st round buffet', detail: '30 min lunch service', slideFrom: 3, slideTo: 3 },
-      { id: 'games', start: '13:10', end: '13:25', session: '4', title: 'Games', detail: 'Game 1 Guessing + Game 2 Cooking · 15 min', slideFrom: 4, slideTo: 10 },
-      { id: 'lucky1', start: '13:25', end: '13:35', session: '4', title: '1st lucky draw', detail: 'Christmas gifts · batch draws · 10–15 min', slideFrom: 11, slideTo: 11 },
-      { id: 'buffet2', start: '13:35', end: '13:45', session: '5', title: '2nd round buffet', detail: 'Dessert & coffee · then sock reveal', slideFrom: 12, slideTo: 12 },
-      { id: 'socks', start: '13:45', end: '13:52', session: '5', title: 'Sock Guess reveal', detail: 'Drumroll · sock winners · ~7 min', slideFrom: 13, slideTo: 13 },
-      { id: 'bestdress', start: '13:52', end: '14:07', session: '6', title: 'Best Dress · 2nd lucky draw', detail: 'Catwalk · grand prizes · ~15 min', slideFrom: 14, slideTo: 16 },
-      { id: 'closing', start: '14:07', end: '14:25', session: '7', title: 'Closing · group photo', detail: 'Thanks · group photo · mingling supply', slideFrom: 17, slideTo: 17 },
-      { id: 'buffer', start: '14:25', end: '14:40', session: '8', title: 'Buffer · dismantle', detail: 'Party end ~14:30 · pack-down from 14:40', slideFrom: 17, slideTo: 17, soft: true }
-    ];
-    let rundownMode = 'clock'; // clock | slides | manual
-    let rundownPinnedId = null;
-    let rundownPanelOpen = false;
-    let rundownWarnedIds = new Set();
-    let rundownOverToastIds = new Set();
-    const CHRISTMAS_SLOTS = 19; // 3+3+4+4+3+1+1 ranks 25 down to 7
+    const CHRISTMAS_SLOTS = 14; // 3+3+4+3+1
     const GRAND_SLOTS = 6;
     let winnerModalHoldTimer = null;
     let winnerModalResolver = null;
-    let lastDrawModalContext = null; // { phase, names, giftIndex?, rankIndex?, batch? }
     const WINNER_HOLD_MS = 2500;
     const BATCH_HOLD_MS = 2200;
 
     const CHRISTMAS_BATCHES = [
-      { id: 'giftA', qty: 3, name: "City'super · HKD 200", color: '#C8372D', short: "City'super $200" },
-      { id: 'giftB', qty: 3, name: 'Starbucks · HKD 300', color: '#1E6B3B', short: 'Starbucks $300' },
-      { id: 'giftC', qty: 4, name: 'Kyra Lounge · for 2', color: '#7C3AED', short: 'Kyra Lounge' },
-      { id: 'giftD', qty: 4, name: 'Wellcome · HKD 500', color: '#23486A', short: 'Wellcome $500' },
-      { id: 'giftE', qty: 3, name: 'Watsons · HKD 800', color: '#D97724', short: 'Watsons $800' },
-      { id: 'giftF', qty: 1, name: 'YAMM buffet for 2', color: '#991B1B', short: 'YAMM buffet' },
-      { id: 'giftG', qty: 1, name: 'Ritual Premium Advent Calendar', color: '#14532D', short: 'Ritual calendar' }
+      { id: 'giftA', qty: 3, name: 'Christmas Gift A', color: '#C8372D' },
+      { id: 'giftB', qty: 3, name: 'Christmas Gift B', color: '#1E6B3B' },
+      { id: 'giftC', qty: 4, name: 'Christmas Gift C', color: '#23486A' },
+      { id: 'giftD', qty: 3, name: 'Christmas Gift D', color: '#D97724' },
+      { id: 'giftE', qty: 1, name: 'Christmas Gift E', color: '#991B1B' }
     ];
     const GRAND_PRIZES = [
       { id: 'gp1', rank: 1, name: '1st · iPhone 17e 256GB', color: '#C8372D', short: 'iPhone 17e' },
       { id: 'gp2', rank: 2, name: '2nd · Canon PowerShot V10', color: '#D97724', short: 'PowerShot V10' },
-      { id: 'gp3', rank: 3, name: '3rd · Rakuten Kobo Clara Colour', color: '#1E6B3B', short: 'Kobo Clara' },
+      { id: 'gp3', rank: 3, name: '3rd · Kobo Clara Colour', color: '#1E6B3B', short: 'Kobo Clara' },
       { id: 'gp4', rank: 4, name: '4th · HK Disneyland ×2', color: '#23486A', short: 'HKDL tickets' },
       { id: 'gp5', rank: 5, name: '5th · HK Disneyland ×2', color: '#991B1B', short: 'HKDL tickets' },
       { id: 'gp6', rank: 6, name: '6th · Garmin Forerunner 165', color: '#14532D', short: 'Garmin 165' }
     ];
-    const DEFAULT_CHRISTMAS_GIFT_PHOTOS = {
-      0: 'media/christmas-gifts/voucher-a.jpg',
-      1: 'media/christmas-gifts/voucher-b.jpg',
-      2: 'media/christmas-gifts/voucher-c.jpg',
-      3: 'media/christmas-gifts/voucher-d.jpg',
-      4: 'media/christmas-gifts/voucher-e.jpg',
-      5: 'media/christmas-gifts/voucher-f.jpg',
-      6: 'media/christmas-gifts/voucher-g.jpg'
-    };
     const DEFAULT_GRAND_PRIZE_PHOTOS = {
       0: 'media/grand-prizes/voucher-1st.jpg',
       1: 'media/grand-prizes/voucher-2nd.jpg',
@@ -4425,7 +4308,7 @@
       4: 'media/grand-prizes/announce-5th.jpg',
       5: 'media/grand-prizes/announce-6th.jpg'
     };
-    let christmasGiftPhotos = { ...DEFAULT_CHRISTMAS_GIFT_PHOTOS }; // #SAVE:christmasGiftPhotos
+    let christmasGiftPhotos = {}; // #SAVE:christmasGiftPhotos
     let grandPrizePhotos = { ...DEFAULT_GRAND_PRIZE_PHOTOS }; // #SAVE:grandPrizePhotos
     let christmasGiftNames = CHRISTMAS_BATCHES.map(g => g.name); // #SAVE:christmasGiftNames
     let grandPrizeNames = GRAND_PRIZES.map(g => g.name); // #SAVE:grandPrizeNames
@@ -4450,11 +4333,8 @@
 
     function sharedPoolRemaining(source, opts = {}) {
       // Default: Christmas winners blocked (Grand eligibility). Optionally also block Grand winners.
-      // Absent (not-present) names stay off the wheel for the rest of the session.
       const blocked = opts.excludeGrand ? allDrawnNames() : christmasWinnerNames();
-      const absent = new Set(absentNames || []);
-      const list = (source && source.length ? source : masterRoster)
-        .filter(n => !blocked.has(n) && !absent.has(n));
+      const list = (source && source.length ? source : masterRoster).filter(n => !blocked.has(n));
       return list;
     }
 
@@ -4603,7 +4483,7 @@
           : 'px-3 py-1 rounded-xl bg-[#D97724] text-white font-black text-xs uppercase tracking-wider shadow';
       }
       if (hint) {
-        hint.textContent = drawPhase === 1 ? 'Christmas · shared pool' : 'Grand · shared pool (re-draw if absent)';
+        hint.textContent = drawPhase === 1 ? 'Christmas · shared pool' : 'Grand · shared pool (no re-draws)';
         hint.className = drawPhase === 1
           ? 'px-3 py-1.5 rounded-xl bg-white border-2 border-slate-200 text-slate-700 text-xs font-black'
           : 'px-3 py-1.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-900 text-xs font-black';
@@ -4706,17 +4586,9 @@
       const announce = idx >= 0
         ? (DEFAULT_GRAND_ANNOUNCE_PHOTOS[idx] || '')
         : '';
-      // Keep the same <img> when the announce src is unchanged — avoids flicker that looks like photos "updating"
-      const existing = preview.querySelector('img');
+      while (preview.firstChild) preview.removeChild(preview.firstChild);
       if (announce && prize) {
         preview.classList.remove('is-empty');
-        if (existing && existing.getAttribute('src') === announce) {
-          if (detail) {
-            detail.textContent = `${grandPrizeNames[idx] || prize.name} · drawn #6 → #1 · voucher opens on win`;
-          }
-          return;
-        }
-        while (preview.firstChild) preview.removeChild(preview.firstChild);
         const img = document.createElement('img');
         img.src = announce;
         img.alt = `${prize.rank}${prize.rank === 1 ? 'st' : prize.rank === 2 ? 'nd' : prize.rank === 3 ? 'rd' : 'th'} prize announce`;
@@ -4725,7 +4597,6 @@
           detail.textContent = `${grandPrizeNames[idx] || prize.name} · drawn #6 → #1 · voucher opens on win`;
         }
       } else {
-        while (preview.firstChild) preview.removeChild(preview.firstChild);
         preview.classList.add('is-empty');
         preview.textContent = 'All six drawn';
         if (detail) detail.textContent = 'Honor roll complete — sock reveal next, then group photo';
@@ -4785,11 +4656,7 @@
           || DEFAULT_GRAND_PRIZE_PHOTOS[entry.rankIndex]
           || '';
       }
-      if (entry.giftIndex != null) {
-        return christmasGiftPhotos[entry.giftIndex]
-          || DEFAULT_CHRISTMAS_GIFT_PHOTOS[entry.giftIndex]
-          || '';
-      }
+      if (entry.giftIndex != null) return christmasGiftPhotos[entry.giftIndex] || '';
       return '';
     }
 
@@ -4882,22 +4749,16 @@
 
     function buildVdoUrls(roomId) {
       // Room/view IDs only — never include session password; attach at load/QR/copy time
-      const id = encodeURIComponent(roomId || makeRoomId());
+      if (!roomId || roomId === DEFAULT_VDO_ROOM_ID) {
+        return {
+          push: stripVdoPassword(DEFAULT_VDO_PUSH_URL),
+          view: stripVdoPassword(DEFAULT_VDO_VIEW_URL)
+        };
+      }
+      const id = encodeURIComponent(roomId);
       const push = `https://vdo.ninja/?push=${id}&webcam&autostart&label=${encodeURIComponent('FloorCam')}&quality=0`;
       const view = `https://vdo.ninja/?view=${id}&scene&cleanoutput&solidbg&bgcolor=000000`;
-      return { push: stripVdoPassword(push), view: stripVdoPassword(view), roomId: decodeURIComponent(id) };
-    }
-
-    function ensureSessionVdoRoom(forceNew = false) {
-      try {
-        if (!forceNew) {
-          const saved = sessionStorage.getItem(VDO_ROOM_SESSION_KEY) || '';
-          if (saved) return saved;
-        }
-      } catch (_) { /* ignore */ }
-      const id = makeRoomId();
-      try { sessionStorage.setItem(VDO_ROOM_SESSION_KEY, id); } catch (_) { /* ignore */ }
-      return id;
+      return { push: stripVdoPassword(push), view: stripVdoPassword(view) };
     }
 
     function isAllowedVdoUrl(url) {
@@ -4925,60 +4786,46 @@
           pushLink.textContent = 'Open push link';
         }
       }
-      updateVdoViewLinkDisplay();
     }
 
     function refreshVdoLinksWithPassword(opts = {}) {
-      if (!vdoRoomId) vdoRoomId = ensureSessionVdoRoom(false);
-      const urls = buildVdoUrls(vdoRoomId);
-      const baseView = stripVdoPassword(customVdoNinjaUrl) || urls.view;
-      const basePush = stripVdoPassword(vdoPushUrl) || urls.push;
+      const baseView = stripVdoPassword(customVdoNinjaUrl) || DEFAULT_VDO_VIEW_URL;
+      const basePush = stripVdoPassword(vdoPushUrl) || (
+        (!vdoRoomId || vdoRoomId === DEFAULT_VDO_ROOM_ID)
+          ? DEFAULT_VDO_PUSH_URL
+          : `https://vdo.ninja/?push=${encodeURIComponent(vdoRoomId)}&webcam&autostart&label=${encodeURIComponent('FloorCam')}&quality=0`
+      );
       // Persist password-free bases only (never store session p= on these vars)
       customVdoNinjaUrl = stripVdoPassword(baseView);
       vdoPushUrl = stripVdoPassword(basePush);
       syncVdoRoomUi();
       renderVdoQr(withVdoPassword(vdoPushUrl));
-      updateVdoViewLinkDisplay();
-      if (opts.forceReload && customVdoNinjaUrl) {
+      if (opts.forceReload) {
         loadVdoNinjaStream(customVdoNinjaUrl, { forceReload: true, showQr: opts.showQr });
       }
     }
 
-    function updateVdoViewLinkDisplay() {
-      const a = document.getElementById('vdoViewLinkDisplay');
-      if (!a) return;
-      const live = withVdoPassword(stripVdoPassword(customVdoNinjaUrl || ''));
-      if (!live) {
-        a.href = '#';
-        a.textContent = 'Connect to create a private room';
-        return;
-      }
-      a.href = live;
-      a.textContent = stripVdoPassword(live) + (vdoStreamPassword ? ' (+ session password)' : '');
-    }
-
     function startVdoNinjaRoom(forceNew = false, opts = {}) {
-      vdoRoomId = ensureSessionVdoRoom(!!forceNew);
+      if (forceNew) vdoRoomId = makeRoomId();
+      else if (!vdoRoomId) vdoRoomId = DEFAULT_VDO_ROOM_ID;
       const urls = buildVdoUrls(vdoRoomId);
-      vdoRoomId = urls.roomId;
-      try { sessionStorage.setItem(VDO_ROOM_SESSION_KEY, vdoRoomId); } catch (_) { /* ignore */ }
       vdoPushUrl = stripVdoPassword(urls.push);
       customVdoNinjaUrl = stripVdoPassword(urls.view);
       syncVdoRoomUi();
-      updateVdoViewLinkDisplay();
       renderVdoQr(withVdoPassword(vdoPushUrl));
       loadVdoNinjaStream(customVdoNinjaUrl, { forceReload: true, showQr: opts.showQr });
       if (!opts.silent) {
-        showToast(forceNew ? 'New private room ready — set a password if needed' : 'Private livestream room ready — enter password if required');
+        showToast(forceNew ? 'New room ready — scan QR, then Full Stage' : 'Party livestream ready — enter password if the room needs one');
       }
     }
 
     function regenerateVdoRoom() {
-      startVdoNinjaRoom(true, { silent: true, showQr: true });
+      vdoRoomId = DEFAULT_VDO_ROOM_ID;
+      startVdoNinjaRoom(false, { silent: true, showQr: true });
       setQrVisible(true);
       showToast(vdoStreamPassword
-        ? 'New private room (session password applied)'
-        : 'New private room — enter stream password if required');
+        ? 'Restored party livestream (session password applied)'
+        : 'Restored party livestream — enter stream password if required');
     }
 
     function renderVdoQr(url) {
@@ -5021,13 +4868,9 @@
     }
 
     function getDisplayedVdoViewUrl() {
-      if (customVdoNinjaUrl && isAllowedVdoUrl(customVdoNinjaUrl)) {
-        return withVdoPassword(stripVdoPassword(customVdoNinjaUrl));
-      }
       const el = document.getElementById('vdoViewLinkDisplay');
-      const href = el?.getAttribute('href') || '';
-      if (!href || href === '#') return '';
-      return String(href).trim();
+      const href = el?.getAttribute('href') || el?.textContent || '';
+      return String(href || '').trim();
     }
 
     function copyVdoViewLink() {
@@ -5039,44 +4882,23 @@
     function connectTonyVdoStream(opts = {}) {
       const input = document.getElementById('vdoPasswordInput');
       if (input && input.value.trim()) writeVdoPasswordToSession(input.value.trim());
-      // Always use / create an ephemeral private room — never a shipped fixed ID
-      startVdoNinjaRoom(false, { silent: true, showQr: false });
-      if (!opts.silent) {
-        showToast(vdoStreamPassword ? 'Private livestream connected (session password)' : 'Private livestream connected — set a password if the room should stay closed');
+      const url = stripVdoPassword(getDisplayedVdoViewUrl());
+      if (!url || !isAllowedVdoUrl(url)) {
+        if (!opts.silent) showToast('Livestream URL must be on vdo.ninja', 'error');
+        return;
       }
-    }
-
-    function isAllowedAhaJoinUrl(url) {
       try {
         const u = new URL(url);
-        const host = (u.hostname || '').toLowerCase();
-        if (!(host === 'ahaslides.com' || host.endsWith('.ahaslides.com'))) return false;
-        // Block presenter-control paths in the public deck
-        if (/\/present\/?$/i.test(u.pathname) || host.startsWith('presenter.')) return false;
-        return true;
-      } catch (_) {
-        return false;
+        vdoRoomId = u.searchParams.get('room') || DEFAULT_VDO_ROOM_ID;
+      } catch (_) { /* keep defaults */ }
+      // Session password (if any) is attached at load time — never store on customVdoNinjaUrl
+      loadVdoNinjaStream(url, { forceReload: true, showQr: false });
+      const pushBase = `https://vdo.ninja/?push=${encodeURIComponent(DEFAULT_VDO_STREAM_ID)}&room=${encodeURIComponent(DEFAULT_VDO_ROOM_ID)}&webcam&autostart&label=${encodeURIComponent('FloorCam')}&quality=0`;
+      vdoPushUrl = stripVdoPassword(pushBase);
+      syncVdoRoomUi();
+      if (!opts.silent) {
+        showToast(vdoStreamPassword ? 'Party livestream connected (session password)' : 'Party livestream connected — enter password if the room needs one');
       }
-    }
-
-    function openAhaSlidesSession() {
-      pauseBgmForPresenterTab();
-      let url = '';
-      try { url = (sessionStorage.getItem(AHA_JOIN_SESSION_KEY) || '').trim(); } catch (_) { url = ''; }
-      if (!url || !isAllowedAhaJoinUrl(url)) {
-        const entered = window.prompt(
-          'Paste the AhaSlides audience / join link for this session (not a presenter control URL):',
-          url || ''
-        );
-        if (entered == null) return;
-        url = String(entered).trim();
-        if (!url || !isAllowedAhaJoinUrl(url)) {
-          showToast('Use an audience/join AhaSlides link — presenter URLs are blocked', 'error');
-          return;
-        }
-        try { sessionStorage.setItem(AHA_JOIN_SESSION_KEY, url); } catch (_) { /* ignore */ }
-      }
-      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function syncQrToggleLabels(visible) {
@@ -5191,7 +5013,7 @@
       }).join('');
       CHRISTMAS_BATCHES.forEach((_, idx) => {
         const el = document.getElementById(`phase1PhotoBox${idx}`);
-        const photo = christmasGiftPhotos[idx] || DEFAULT_CHRISTMAS_GIFT_PHOTOS[idx];
+        const photo = christmasGiftPhotos[idx];
         if (photo) setElementImage(el, photo, `Gift ${idx + 1}`);
         else setPrizePhotoPlaceholder(el, { iconClass: 'fa-solid fa-camera text-xl mb-1', label: 'Pin a photo' });
       });
@@ -5252,23 +5074,13 @@
       const showPhoto = opts.showPhoto !== false;
       const waitUntilContinue = opts.waitUntilContinue !== false;
       const last = opts.entry || (drawPhase === 2 ? winnersPhase2 : winnersPhase1).slice(-1)[0];
-      lastDrawModalContext = {
-        phase: drawPhase,
-        names: names.slice(),
-        giftIndex: last?.giftIndex != null ? last.giftIndex : (opts.entry?.giftIndex ?? null),
-        rankIndex: last?.rankIndex != null ? last.rankIndex : (opts.entry?.rankIndex ?? null),
-        batch: names.length > 1
-      };
       if (names.length > 1) {
         nameEl.classList.add('hidden');
         if (listEl) {
           listEl.classList.remove('hidden');
           listEl.innerHTML = names.map((n, i) =>
-            `<div class="py-2 px-3 rounded-xl bg-red-50 border border-red-200 text-slate-900 font-black text-sm flex items-center justify-between gap-2"><span>${i + 1}. ${escapeHTML(n)}</span><button type="button" data-absent-idx="${i}" class="shrink-0 px-2 py-1 rounded-lg bg-[#23486A] text-white text-[10px] font-black cursor-pointer">Not here</button></div>`
+            `<div class="py-2 px-3 rounded-xl bg-red-50 border border-red-200 text-slate-900 font-black text-sm">${i + 1}. ${escapeHTML(n)}</div>`
           ).join('');
-          listEl.querySelectorAll('[data-absent-idx]').forEach((btn) => {
-            btn.addEventListener('click', () => redrawAbsentWinner(names[Number(btn.getAttribute('data-absent-idx'))]));
-          });
         }
       } else {
         nameEl.classList.remove('hidden');
@@ -5280,20 +5092,17 @@
       }
       if (photoEl) {
         photoEl.classList.toggle('hidden', !showPhoto);
-        const isVoucherCard = showPhoto && last && (last.rankIndex != null || last.giftIndex != null);
-        photoEl.classList.toggle('modal-prize-voucher', !!isVoucherCard);
-        modal.classList.toggle('winner-modal-voucher', !!isVoucherCard);
+        const isGrandVoucher = showPhoto && last && last.rankIndex != null;
+        photoEl.classList.toggle('modal-prize-voucher', !!isGrandVoucher);
+        modal.classList.toggle('winner-modal-voucher', !!isGrandVoucher);
         if (showPhoto) {
-          const photo = opts.photo
-            || getPrizePhotoForWinner(last)
-            || (last?.giftIndex != null ? DEFAULT_CHRISTMAS_GIFT_PHOTOS[last.giftIndex] : '')
-            || '';
+          const photo = opts.photo || getPrizePhotoForWinner(last);
           if (photo) {
             setElementImage(
               photoEl,
               photo,
-              isVoucherCard ? 'Gift voucher' : 'Prize',
-              isVoucherCard ? 'w-full h-full object-contain' : 'w-full h-full object-cover'
+              isGrandVoucher ? 'Gift voucher' : 'Prize',
+              isGrandVoucher ? 'w-full h-full object-contain' : 'w-full h-full object-cover'
             );
             photoEl.classList.remove('border-dashed');
             photoEl.classList.add('border-solid', 'border-[#C8372D]');
@@ -5324,13 +5133,8 @@
           ? 'fa-solid fa-crown text-3xl animate-bounce text-amber-500'
           : 'fa-solid fa-trophy text-3xl animate-bounce';
       }
-      const redrawBtn = document.getElementById('modalRedrawBtn');
-      if (redrawBtn) {
-        redrawBtn.classList.toggle('hidden', !!opts.hideRedraw);
-        redrawBtn.innerHTML = names.length > 1
-          ? '<i class="fa-solid fa-user-xmark"></i> Tap who is absent'
-          : '<i class="fa-solid fa-user-xmark"></i> Re-draw · not present';
-      }
+      const spinAgainBtn = document.getElementById('modalSpinAgainBtn');
+      if (spinAgainBtn) spinAgainBtn.classList.toggle('hidden', !!opts.hideSpinAgain);
       modal.classList.toggle('winner-modal-mega', intensity >= 3);
       modal.classList.remove('opacity-0', 'pointer-events-none');
       const card = modal.querySelector('.festive-card');
@@ -5341,7 +5145,7 @@
       // Batch/prize reveal stays until Continue — unlock controls immediately
       setModalControlsLocked(false);
       const hint = document.getElementById('modalHoldHint');
-      if (hint) hint.textContent = names.length > 1 ? 'Not here cancels only that person, then this prize is drawn again' : 'Not present? Re-draw cancels them and spins this prize again';
+      if (hint) hint.textContent = 'Tap Continue when ready';
       return new Promise((resolve) => {
         resolveWinnerModalWait();
         winnerModalResolver = resolve;
@@ -5460,7 +5264,7 @@
     let ytWantPlaying = false;
     let ytEmbedGen = 0;
     let ytLoopHooked = false;
-    let forceLocalBgm = false; // YouTube in the small embed. Bulb still switches to local MP3.
+    let forceLocalBgm = false; // top-left bulb: off = Local MP3, on = YouTube
     let musicStartDelayTimer = null;
     const MUSIC_START_DELAY_MS = 1000; // let slide motion settle while YouTube boots
 
@@ -5494,20 +5298,17 @@
       return document.getElementById('ytBgmFrame');
     }
 
-    // HTTPS relay so saved file:// HTML can play YouTube (YouTube Error 153 rejects file:// referrers).
-    // raw.githack serves this repo file with a real HTTPS origin/Referer YouTube accepts.
-    const YT_BGM_RELAY_URL = 'https://raw.githack.com/tqtq135246-max/Project1/cursor/apac-christmas-lunch-presentation-0a48/yt-bgm-embed.html';
-
     function ytEmbedSrc(videoId, opts = {}) {
       const id = encodeURIComponent(videoId);
       const mute = opts.mute ? 1 : 0;
-      // Saved local HTML (file://) cannot embed YouTube directly — relay through an https page.
-      if (isFileProtocol()) {
-        return `${YT_BGM_RELAY_URL}?v=${id}&mute=${mute}`;
-      }
       // Single-video repeat only: loop=1 + playlist=<same id>. Never pass list=/RD radio mixes.
+      // Omit origin on file:// — YouTube rejects file origins and breaks saved HTML playback.
       // Start muted so loudness can be applied before audible play (avoids blast before API volume).
-      return `https://www.youtube.com/embed/${id}?autoplay=1&mute=${mute}&controls=1&modestbranding=1&rel=0&fs=0&playsinline=1&loop=1&playlist=${id}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+      let src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=${mute}&controls=1&modestbranding=1&rel=0&fs=0&playsinline=1&loop=1&playlist=${id}&enablejsapi=1`;
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        src += `&origin=${encodeURIComponent(location.origin)}`;
+      }
+      return src;
     }
 
     function postYtCommand(func, args = []) {
@@ -5529,14 +5330,9 @@
       ytLoopHooked = true;
       window.addEventListener('message', (event) => {
         if (!ytWantPlaying || !ytCurrentVideoId) return;
-        // Trust YouTube and the https BGM relay used for file:// decks
+        // Only trust YouTube embed origins
         const origin = String(event.origin || '');
-        const okOrigin = !origin
-          || /https:\/\/www\.youtube(-nocookie)?\.com$/.test(origin)
-          || /https:\/\/apac-christmas-lunch\.apps\.grok\.bot$/.test(origin)
-          || /https:\/\/raw\.githack\.com$/.test(origin)
-          || /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin);
-        if (!okOrigin) return;
+        if (origin && !/https:\/\/www\.youtube(-nocookie)?\.com$/.test(origin)) return;
         let data = event.data;
         try {
           if (typeof data === 'string') data = JSON.parse(data);
@@ -5626,6 +5422,11 @@
       const phase = getPhaseForSlide(currentSlideIdx);
       const track = customPhaseMp3s[phase.id] || {};
       const localSrc = resolveTrackSrc(track);
+      // Saved HTML (file://) often cannot host YouTube embeds — use baked MP3 when available
+      if (isFileProtocol() && localSrc) {
+        playLocalPhaseMp3({ reason: 'Local BGM (YouTube needs https — using saved MP3)' });
+        return;
+      }
       const playGen = (ytEmbedGen += 1);
       ensureYtSingleRepeatHook();
       ytWantPlaying = true;
@@ -5637,8 +5438,7 @@
         else showToast('YouTube player missing — flip bulb to Local MP3', 'error');
         return;
       }
-      // Preload muted immediately so YouTube boots during the slide lead-in delay.
-      // file:// uses an https relay (direct YouTube embed returns Error 153 without an HTTP Referer).
+      // Preload muted immediately so YouTube boots during the slide lead-in delay
       frame.src = ytEmbedSrc(videoId, { mute: true });
       clearTimeout(musicStartDelayTimer);
       const arm = () => {
@@ -5652,17 +5452,17 @@
         setTimeout(arm, 500);
         setTimeout(arm, 1400);
       }, MUSIC_START_DELAY_MS);
-      // Only fall back if the iframe never got a YouTube / relay src (true embed failure)
+      // If embed fails silently on restricted hosts, fall back after a beat
       if (localSrc) {
         setTimeout(() => {
           if (!ytWantPlaying || playGen !== ytEmbedGen) return;
-          const src = frame.getAttribute('src') || frame.src || '';
-          const looksYt = /youtube(?:-nocookie)?\.com\/embed\//i.test(src)
-            || /yt-bgm-embed\.html/i.test(src);
-          if (!looksYt || /^about:/i.test(src)) {
-            playLocalPhaseMp3({ reason: 'YouTube embed failed — using saved MP3' });
+          try {
+            const active = frame.contentWindow && frame.src && !frame.src.startsWith('about:');
+            if (!active && isFileProtocol()) playLocalPhaseMp3({ reason: 'YouTube blocked offline — using saved MP3' });
+          } catch (_) {
+            if (isFileProtocol()) playLocalPhaseMp3({ reason: 'YouTube blocked offline — using saved MP3' });
           }
-        }, 4500 + MUSIC_START_DELAY_MS);
+        }, 3500 + MUSIC_START_DELAY_MS);
       }
       showToast(`${label || 'YouTube BGM'} — looping this track`);
     }
@@ -5819,7 +5619,7 @@
       maruko: { key: 'maruko', title: "Eric Maruko Theme (OP)", beatSec: 0.25, sleighPattern: [0, 1, 2, 3], bars: [{ chord: [F.C4, F.E4, F.G4], melody: [[F.G5, 0, 0.5], [F.E5, 0.5, 0.5], [F.G5, 1, 0.5], [F.E5, 1.5, 0.5], [F.G5, 2, 0.5], [F.A5, 2.5, 0.5], [F.G5, 3, 1]] }] },
       dumbledore: { key: 'dumbledore', title: "Jonathan Magical Theme", beatSec: 0.34, sleighPattern: [0, 2], bars: [{ chord: [F.E3, F.G3, F.B3], melody: [[F.B4, 0, 1], [F.E5, 1, 1.5], [F.G5, 2.5, 0.5]] }] },
       buffet: { key: 'buffet', title: "Deck the Halls", beatSec: 0.38, sleighPattern: [0, 2], bars: [{ chord: [F.C4, F.E4, F.G4], melody: [[F.G5, 0, 1.5], [F.F5, 1.5, 0.5], [F.E5, 2, 1], [F.D5, 3, 1]] }] },
-      game1: { key: 'game1', title: "Festive Gameshow Bounce", beatSec: 0.30, sleighPattern: [0, 1, 2], bars: [{ chord: [F.G3, F.As4, F.D4], melody: [[F.As4, 0, 1], [F.A4, 1, 0.5], [F.As4, 1.5, 0.5], [F.G4, 2, 1]] }] },
+      game1: { key: 'game1', title: "Carol of the Bells", beatSec: 0.30, sleighPattern: [0, 1, 2], bars: [{ chord: [F.G3, F.As4, F.D4], melody: [[F.As4, 0, 1], [F.A4, 1, 0.5], [F.As4, 1.5, 0.5], [F.G4, 2, 1]] }] },
       game2: { key: 'game2', title: "Santa Claus Is Comin' to Town", beatSec: 0.35, sleighPattern: [0, 1, 2, 3], bars: [{ chord: [F.C4, F.E4, F.G4], melody: [[F.G4, 0, 0.5], [F.E4, 0.5, 0.5], [F.F4, 1, 0.5], [F.G4, 1.5, 1.2], [F.G4, 2.8, 1.2]] }] },
       recess: { key: 'recess', title: "Let It Snow", beatSec: 0.42, sleighPattern: [0, 2], bars: [{ chord: [F.C4, F.E4, F.G4], melody: [[F.G4, 0, 0.5], [F.G4, 0.5, 0.5], [F.G5, 1, 1], [F.G5, 2, 0.5], [F.F5, 2.5, 0.5], [F.E5, 3, 1]] }] },
       luckyDraw: { key: 'luckyDraw', title: "Festive Celesta", beatSec: 0.28, sleighPattern: [0, 2], bars: [{ chord: [F.C4, F.E4, F.G4], melody: [[F.C5, 0, 0.6], [F.E5, 0.5, 0.6], [F.G5, 1, 0.6], [F.B5, 1.5, 0.6], [F.C6, 2, 0.8], [F.G5, 3, 0.8]] }] },
@@ -5832,15 +5632,15 @@
       { id: 'mcs', label: 'MCs Intro', slides: [1], trackKey: 'maruko' },
       { id: 'headmaster', label: 'Headmaster Intro', slides: [2], trackKey: 'dumbledore' },
       { id: 'buffet', label: 'Buffet', slides: [3], trackKey: 'buffet' },
-      // Game Time + Game 1 share upbeat gameshow BGM for AhaSlides quiz energy
+      // Game Time + Game 1 share Game 1 YouTube (o0QK_V9ZsgM); 1s muted lead-in via MUSIC_START_DELAY_MS
       { id: 'game1', label: 'Game Time / Game 1', slides: [4, 5], trackKey: 'game1' },
       // Game 2 music (r_3RN7688rE) throughout all Game 2 slides
       { id: 'game2', label: 'Game 2 Culinary Fanatic', slides: [6, 7, 8, 9, 10], trackKey: 'game2' },
       { id: 'christmasGifts', label: 'Christmas Gifts', slides: [11], trackKey: 'luckyDraw' },
       { id: 'recess', label: '2nd Round Buffet', slides: [12], trackKey: 'recess' },
-      { id: 'sockGuess', label: 'Sock Guess Reveal', slides: [13], trackKey: 'luckyDraw' },
-      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [14], trackKey: 'buffet' },
-      { id: 'grandPrizes', label: 'Grand Prizes', slides: [15, 16], trackKey: 'luckyDraw' },
+      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [13], trackKey: 'bestDressed' },
+      { id: 'grandPrizes', label: 'Grand Prizes', slides: [14, 15], trackKey: 'luckyDraw' },
+      { id: 'sockGuess', label: 'Sock Guess Reveal', slides: [16], trackKey: 'luckyDraw' },
       { id: 'finale', label: 'Finale', slides: [17], trackKey: 'finale' }
     ];
 
@@ -5911,8 +5711,8 @@
       const customTrack = customPhaseMp3s[phase.id];
       const ytId = resolveYoutubeId(customTrack);
       const localSrc = resolveTrackSrc(customTrack);
-      // YouTube embed in the small player whenever a video id is set.
-      const useLocal = forceLocalBgm || !ytId;
+      // file:// + YouTube is unreliable; prefer baked/local MP3 when present
+      const useLocal = forceLocalBgm || !ytId || (isFileProtocol() && !!localSrc);
       const trackSrc = useLocal ? localSrc : '';
       const desiredKey = (!useLocal && ytId)
         ? `yt:embed:${ytId}`
@@ -5943,6 +5743,7 @@
           bgmAudio.loop = true;
           bgmAudio.play().catch(() => showToast(`Could not play ${customTrack?.name || phase.label}`, 'error'));
         }, MUSIC_START_DELAY_MS);
+        if (isFileProtocol() && ytId) showToast('Local BGM (YouTube needs https — using saved MP3)');
       } else {
         clearTimeout(musicStartDelayTimer);
         musicStartDelayTimer = setTimeout(() => {
@@ -6062,12 +5863,13 @@
         return { x, y };
       };
       const links = [
-        ['n1', 'right', 'n2a', 'left'],
-        ['n2a', 'bottom', 'n2b', 'top'],
-        ['n2b', 'bottom', 'n2c', 'top'],
-        ['n2c', 'right', 'n3', 'left'],
-        ['n3', 'top', 'n4', 'bottom'],
-        ['n4', 'bottom', 'n5', 'top'],
+        ['n1', 'bottom', 'n2', 'top'],
+        ['n2', 'right', 'n3a', 'left'],
+        ['n3a', 'bottom', 'n3b', 'top'],
+        ['n3b', 'bottom', 'n3c', 'top'],
+        ['n3c', 'right', 'n4', 'left'],
+        ['n4', 'top', 'n5', 'bottom'],
+        ['n5', 'bottom', 'n6', 'top'],
       ];
       const paths = links.map(([a, ae, b, be]) => {
         const from = pt(a, ae);
@@ -6109,186 +5911,14 @@
       if (currentSlideIdx === SLIDE_SOCK_GUESS && prevIdx !== SLIDE_SOCK_GUESS) resetSockGuessReveal({ silent: true });
       // Always sync VDO room + viewer when entering the cook slide (room may already exist from boot)
       if (currentSlideIdx === SLIDE_COOK) connectTonyVdoStream({ silent: true });
-      if (slides[currentSlideIdx]?.dataset?.title === '9. Game 2: How to Play') {
+      if (slides[currentSlideIdx]?.dataset?.title === '8. Game 2: How to Play') {
         requestAnimationFrame(() => requestAnimationFrame(drawHowPlaySwimArrows));
-      }
-      if (slides[currentSlideIdx]?.dataset?.title === '8. Game 2: Win Rules & Order Form') {
-        setOrderFormReveal(false, { silent: true });
-      }
-      updateRundownTracker();
-    }
-
-    function setOrderFormReveal(show, opts = {}) {
-      const slide = document.getElementById('winRulesOrderSlide')
-        || slides.find?.(s => s.dataset?.title === '8. Game 2: Win Rules & Order Form')
-        || document.querySelector('[data-title="8. Game 2: Win Rules & Order Form"]');
-      if (!slide) return;
-      slide.classList.toggle('is-form-revealed', !!show);
-      const how = document.getElementById('winHowPanel');
-      const form = document.getElementById('winFormPanel');
-      if (how) how.setAttribute('aria-hidden', show ? 'true' : 'false');
-      if (form) form.setAttribute('aria-hidden', show ? 'false' : 'true');
-      if (!opts.silent) {
-        showToast(show ? 'Order form revealed' : 'How to win');
       }
     }
 
     window.addEventListener('resize', () => {
-      if (slides[currentSlideIdx]?.dataset?.title === '9. Game 2: How to Play') drawHowPlaySwimArrows();
+      if (slides[currentSlideIdx]?.dataset?.title === '8. Game 2: How to Play') drawHowPlaySwimArrows();
     });
-
-    function parseRundownHM(hm) {
-      const [h, m] = String(hm).split(':').map(Number);
-      return (h * 60 + m) | 0;
-    }
-    function formatRundownClock(date = new Date()) {
-      return [date.getHours(), date.getMinutes(), date.getSeconds()]
-        .map(n => String(n).padStart(2, '0')).join(':');
-    }
-    function formatRundownSignedSeconds(totalSec) {
-      const sign = totalSec < 0 ? '+' : ''; // negative remaining = overrun → show +
-      const abs = Math.abs(totalSec | 0);
-      const mm = Math.floor(abs / 60);
-      const ss = abs % 60;
-      const core = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
-      return totalSec < 0 ? `+${core}` : core;
-    }
-    function getRundownNowMinutes(date = new Date()) {
-      return date.getHours() * 60 + date.getMinutes() + date.getSeconds() / 60;
-    }
-    function getRundownSegmentByClock(nowMin = getRundownNowMinutes()) {
-      const firstStart = parseRundownHM(RUNDOWN[0].start);
-      if (nowMin < firstStart) {
-        return {
-          id: 'pre',
-          start: '00:00',
-          end: RUNDOWN[0].start,
-          session: '—',
-          title: 'Before rundown',
-          detail: `Waiting for ${RUNDOWN[0].title} · starts ${RUNDOWN[0].start}`,
-          slideFrom: 0,
-          slideTo: 0,
-          soft: true,
-          preEvent: true
-        };
-      }
-      let current = RUNDOWN[0];
-      for (const seg of RUNDOWN) {
-        const a = parseRundownHM(seg.start);
-        const b = parseRundownHM(seg.end);
-        if (nowMin >= a && nowMin < b) return seg;
-        if (nowMin >= a) current = seg;
-      }
-      // After last segment end → keep last, marked overrun by remain math
-      return current;
-    }
-    function getRundownSegmentBySlide(slideIdx = currentSlideIdx) {
-      const hit = RUNDOWN.find(seg => !seg.soft && slideIdx >= seg.slideFrom && slideIdx <= seg.slideTo)
-        || RUNDOWN.find(seg => slideIdx >= seg.slideFrom && slideIdx <= seg.slideTo);
-      return hit || RUNDOWN[RUNDOWN.length - 1];
-    }
-    function getActiveRundownSegment() {
-      if (rundownMode === 'manual' && rundownPinnedId) {
-        return RUNDOWN.find(s => s.id === rundownPinnedId) || getRundownSegmentByClock();
-      }
-      if (rundownMode === 'slides') return getRundownSegmentBySlide();
-      return getRundownSegmentByClock();
-    }
-    function setRundownMode(mode, opts = {}) {
-      rundownMode = mode;
-      if (mode !== 'manual') rundownPinnedId = null;
-      const map = { clock: 'rdModeClock', slides: 'rdModeSlides', manual: 'rdModeManual' };
-      Object.entries(map).forEach(([m, id]) => {
-        document.getElementById(id)?.classList.toggle('is-active', m === mode);
-      });
-      updateRundownTracker({ forceList: true });
-      if (!opts.silent) {
-        showToast(`Rundown: ${mode === 'clock' ? 'follow clock' : mode === 'slides' ? 'follow slides' : 'manual pin'}`, 'success');
-      }
-    }
-    function pinRundownSegment(id) {
-      rundownPinnedId = id;
-      rundownMode = 'manual';
-      setRundownMode('manual', { silent: true });
-      const seg = RUNDOWN.find(s => s.id === id);
-      showToast(`Pinned: ${seg?.title || id}`, 'success');
-      updateRundownTracker({ forceList: true });
-    }
-    function toggleRundownPanel(forceOpen) {
-      rundownPanelOpen = forceOpen == null ? !rundownPanelOpen : !!forceOpen;
-      document.getElementById('rundownPanel')?.classList.toggle('is-open', rundownPanelOpen);
-      document.getElementById('rundownChip')?.classList.toggle('is-open', rundownPanelOpen);
-      if (rundownPanelOpen) updateRundownTracker({ forceList: true });
-    }
-    function buildRundownList() {
-      const list = document.getElementById('rundownList');
-      if (!list) return;
-      const active = getActiveRundownSegment();
-      const nowMin = getRundownNowMinutes();
-      list.innerHTML = RUNDOWN.map(seg => {
-        const end = parseRundownHM(seg.end);
-        const over = nowMin >= end && active?.id === seg.id;
-        const isCurrent = active?.id === seg.id;
-        return `<button type="button" class="rd-item${isCurrent ? ' is-current' : ''}${over ? ' is-over' : ''}" onclick="pinRundownSegment('${seg.id}')">
-          <span class="rd-time">${seg.start}–${seg.end}</span>
-          <span class="rd-title">${escapeHTML(seg.title)}</span>
-          <span class="rd-badge">${isCurrent ? (over ? 'OVER' : 'NOW') : (seg.soft ? 'soft' : 'S' + seg.session)}</span>
-          <span class="rd-sub">${escapeHTML(seg.detail || '')}</span>
-        </button>`;
-      }).join('');
-    }
-    function updateRundownTracker(opts = {}) {
-      const now = new Date();
-      const clockEl = document.getElementById('rundownClock');
-      if (clockEl) clockEl.textContent = formatRundownClock(now);
-      const seg = getActiveRundownSegment();
-      if (!seg) return;
-      const nowMin = getRundownNowMinutes(now);
-      const endMin = parseRundownHM(seg.end);
-      const startMin = parseRundownHM(seg.start);
-      const remainSec = Math.round((endMin - nowMin) * 60);
-      const chipBtn = document.getElementById('rundownChipBtn');
-      const chipSeg = document.getElementById('rundownChipSeg');
-      const chipRemain = document.getElementById('rundownChipRemain');
-      const meta = document.getElementById('rundownMeta');
-      if (chipSeg) chipSeg.textContent = seg.title;
-      if (chipRemain) chipRemain.textContent = formatRundownSignedSeconds(remainSec);
-      const warn = remainSec >= 0 && remainSec <= 120;
-      const over = remainSec < 0;
-      chipBtn?.classList.toggle('is-warn', warn && !over);
-      chipBtn?.classList.toggle('is-over', over);
-      if (meta) {
-        const modeLabel = rundownMode === 'clock' ? 'Clock' : rundownMode === 'slides' ? 'Follow slides' : 'Manual pin';
-        const nextIdx = RUNDOWN.findIndex(s => s.id === seg.id) + 1;
-        const nextTitle = seg.preEvent ? RUNDOWN[0].title : (RUNDOWN[nextIdx]?.title || '—');
-        const timingLabel = seg.preEvent
-          ? `<span style="color:#93c5fd">starts in ${formatRundownSignedSeconds(remainSec)}</span>`
-          : over
-            ? `<span style="color:#fca5a5">overrun ${formatRundownSignedSeconds(remainSec)}</span>`
-            : `<span style="color:#86efac">${formatRundownSignedSeconds(remainSec)} left</span>`;
-        meta.innerHTML = `<strong>${escapeHTML(seg.title)}</strong> · ${seg.preEvent ? `until ${seg.end}` : `${seg.start}–${seg.end}`}`
-          + ` · ${timingLabel}`
-          + `<br>Mode: ${modeLabel} · Next: ${escapeHTML(nextTitle)}`;
-      }
-      if (opts.forceList || rundownPanelOpen) buildRundownList();
-      // Toast once when entering last 2 minutes / first overrun (skip pre-event waiting)
-      if (!seg.preEvent && warn && !rundownWarnedIds.has(seg.id)) {
-        rundownWarnedIds.add(seg.id);
-        showToast(`⏱ ${seg.title}: under 2 min left`, 'error');
-      }
-      if (!seg.preEvent && over && !rundownOverToastIds.has(seg.id)) {
-        rundownOverToastIds.add(seg.id);
-        showToast(`⚠️ OVER: ${seg.title} — wrap or jump ahead`, 'error');
-      }
-      if (!over) rundownOverToastIds.delete(seg.id);
-      if (!warn && remainSec > 120) rundownWarnedIds.delete(seg.id);
-      void startMin;
-    }
-    function startRundownTracker() {
-      buildRundownList();
-      updateRundownTracker({ forceList: true });
-      setInterval(() => updateRundownTracker(), 1000);
-    }
 
     let bestDressedRevealBusy = false;
     const BEST_DRESSED_STORAGE_KEY = 'apacBestDressedWinnerV1';
@@ -6627,7 +6257,6 @@
 
       if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
-      else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); toggleRundownPanel(); }
       else if (e.code === 'Space' && (currentSlideIdx === SLIDE_XMAS_SPIN || currentSlideIdx === SLIDE_GRAND_SPIN) && !isSpinning && !isBatchRunning) {
         e.preventDefault();
         if (currentSlideIdx === SLIDE_XMAS_SPIN) {
@@ -6811,104 +6440,11 @@
           entry,
           photo: getPrizePhotoForWinner(entry),
           showPhoto: true,
-          waitUntilContinue: true
+          waitUntilContinue: true,
+          hideSpinAgain: drawPhase === 2
         });
       }
       return winnerName;
-    }
-
-    function sameDrawName(a, b) {
-      return String(a || '').trim() === String(b || '').trim();
-    }
-
-    function revokeOneAbsentWinner(name, ctx) {
-      const giftIndex = ctx.giftIndex != null ? ctx.giftIndex : christmasBatchIndex;
-      const rankIndex = ctx.rankIndex;
-      if (ctx.phase === 2) {
-        winnersPhase2 = winnersPhase2.filter(w => !(sameDrawName(w.name, name) && (rankIndex == null || w.rankIndex === rankIndex)));
-        if (rankIndex != null) grandPrizeIndex = Math.max(grandPrizeIndex, rankIndex);
-        else if (!winnersPhase2.length) grandPrizeIndex = GRAND_PRIZES.length - 1;
-      } else {
-        winnersPhase1 = winnersPhase1.filter(w => !(sameDrawName(w.name, name) && (ctx.giftIndex == null || w.giftIndex === giftIndex)));
-        if (giftIndex != null) christmasBatchIndex = Math.min(christmasBatchIndex, giftIndex);
-      }
-      const absentSet = new Set((absentNames || []).map(n => String(n).trim()));
-      absentSet.add(String(name).trim());
-      absentNames = [...absentSet];
-      items = items.filter(n => !sameDrawName(n, name));
-      masterRoster = masterRoster.filter(n => !sameDrawName(n, name));
-      syncInputFromItems();
-      winners = ctx.phase === 2 ? winnersPhase2 : winnersPhase1;
-      updateBatchLabels();
-      updateWinnersListUI();
-      syncPrizeWinnersGrid1();
-      syncPrizeWinnersGrid2();
-      drawWheel();
-      updateSharedPoolHud();
-    }
-
-    async function resumeDrawAfterRevoke(ctx) {
-      await sleep(650);
-      if (ctx.phase === 2) {
-        if (drawPhase !== 2) setDrawPhase(2, { silent: true });
-        if (items.length === 0) { showToast('No names left to re-draw', 'error'); return; }
-        await spinWheel();
-        return;
-      }
-      if (drawPhase !== 1) setDrawPhase(1, { silent: true });
-      const giftIndex = ctx.giftIndex != null ? ctx.giftIndex : christmasBatchIndex;
-      christmasBatchIndex = giftIndex;
-      updateBatchLabels();
-      const gift = CHRISTMAS_BATCHES[giftIndex];
-      if (!gift) { showToast('Prize is no longer open', 'error'); return; }
-      const already = winnersPhase1.filter(w => w.giftIndex === giftIndex).length;
-      if (already >= gift.qty) { showToast('This prize is already filled'); return; }
-      if (items.length === 0) { showToast('No names left to re-draw', 'error'); return; }
-      const name = await spinWheel({
-        batchMode: true,
-        skipModal: true,
-        intensity: 1,
-        meta: { giftIndex, advance: already + 1 >= gift.qty }
-      });
-      if (!name) return;
-      celebrateWin(2);
-      const prizeName = christmasGiftNames[giftIndex] || gift.name;
-      await showWinnerModal(name, {
-        names: [name],
-        label: prizeName,
-        photo: christmasGiftPhotos[giftIndex] || DEFAULT_CHRISTMAS_GIFT_PHOTOS[giftIndex] || '',
-        showPhoto: true,
-        waitUntilContinue: true,
-        intensity: 2,
-        entry: { giftIndex, prizeName }
-      });
-    }
-
-    async function redrawAbsentWinner(onlyName) {
-      if (isSpinning || isBatchRunning) {
-        showToast('Wait for the current spin to finish', 'error');
-        return;
-      }
-      const ctx = lastDrawModalContext;
-      if (!ctx || !ctx.names?.length) {
-        showToast('No winner to re-draw', 'error');
-        return;
-      }
-      let name = onlyName;
-      if (!name) {
-        if (ctx.names.length === 1) name = ctx.names[0];
-        else { showToast('Tap the person who is not here', 'error'); return; }
-      }
-      const saved = {
-        phase: ctx.phase,
-        giftIndex: ctx.giftIndex,
-        rankIndex: ctx.rankIndex
-      };
-      revokeOneAbsentWinner(name, saved);
-      lastDrawModalContext = null;
-      hideWinnerModal();
-      showToast(`${name} cancelled — name removed, drawing again`);
-      await resumeDrawAfterRevoke(saved);
     }
 
     function recordWinner(name, meta = {}) {
@@ -7008,11 +6544,10 @@
         await showWinnerModal(drawn[0], {
           names: drawn,
           label: prizeName,
-          photo: christmasGiftPhotos[giftIndex]
-            || DEFAULT_CHRISTMAS_GIFT_PHOTOS[giftIndex]
-            || '',
+          photo: christmasGiftPhotos[giftIndex] || '',
           showPhoto: true,
           waitUntilContinue: true,
+          hideSpinAgain: true,
           intensity: 2,
           entry: { giftIndex, prizeName }
         });
@@ -7123,7 +6658,6 @@
     document.getElementById('resetWinnersBtn').addEventListener('click', () => {
       if (drawPhase === 2) { winnersPhase2 = []; grandPrizeIndex = GRAND_PRIZES.length - 1; }
       else { winnersPhase1 = []; christmasBatchIndex = 0; }
-      absentNames = [];
       winners = drawPhase === 2 ? winnersPhase2 : winnersPhase1;
       updateBatchLabels();
       updateWinnersListUI(); syncPrizeWinnersGrid1(); syncPrizeWinnersGrid2();
@@ -7170,8 +6704,10 @@
     });
 
     document.getElementById('closeModalBtn').addEventListener('click', hideWinnerModal);
-    document.getElementById('modalRedrawBtn').addEventListener('click', () => {
-      redrawAbsentWinner();
+    document.getElementById('modalSpinAgainBtn').addEventListener('click', () => {
+      hideWinnerModal();
+      if (drawPhase === 1) runBatchDraw();
+      else spinWheel();
     });
     document.getElementById('modalContinueBtn').addEventListener('click', hideWinnerModal);
     document.getElementById('winnerModal').addEventListener('click', (e) => {
@@ -7257,11 +6793,11 @@
         if (copy.dataUrl && !String(copy.dataUrl).startsWith('data:')) {
           copy.dataUrl = await resourceToDataUrl(copy.dataUrl);
         } else if (!copy.dataUrl && copy.url) {
-          // Bake local MP3 as soft fallback if YouTube embed fails after Save HTML
+          // Bake local MP3 even when youtubeId is set — file:// fallback after Save HTML
           const dataUrl = await resourceToDataUrl(copy.url);
           if (dataUrl && String(dataUrl).startsWith('data:')) {
             copy.dataUrl = dataUrl;
-            // keep url + youtubeId so file:// still prefers YouTube when mode is YouTube
+            // keep url + youtubeId for online / re-save
           }
         }
         bakedPhase[phaseId] = copy;
@@ -7312,14 +6848,17 @@
       // Do not bake stream password into exported HTML display / push links
       const cloneViewLink = cloneDoc.querySelector('#vdoViewLinkDisplay');
       if (cloneViewLink) {
-        // Never bake a live room URL into the exported HTML
-        cloneViewLink.setAttribute('href', '#');
-        cloneViewLink.textContent = 'Connect to create a private room';
+        const clean = stripVdoPassword(cloneViewLink.getAttribute('href') || cloneViewLink.textContent || '') || DEFAULT_VDO_VIEW_URL;
+        cloneViewLink.setAttribute('href', clean);
+        cloneViewLink.textContent = clean;
       }
       const clonePushLink = cloneDoc.querySelector('#vdoPushLink');
       if (clonePushLink) {
-        clonePushLink.setAttribute('href', '#');
-        clonePushLink.textContent = 'Open push link';
+        const cleanPush = stripVdoPassword(clonePushLink.getAttribute('href') || '') || DEFAULT_VDO_PUSH_URL;
+        clonePushLink.setAttribute('href', cleanPush);
+        if (clonePushLink.textContent && /vdo\.ninja/i.test(clonePushLink.textContent)) {
+          clonePushLink.textContent = cleanPush;
+        }
       }
       const clonePwd = cloneDoc.querySelector('#vdoPasswordInput');
       if (clonePwd) clonePwd.removeAttribute('value');
@@ -7346,7 +6885,6 @@
         masterRoster,
         winnersPhase1,
         winnersPhase2,
-        absentNames,
         customPhaseMp3s: baked.customPhaseMp3s,
         customBellDataUrl: baked.customBellDataUrl,
         customBellFileName,
@@ -7416,7 +6954,6 @@
     applyCompanyLogo();
     applyOrderFormPhoto();
     applyMenuPhotos();
-    startRundownTracker();
     if (bestDressedWinnerData) {
       try { applyBestDressedWinner(bestDressedWinnerData, { silent: true }); }
       catch (_) { restoreBestDressedWinnerFromStorage(); }
@@ -7427,18 +6964,16 @@
     renderSockGuessUI();
     buildFestiveScatter();
     window.addEventListener('resize', () => buildFestiveScatter());
-    // Livestream room is session-generated on Connect — never ship a fixed public room ID
+    // Party livestream room/view IDs only — password is session-entered, never stored on #SAVE vars
     writeVdoPasswordToSession(readVdoPasswordFromSession());
-    try { vdoRoomId = sessionStorage.getItem(VDO_ROOM_SESSION_KEY) || ''; } catch (_) { vdoRoomId = ''; }
-    customVdoNinjaUrl = '';
-    vdoPushUrl = '';
-    if (vdoRoomId) {
-      const urls = buildVdoUrls(vdoRoomId);
-      customVdoNinjaUrl = stripVdoPassword(urls.view);
-      vdoPushUrl = stripVdoPassword(urls.push);
-    }
+    if (!vdoRoomId) vdoRoomId = DEFAULT_VDO_ROOM_ID;
+    customVdoNinjaUrl = stripVdoPassword(customVdoNinjaUrl) || DEFAULT_VDO_VIEW_URL;
+    vdoPushUrl = stripVdoPassword(vdoPushUrl) || (
+      vdoRoomId === DEFAULT_VDO_ROOM_ID
+        ? DEFAULT_VDO_PUSH_URL
+        : `https://vdo.ninja/?push=${encodeURIComponent(vdoRoomId)}&webcam&autostart&label=${encodeURIComponent('FloorCam')}&quality=0`
+    );
     syncVdoRoomUi();
-    updateVdoViewLinkDisplay();
     renderVdoQr(withVdoPassword(vdoPushUrl));
   </script>
 </body>
