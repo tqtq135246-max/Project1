@@ -1,0 +1,153 @@
+name: update-prizes
+on:
+  push:
+    branches: [cursor/apac-christmas-lunch-presentation-0a48]
+    paths:
+      - .github/workflows/update-prizes.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update prize list from the 2026 voucher deck
+        run: |
+          python3 - << 'PY'
+          from pathlib import Path
+          p = Path("apac-christmas-lunch.html")
+          t = p.read_text(encoding="utf-8")
+
+          def swap(old, new, label):
+              global t
+              if old not in t:
+                  if new in t:
+                      print("already applied", label)
+                      return
+                  raise SystemExit(label + " not found")
+              t = t.replace(old, new, 1)
+              print("swapped", label)
+
+          swap(
+              "const CHRISTMAS_SLOTS = 14; // 3+3+4+3+1",
+              "const CHRISTMAS_SLOTS = 19; // 3+3+4+4+3+1+1 ranks 25 down to 7",
+              "slots",
+          )
+          swap(
+              "\n".join([
+                  "const CHRISTMAS_BATCHES = [",
+                  "      { id: 'giftA', qty: 3, name: \"City'super · HKD 200\", color: '#C8372D', short: \"City'super $200\" },",
+                  "      { id: 'giftB', qty: 3, name: 'Starbucks · HKD 300', color: '#1E6B3B', short: 'Starbucks $300' },",
+                  "      { id: 'giftC', qty: 4, name: 'Wellcome · HKD 500', color: '#23486A', short: 'Wellcome $500' },",
+                  "      { id: 'giftD', qty: 3, name: 'Broadway Lifestyle · HKD 800', color: '#D97724', short: 'Broadway $800' },",
+                  "      { id: 'giftE', qty: 1, name: 'YAMM buffet for 2', color: '#991B1B', short: 'YAMM buffet' }",
+                  "    ];",
+              ]),
+              "\n".join([
+                  "const CHRISTMAS_BATCHES = [",
+                  "      { id: 'giftA', qty: 3, name: \"City'super · HKD 200\", color: '#C8372D', short: \"City'super $200\" },",
+                  "      { id: 'giftB', qty: 3, name: 'Starbucks · HKD 300', color: '#1E6B3B', short: 'Starbucks $300' },",
+                  "      { id: 'giftC', qty: 4, name: 'Kyra Lounge · for 2', color: '#7C3AED', short: 'Kyra Lounge' },",
+                  "      { id: 'giftD', qty: 4, name: 'Wellcome · HKD 500', color: '#23486A', short: 'Wellcome $500' },",
+                  "      { id: 'giftE', qty: 3, name: 'Watsons · HKD 800', color: '#D97724', short: 'Watsons $800' },",
+                  "      { id: 'giftF', qty: 1, name: 'YAMM buffet for 2', color: '#991B1B', short: 'YAMM buffet' },",
+                  "      { id: 'giftG', qty: 1, name: 'Ritual Premium Advent Calendar', color: '#14532D', short: 'Ritual calendar' }",
+                  "    ];",
+              ]),
+              "batches",
+          )
+          swap(
+              "{ id: 'gp3', rank: 3, name: '3rd · Kobo Clara Colour', color: '#1E6B3B', short: 'Kobo Clara' },",
+              "{ id: 'gp3', rank: 3, name: '3rd · Rakuten Kobo Clara Colour', color: '#1E6B3B', short: 'Kobo Clara' },",
+              "kobo",
+          )
+          swap(
+              "\n".join([
+                  "const DEFAULT_CHRISTMAS_GIFT_PHOTOS = {",
+                  "      0: 'media/christmas-gifts/voucher-a.jpg',",
+                  "      1: 'media/christmas-gifts/voucher-b.jpg',",
+                  "      2: 'media/christmas-gifts/voucher-c.jpg',",
+                  "      3: 'media/christmas-gifts/voucher-d.jpg',",
+                  "      4: 'media/christmas-gifts/voucher-e.jpg'",
+                  "    };",
+              ]),
+              "\n".join([
+                  "const DEFAULT_CHRISTMAS_GIFT_PHOTOS = {",
+                  "      0: 'media/christmas-gifts/voucher-a.jpg',",
+                  "      1: 'media/christmas-gifts/voucher-b.jpg',",
+                  "      2: 'media/christmas-gifts/voucher-c.jpg',",
+                  "      3: 'media/christmas-gifts/voucher-d.jpg',",
+                  "      4: 'media/christmas-gifts/voucher-e.jpg',",
+                  "      5: 'media/christmas-gifts/voucher-f.jpg',",
+                  "      6: 'media/christmas-gifts/voucher-g.jpg'",
+                  "    };",
+              ]),
+              "photos",
+          )
+          swap(
+              "Sequence: 3 → 3 → 4 → 3 → 1 · use the center DRAW / Space",
+              "Sequence: 3 → 3 → 4 → 4 → 3 → 1 → 1 · use the center DRAW / Space",
+              "sequence",
+          )
+          if "Broadway" in t:
+              raise SystemExit("Broadway still present")
+          if "const CHRISTMAS_SLOTS = 19;" not in t:
+              raise SystemExit("slots not updated")
+          if "Ritual Premium Advent Calendar" not in t or "Kyra Lounge" not in t or "Watsons · HKD 800" not in t:
+              raise SystemExit("new prizes missing")
+          if "let forceLocalBgm = false;" not in t:
+              raise SystemExit("youtube mode was changed")
+          p.write_text(t, encoding="utf-8")
+          print("html patched", p.stat().st_size)
+          PY
+      - name: Rebuild Christmas voucher cards
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil fonts-dejavu-core >/dev/null
+          python3 - << 'PY'
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          base = Image.open("media/christmas-gifts/voucher-a.jpg").convert("RGB")
+          font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          GREEN = (26, 74, 48)
+          cards = [
+              ("voucher-a.jpg", ["23rd – 25th PRIZE", "CITY'SUPER", "COUPON HKD 200"]),
+              ("voucher-b.jpg", ["20th – 22nd PRIZE", "STARBUCKS", "VOUCHER HKD 300"]),
+              ("voucher-c.jpg", ["16th – 19th PRIZE", "KYRA LOUNGE", "VOUCHERS FOR TWO"]),
+              ("voucher-d.jpg", ["12th – 15th PRIZE", "WELLCOME", "COUPON HKD 500"]),
+              ("voucher-e.jpg", ["9th – 11th PRIZE", "WATSONS", "GIFT VOUCHER HKD 800"]),
+              ("voucher-f.jpg", ["8th PRIZE", "YAMM", "BUFFET LUNCH FOR TWO"]),
+              ("voucher-g.jpg", ["7th PRIZE", "THE RITUAL", "PREMIUM ADVENT CALENDAR"]),
+          ]
+          out_dir = Path("media/christmas-gifts")
+
+          def fit_font(text, max_w, start, min_size=22):
+              size = start
+              while size >= min_size:
+                  font = ImageFont.truetype(font_path, size)
+                  if font.getlength(text) <= max_w:
+                      return font
+                  size -= 2
+              return ImageFont.truetype(font_path, min_size)
+
+          for name, lines in cards:
+              im = base.copy()
+              draw = ImageDraw.Draw(im)
+              draw.rectangle([438, 158, 1010, 458], fill=(255, 255, 255))
+              fonts = [fit_font(lines[0], 520, 52), fit_font(lines[1], 520, 46), fit_font(lines[2], 520, 34)]
+              for text, font, y in zip(lines, fonts, (178, 292, 378)):
+                  draw.text((468, y), text, font=font, fill=GREEN)
+              dest = out_dir / name
+              im.save(dest, "JPEG", quality=90)
+              print(dest, dest.stat().st_size)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apac-christmas-lunch.html media/christmas-gifts/voucher-a.jpg media/christmas-gifts/voucher-b.jpg media/christmas-gifts/voucher-c.jpg media/christmas-gifts/voucher-d.jpg media/christmas-gifts/voucher-e.jpg media/christmas-gifts/voucher-f.jpg media/christmas-gifts/voucher-g.jpg
+          if git diff --cached --quiet; then
+            echo "prize list already current"
+          else
+            git commit -m "Update Christmas prize list to the 2026 voucher deck"
+            git push origin HEAD:cursor/apac-christmas-lunch-presentation-0a48
+          fi
