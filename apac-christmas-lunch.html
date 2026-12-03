@@ -1557,17 +1557,41 @@
       from { transform: scale(1); }
       to { transform: scale(1.03); }
     }
+    /* Voucher modal: show full prize art without cropping; keep overlay compact */
+    #winnerModal.winner-modal-voucher {
+      align-items: center;
+      overflow-y: auto;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
     #winnerModal.winner-modal-voucher .festive-card {
-      max-width: min(92vw, 40rem);
+      max-width: min(92vw, 34rem);
+      width: min(92vw, 34rem);
+      overflow: visible;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
     }
     #modalPrizePhoto.modal-prize-voucher {
-      width: min(100%, 36rem);
-      height: auto;
-      aspect-ratio: 4 / 3;
-      max-height: min(52vh, 26rem);
+      width: min(100%, 30rem) !important;
+      height: auto !important;
+      max-height: none !important;
+      aspect-ratio: auto !important;
+      overflow: visible !important;
+      border-radius: 0.85rem;
+      margin-bottom: 0.55rem;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
     }
     #modalPrizePhoto.modal-prize-voucher img {
+      /* Cap either edge so the full voucher stays visible without squish/crop */
+      width: auto !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: min(42vh, 19rem) !important;
       object-fit: contain !important;
+      object-position: center center !important;
+      display: block;
       background: #fff;
     }
     .next-grand-preview {
@@ -2710,7 +2734,7 @@
       to { height: 34px; }
     }
 
-    /* Sock Guess reveal — after grand prize draw */
+    /* Sock Guess reveal — right after 2nd buffet */
     .sock-reveal-stage {
       position: relative;
       overflow: hidden;
@@ -3411,8 +3435,8 @@
       <p class="buffet-sock-teaser-kicker" contenteditable="true">Meanwhile… · 同時</p>
       <h3 class="buffet-sock-teaser-title" contenteditable="true">Sock Guess</h3>
       <p class="buffet-sock-teaser-zh" contenteditable="true">襪子猜謎</p>
-      <p class="buffet-sock-teaser-hint" contenteditable="true">Keep guessing during lunch — winners later!</p>
-      <p class="buffet-sock-teaser-hint-zh" contenteditable="true">午餐時繼續猜——得獎者稍後揭曉！</p>
+      <p class="buffet-sock-teaser-hint" contenteditable="true">Keep guessing during lunch — reveal after dessert!</p>
+      <p class="buffet-sock-teaser-hint-zh" contenteditable="true">午餐時繼續猜——甜品後揭曉！</p>
     </aside>
 
     <div class="festive-card canteen-frame theme-rail stage-card rounded-3xl border-4 border-[#1E6B3B]">
@@ -3983,7 +4007,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 13: 2ND ROUND BUFFET (DESSERT & COFFEE)                          -->
+  <!-- SLIDE 12: 2ND ROUND BUFFET (DESSERT & COFFEE)                          -->
   <!-- ===================================================================== -->
   <section class="slide flex-col items-center justify-center text-center" data-title="12. 2nd Round Buffet — Dessert & Coffee">
     <div class="festive-card canteen-frame theme-rail stage-card rounded-3xl border-4 border-[#1E6B3B]">
@@ -4004,10 +4028,10 @@
 
       <div class="max-w-xl mx-auto bg-sky-50 border-2 border-[#23486A]/35 rounded-2xl p-5 mb-6 text-center shadow-sm">
         <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#23486A] text-white text-xs font-black uppercase tracking-wider mb-1.5">
-          <i class="fa-solid fa-camera"></i> Up Next • 緊接活動
+          <i class="fa-solid fa-socks"></i> Up Next • 緊接活動
         </div>
         <h3 class="text-xl sm:text-2xl font-black text-slate-800" contenteditable="true">
-          Best Dressed catwalk next! • 接下來是最佳服裝走秀！
+          Sock Guess reveal next! • 接下來是襪子猜謎揭曉！
         </h3>
       </div>
 
@@ -4020,12 +4044,53 @@
   </section>
 
   <!-- ===================================================================== -->
+  <!-- SLIDE 13: SOCK GUESS REVEAL (AFTER 2ND BUFFET)                          -->
+  <!-- ===================================================================== -->
+<section class="slide flex-col items-center justify-center text-center" data-title="13. Sock Guess Reveal">
+    <div id="sockGuessRevealStage" class="sock-reveal-stage stage-board stage-board-pad rounded-3xl border-4 relative shadow-2xl">
+      <div class="sock-twinkle" aria-hidden="true"></div>
+      <div class="sock-flash" aria-hidden="true"></div>
+
+      <span class="relative z-10 px-4 py-1.5 rounded-full bg-rose-200/20 border border-rose-100/50 text-rose-50 text-xs font-extrabold uppercase tracking-widest backdrop-blur-sm">
+        Surprise reveal · 驚喜揭曉
+      </span>
+
+      <div class="sock-sealed mt-4">
+        <div class="sock-icon-badge" aria-hidden="true"><i class="fa-solid fa-socks"></i></div>
+        <div class="bd-drum-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="text-sm sm:text-base font-bold text-rose-50/95 max-w-xl mx-auto leading-snug" contenteditable="true">
+          Grand prizes are in — one more surprise! · 大獎已揭曉——再來一個驚喜！
+        </p>
+        <p id="sockGuessDrumStatus" class="text-sm font-bold text-amber-100/90 mt-2">Sock guess winners · 襪子猜謎得獎者</p>
+        <button type="button" id="sockGuessRevealBtn" onclick="startSockGuessReveal()" class="mt-2 inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#C8372D] to-[#D97724] hover:from-[#b91c1c] hover:to-[#b45309] text-white font-black text-base sm:text-lg tracking-wide shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-amber-200">
+          <i class="fa-solid fa-drum"></i> Drumroll &amp; Reveal · 擊鼓揭曉
+        </button>
+        <p class="text-[11px] font-semibold text-rose-50/60 mt-1">or press <kbd class="px-1.5 py-0.5 rounded bg-black/30 border border-rose-100/40 font-mono">SPACE</kbd></p>
+      </div>
+
+      <div class="sock-results mt-2">
+        <h1 class="font-festive-display text-3xl sm:text-5xl font-bold tracking-tight text-amber-100 mb-1 drop-shadow" contenteditable="true">
+          SOCK GUESS WINNERS · 襪子猜謎得獎者
+        </h1>
+        <p class="text-sm font-bold text-rose-50/85 mb-3" contenteditable="true">
+          Tap each sock to attach the reveal photo · 點擊襪子貼上揭曉照片（每襪 1 張）
+        </p>
+        <div id="sockGuessRevealGrid" class="sock-guess-grid"></div>
+        <button type="button" onclick="resetSockGuessReveal()" class="mt-4 text-xs font-bold text-rose-50/70 hover:text-rose-50 underline cursor-pointer">
+          Reset seal · 重設封印（綵排）
+        </button>
+      </div>
+    </div>
+    <input type="file" id="sockGuessPhotoInput" accept="image/*" class="hidden" />
+  </section>
+
+  <!-- ===================================================================== -->
   <!-- (unused award intro comment kept for history)                         -->
   <!-- ===================================================================== -->
   <!-- ===================================================================== -->
   <!-- SLIDE 14: BEST DRESSED — CATWALK                                      -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="13. Best Dressed — Catwalk">
+  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="14. Best Dressed — Catwalk">
     <div class="stage-card festive-card yearbook-card theme-rail rounded-3xl border-4 border-[#C8372D] relative catwalk-yearbook" id="bestDressedRevealStage">
       <div class="cc-walkers cc-walkers-on-yearbook" aria-hidden="true">
         <i class="fa-solid fa-person-walking cc-w1"></i>
@@ -4053,7 +4118,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 15: GRAND PRIZES INTRO                                          -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="14. Grand Prizes Intro">
+  <section class="slide flex-col items-center justify-center text-center" data-title="15. Grand Prizes Intro">
     <div class="festive-card finale-card theme-rail stage-card rounded-3xl border-4 border-[#D97724]">
       <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] text-white flex items-center justify-center text-4xl shadow-lg animate-float">
         <i class="fa-solid fa-gift"></i>
@@ -4082,7 +4147,7 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 16: GRAND PRIZES SPINNER                                        -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="15. Grand Prizes Spinner">
+  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="16. Grand Prizes Spinner">
     <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col justify-center">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1 px-1">
         <div class="flex items-center gap-3 flex-wrap">
@@ -4170,43 +4235,6 @@
   <!-- ===================================================================== -->
   <!-- SLIDE 17: SOCK GUESS REVEAL (AFTER GRAND DRAW)                        -->
   <!-- ===================================================================== -->
-<section class="slide flex-col items-center justify-center text-center" data-title="16. Sock Guess Reveal">
-    <div id="sockGuessRevealStage" class="sock-reveal-stage stage-board stage-board-pad rounded-3xl border-4 relative shadow-2xl">
-      <div class="sock-twinkle" aria-hidden="true"></div>
-      <div class="sock-flash" aria-hidden="true"></div>
-
-      <span class="relative z-10 px-4 py-1.5 rounded-full bg-rose-200/20 border border-rose-100/50 text-rose-50 text-xs font-extrabold uppercase tracking-widest backdrop-blur-sm">
-        Surprise reveal · 驚喜揭曉
-      </span>
-
-      <div class="sock-sealed mt-4">
-        <div class="sock-icon-badge" aria-hidden="true"><i class="fa-solid fa-socks"></i></div>
-        <div class="bd-drum-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <p class="text-sm sm:text-base font-bold text-rose-50/95 max-w-xl mx-auto leading-snug" contenteditable="true">
-          Grand prizes are in — one more surprise! · 大獎已揭曉——再來一個驚喜！
-        </p>
-        <p id="sockGuessDrumStatus" class="text-sm font-bold text-amber-100/90 mt-2">Sock guess winners · 襪子猜謎得獎者</p>
-        <button type="button" id="sockGuessRevealBtn" onclick="startSockGuessReveal()" class="mt-2 inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#C8372D] to-[#D97724] hover:from-[#b91c1c] hover:to-[#b45309] text-white font-black text-base sm:text-lg tracking-wide shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-amber-200">
-          <i class="fa-solid fa-drum"></i> Drumroll &amp; Reveal · 擊鼓揭曉
-        </button>
-        <p class="text-[11px] font-semibold text-rose-50/60 mt-1">or press <kbd class="px-1.5 py-0.5 rounded bg-black/30 border border-rose-100/40 font-mono">SPACE</kbd></p>
-      </div>
-
-      <div class="sock-results mt-2">
-        <h1 class="font-festive-display text-3xl sm:text-5xl font-bold tracking-tight text-amber-100 mb-1 drop-shadow" contenteditable="true">
-          SOCK GUESS WINNERS · 襪子猜謎得獎者
-        </h1>
-        <p class="text-sm font-bold text-rose-50/85 mb-3" contenteditable="true">
-          Tap each sock to attach the reveal photo · 點擊襪子貼上揭曉照片（每襪 1 張）
-        </p>
-        <div id="sockGuessRevealGrid" class="sock-guess-grid"></div>
-        <button type="button" onclick="resetSockGuessReveal()" class="mt-4 text-xs font-bold text-rose-50/70 hover:text-rose-50 underline cursor-pointer">
-          Reset seal · 重設封印（綵排）
-        </button>
-      </div>
-    </div>
-    <input type="file" id="sockGuessPhotoInput" accept="image/*" class="hidden" />
-  </section>
 
   <!-- ===================================================================== -->
   <!-- SLIDE 18: GROUP PHOTO BACKDROP                                        -->
@@ -4357,14 +4385,14 @@
     let orderFormPhotoDataUrl = ''; // #SAVE:orderFormPhotoDataUrl
     let menuPhotos = {}; // #SAVE:menuPhotos
     // Stable slide indices (0-based)
-    // 17 slides (0..16): Order & Prepare removed; sock reveal after grand prize draw
+    // 17 slides (0..16): sock reveal right after 2nd buffet; then Best Dressed → Grand → Group
     const SLIDE_COOK = 9;
     const SLIDE_XMAS_SPIN = 10; // first lucky draw — before 2nd buffet
     const SLIDE_RECESS = 11; // 2nd round buffet (dessert & coffee)
-    const SLIDE_BEST_REVEAL = 12; // catwalk yearbook backdrop
-    const SLIDE_GRAND_INTRO = 13;
-    const SLIDE_GRAND_SPIN = 14;
-    const SLIDE_SOCK_GUESS = 15; // after grand prize draw
+    const SLIDE_SOCK_GUESS = 12; // right after 2nd buffet
+    const SLIDE_BEST_REVEAL = 13; // catwalk yearbook backdrop
+    const SLIDE_GRAND_INTRO = 14;
+    const SLIDE_GRAND_SPIN = 15;
     const SLIDE_GROUP = 16;
     const SOCK_GUESS_COUNT = 3;
     const CHRISTMAS_SLOTS = 19; // 3+3+4+4+3+1+1
@@ -5235,7 +5263,7 @@
               photoEl,
               photo,
               isVoucherCard ? 'Gift voucher' : 'Prize',
-              isVoucherCard ? 'w-full h-full object-contain' : 'w-full h-full object-cover'
+              isVoucherCard ? 'max-w-full h-auto object-contain' : 'w-full h-full object-cover'
             );
             photoEl.classList.remove('border-dashed');
             photoEl.classList.add('border-solid', 'border-[#C8372D]');
@@ -5860,9 +5888,9 @@
       { id: 'game2', label: 'Game 2 Culinary Fanatic', slides: [6, 7, 8, 9], trackKey: 'game2' },
       { id: 'christmasGifts', label: 'Christmas Gifts', slides: [10], trackKey: 'luckyDraw' },
       { id: 'recess', label: '2nd Round Buffet', slides: [11], trackKey: 'recess' },
-      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [12], trackKey: 'bestDressed' },
-      { id: 'grandPrizes', label: 'Grand Prizes', slides: [13, 14], trackKey: 'luckyDraw' },
-      { id: 'sockGuess', label: 'Sock Guess Reveal', slides: [15], trackKey: 'luckyDraw' },
+      { id: 'sockGuess', label: 'Sock Guess Reveal', slides: [12], trackKey: 'luckyDraw' },
+      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [13], trackKey: 'bestDressed' },
+      { id: 'grandPrizes', label: 'Grand Prizes', slides: [14, 15], trackKey: 'luckyDraw' },
       { id: 'finale', label: 'Finale', slides: [16], trackKey: 'finale' }
     ];
 
