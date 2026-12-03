@@ -1304,17 +1304,31 @@
       from { transform: scale(1); }
       to { transform: scale(1.03); }
     }
+    #winnerModal.winner-modal-voucher {
+      overflow-y: auto;
+      align-items: flex-start;
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem;
+    }
     #winnerModal.winner-modal-voucher .festive-card {
-      max-width: min(92vw, 40rem);
+      max-width: min(96vw, 76rem);
+      width: min(96vw, 76rem);
+      overflow: visible;
     }
     #modalPrizePhoto.modal-prize-voucher {
-      width: min(100%, 34rem);
-      height: auto;
-      aspect-ratio: 4 / 3;
-      max-height: min(42vh, 22rem);
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      aspect-ratio: auto !important;
+      overflow: visible !important;
     }
     #modalPrizePhoto.modal-prize-voucher img {
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
       object-fit: contain !important;
+      object-position: center center !important;
+      display: block;
       background: #fff;
     }
     .next-grand-preview {
