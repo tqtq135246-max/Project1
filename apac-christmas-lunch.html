@@ -3888,7 +3888,7 @@
                   <label class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-layer-group text-[#1E6B3B]"></i> Next batch</label>
                   <span id="nextBatchLabel" class="text-[11px] font-black text-[#C8372D]">3× Gift A</span>
                 </div>
-                <p class="text-[10px] text-slate-500 font-semibold">Sequence: 3 → 3 → 4 → 3 → 1 · use the center DRAW / Space</p>
+                <p class="text-[10px] text-slate-500 font-semibold">Sequence: 3 → 3 → 4 → 4 → 3 → 1 → 1 · use the center DRAW / Space</p>
                 <div id="sharedPoolHandoff" class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-2 text-[10px] font-semibold text-amber-900 leading-relaxed">
                   Shared pool · <span id="sharedPoolLeftLabel">28</span> names left after Christmas winners are removed · need 6 for Grand
                 </div>
@@ -4361,7 +4361,7 @@
     let rundownPanelOpen = false;
     let rundownWarnedIds = new Set();
     let rundownOverToastIds = new Set();
-    const CHRISTMAS_SLOTS = 14; // 3+3+4+3+1
+    const CHRISTMAS_SLOTS = 19; // 3+3+4+4+3+1+1 ranks 25 down to 7
     const GRAND_SLOTS = 6;
     let winnerModalHoldTimer = null;
     let winnerModalResolver = null;
@@ -4372,14 +4372,16 @@
     const CHRISTMAS_BATCHES = [
       { id: 'giftA', qty: 3, name: "City'super · HKD 200", color: '#C8372D', short: "City'super $200" },
       { id: 'giftB', qty: 3, name: 'Starbucks · HKD 300', color: '#1E6B3B', short: 'Starbucks $300' },
-      { id: 'giftC', qty: 4, name: 'Wellcome · HKD 500', color: '#23486A', short: 'Wellcome $500' },
-      { id: 'giftD', qty: 3, name: 'Broadway Lifestyle · HKD 800', color: '#D97724', short: 'Broadway $800' },
-      { id: 'giftE', qty: 1, name: 'YAMM buffet for 2', color: '#991B1B', short: 'YAMM buffet' }
+      { id: 'giftC', qty: 4, name: 'Kyra Lounge · for 2', color: '#7C3AED', short: 'Kyra Lounge' },
+      { id: 'giftD', qty: 4, name: 'Wellcome · HKD 500', color: '#23486A', short: 'Wellcome $500' },
+      { id: 'giftE', qty: 3, name: 'Watsons · HKD 800', color: '#D97724', short: 'Watsons $800' },
+      { id: 'giftF', qty: 1, name: 'YAMM buffet for 2', color: '#991B1B', short: 'YAMM buffet' },
+      { id: 'giftG', qty: 1, name: 'Ritual Premium Advent Calendar', color: '#14532D', short: 'Ritual calendar' }
     ];
     const GRAND_PRIZES = [
       { id: 'gp1', rank: 1, name: '1st · iPhone 17e 256GB', color: '#C8372D', short: 'iPhone 17e' },
       { id: 'gp2', rank: 2, name: '2nd · Canon PowerShot V10', color: '#D97724', short: 'PowerShot V10' },
-      { id: 'gp3', rank: 3, name: '3rd · Kobo Clara Colour', color: '#1E6B3B', short: 'Kobo Clara' },
+      { id: 'gp3', rank: 3, name: '3rd · Rakuten Kobo Clara Colour', color: '#1E6B3B', short: 'Kobo Clara' },
       { id: 'gp4', rank: 4, name: '4th · HK Disneyland ×2', color: '#23486A', short: 'HKDL tickets' },
       { id: 'gp5', rank: 5, name: '5th · HK Disneyland ×2', color: '#991B1B', short: 'HKDL tickets' },
       { id: 'gp6', rank: 6, name: '6th · Garmin Forerunner 165', color: '#14532D', short: 'Garmin 165' }
@@ -4389,7 +4391,9 @@
       1: 'media/christmas-gifts/voucher-b.jpg',
       2: 'media/christmas-gifts/voucher-c.jpg',
       3: 'media/christmas-gifts/voucher-d.jpg',
-      4: 'media/christmas-gifts/voucher-e.jpg'
+      4: 'media/christmas-gifts/voucher-e.jpg',
+      5: 'media/christmas-gifts/voucher-f.jpg',
+      6: 'media/christmas-gifts/voucher-g.jpg'
     };
     const DEFAULT_GRAND_PRIZE_PHOTOS = {
       0: 'media/grand-prizes/voucher-1st.jpg',
