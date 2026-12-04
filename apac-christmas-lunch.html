@@ -3927,9 +3927,6 @@
       <p class="text-sm sm:text-base text-slate-500 font-semibold mt-3 max-w-xl mx-auto" contenteditable="true">
         今日第一輪幸運抽獎 · 請留座 · 下一頁轉盤開抽
       </p>
-      <p class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-5 max-w-2xl mx-auto leading-relaxed" contenteditable="true">
-        Prizes stay sealed until each draw · 獎品保密至每次開獎揭曉
-      </p>
     </div>
   </section>
 
@@ -4169,9 +4166,6 @@
       </p>
       <p class="text-sm sm:text-base text-slate-500 font-semibold mt-3 max-w-xl mx-auto" contenteditable="true">
         壓軸幸運抽獎 · 獎品保密至每次開獎揭曉
-      </p>
-      <p class="text-sm text-slate-500 font-semibold mt-4" id="grandIntroPoolHint">
-        Shared class pool — Christmas gift winners stay out · advance to spin
       </p>
     </div>
   </section>
@@ -4688,12 +4682,6 @@
           handoff.innerHTML = `Shared pool · <span id="sharedPoolLeftLabel">${left}</span> eligible after removing Christmas winners · still need ${xmasLeft} Christmas + ${GRAND_SLOTS} Grand`;
           handoff.className = 'rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-2 text-[10px] font-semibold text-amber-900 leading-relaxed';
         }
-      }
-      const introHint = document.getElementById('grandIntroPoolHint');
-      if (introHint) {
-        introHint.textContent = left >= GRAND_SLOTS
-          ? `Shared pool ready — ${left} names left (Christmas winners excluded) · drawing ${GRAND_SLOTS} premium prizes`
-          : `Not enough names left (${left}). Need ${GRAND_SLOTS} for Grand — add people who did not win Christmas gifts.`;
       }
       const grandHint = document.getElementById('grandPoolHint');
       if (grandHint) {
