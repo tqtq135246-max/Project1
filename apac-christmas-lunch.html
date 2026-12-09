@@ -2860,26 +2860,13 @@
       gap: 0.85rem;
       width: 100%;
     }
-    .sock-guess-grid-duo {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      max-width: 52rem;
-      margin: 0 auto;
-    }
-    .sock-guess-grid-solo {
-      grid-template-columns: minmax(0, 22rem);
-      justify-content: center;
-      max-width: 24rem;
-      margin: 0 auto;
-    }
     @media (max-width: 900px) {
-      .sock-guess-grid,
-      .sock-guess-grid-duo,
-      .sock-guess-grid-solo { grid-template-columns: 1fr; }
+      .sock-guess-grid { grid-template-columns: 1fr; }
     }
     .sock-card {
       text-align: left;
       border-radius: 1.15rem;
-      padding: 0.85rem 0.9rem 0.95rem;
+      padding: 0.7rem 0.75rem 0.8rem;
       background: linear-gradient(160deg, #fff1f2 0%, #ffe4e6 55%, #fecdd3 100%);
       border: 3px solid #be123c;
       box-shadow: 0 14px 28px -14px rgba(0,0,0,0.45);
@@ -2898,19 +2885,19 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #9f1239;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
     }
     .sock-card h3 {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #7f1d1d;
-      margin: 0.15rem 0 0.55rem;
+      margin: 0.1rem 0 0.45rem;
     }
     .sock-photo-slot {
       width: 100%;
       aspect-ratio: 3 / 4;
-      min-height: 11rem;
+      min-height: 9rem;
       border-radius: 0.85rem;
       border: 2px dashed #fb7185;
       background: rgba(255,255,255,0.55);
@@ -4087,46 +4074,45 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 14: SOCK GUESS RESULTS — SET 1 (AFTER 2ND BUFFET)                -->
+  <!-- SLIDE 14: SOCK GUESS — REVEAL TEASER (AFTER 2ND BUFFET)                -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="14. Sock Guess Results — Set 1">
-    <div class="festive-card theme-rail stage-card rounded-3xl border-4 border-[#C8372D] w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
-      <div class="w-20 h-20 mx-auto mb-3 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] flex items-center justify-center text-white text-3xl shadow-lg animate-float">
+  <section class="slide flex-col items-center justify-center text-center" data-title="14. Sock Guess — Reveal Coming">
+    <div class="festive-card canteen-frame theme-rail stage-card rounded-3xl border-4 border-[#C8372D]">
+      <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] text-white flex items-center justify-center text-4xl shadow-lg animate-float border-4 border-amber-200">
         <i class="fa-solid fa-socks"></i>
       </div>
-      <span class="px-4 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-800 text-xs font-extrabold uppercase tracking-widest">
-        Sock Guess · 襪子猜謎 · Results 1 of 2
+      <span class="px-4 py-1.5 rounded-full bg-rose-100 border border-rose-300 text-rose-900 text-xs font-extrabold uppercase tracking-widest">
+        🧦 Coming up · 即將揭曉
       </span>
-      <h1 class="font-festive-display text-3xl sm:text-5xl font-bold text-[#C8372D] tracking-tight mt-3 mb-2" contenteditable="true">
-        SOCK GUESS WINNERS · 襪子猜謎得獎者
+      <h1 class="font-festive-display text-5xl sm:text-7xl font-bold text-[#C8372D] tracking-tight mt-4 mb-3" contenteditable="true">
+        SOCK GUESS RESULTS
       </h1>
-      <p class="text-sm sm:text-base font-bold text-slate-600 mb-5" contenteditable="true">
-        Socks 1 &amp; 2 · tap a card to attach the photo · 點擊卡片貼上照片
-      </p>
-      <div id="sockGuessResultsGridA" class="sock-guess-grid sock-guess-grid-duo"></div>
+      <h2 class="text-2xl sm:text-3xl font-black text-[#D97724] mb-1" contenteditable="true">
+        襪子猜謎結果 · Ready to reveal
+      </h2>
     </div>
-    <input type="file" id="sockGuessPhotoInput" accept="image/*" class="hidden" />
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 15: SOCK GUESS RESULTS — SET 2                                  -->
+  <!-- SLIDE 15: SOCK GUESS RESULTS — ALL 3                                  -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="15. Sock Guess Results — Set 2">
-    <div class="festive-card theme-rail stage-card rounded-3xl border-4 border-[#1E6B3B] w-full max-w-4xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
-      <div class="w-20 h-20 mx-auto mb-3 rounded-3xl bg-gradient-to-tr from-[#1E6B3B] to-[#23486A] flex items-center justify-center text-white text-3xl shadow-lg animate-float">
+  <section class="slide flex-col items-center justify-center text-center" data-title="15. Sock Guess Results">
+    <div class="festive-card theme-rail stage-card rounded-3xl border-4 border-[#C8372D] w-full max-w-6xl mx-auto px-4 sm:px-8 py-5 sm:py-7">
+      <div class="w-16 h-16 mx-auto mb-2 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] flex items-center justify-center text-white text-2xl shadow-lg animate-float">
         <i class="fa-solid fa-socks"></i>
       </div>
-      <span class="px-4 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold uppercase tracking-widest">
-        Sock Guess · 襪子猜謎 · Results 2 of 2
+      <span class="px-4 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-800 text-xs font-extrabold uppercase tracking-widest">
+        Sock Guess · 襪子猜謎 · All 3
       </span>
-      <h1 class="font-festive-display text-3xl sm:text-5xl font-bold text-[#1E6B3B] tracking-tight mt-3 mb-2" contenteditable="true">
-        SOCK GUESS · FINAL SOCK · 最終襪子
+      <h1 class="font-festive-display text-3xl sm:text-5xl font-bold text-[#C8372D] tracking-tight mt-2 mb-1" contenteditable="true">
+        SOCK GUESS WINNERS · 襪子猜謎得獎者
       </h1>
-      <p class="text-sm sm:text-base font-bold text-slate-600 mb-5" contenteditable="true">
-        Sock 3 · tap the card to attach the photo · 點擊卡片貼上照片
+      <p class="text-sm sm:text-base font-bold text-slate-600 mb-4" contenteditable="true">
+        Socks 1–3 · tap a card to attach the photo · 點擊卡片貼上照片
       </p>
-      <div id="sockGuessResultsGridB" class="sock-guess-grid sock-guess-grid-solo"></div>
+      <div id="sockGuessResultsGrid" class="sock-guess-grid"></div>
     </div>
+    <input type="file" id="sockGuessPhotoInput" accept="image/*" class="hidden" />
   </section>
 
   <!-- ===================================================================== -->
@@ -4429,14 +4415,14 @@
     let orderFormPhotoDataUrl = ''; // #SAVE:orderFormPhotoDataUrl
     let menuPhotos = {}; // #SAVE:menuPhotos
     // Stable slide indices (0-based)
-    // 18 slides (0..17): Xmas teaser → spin → 2nd buffet → sock → Best Dressed → Grand → Group
+    // 19 slides (0..18): Xmas teaser → spin → 2nd buffet → sock tease+results → Best Dressed → Grand → Group
     const SLIDE_COOK = 9;
     const SLIDE_XMAS_INTRO = 10; // teaser before first lucky draw (no prize spoilers)
     const SLIDE_XMAS_SPIN = 11; // first lucky draw — before 2nd buffet
     const SLIDE_RECESS = 12; // 2nd round buffet (dessert & coffee)
-    const SLIDE_SOCK_RESULTS_1 = 13; // sock winners set 1 — right after 2nd buffet
-    const SLIDE_SOCK_RESULTS_2 = 14; // sock winners set 2
-    const SLIDE_SOCK_GUESS = SLIDE_SOCK_RESULTS_1; // legacy alias
+    const SLIDE_SOCK_TEASE = 13; // about-to-reveal sock results
+    const SLIDE_SOCK_RESULTS = 14; // all 3 sock winners on one slide
+    const SLIDE_SOCK_GUESS = SLIDE_SOCK_RESULTS; // legacy alias
     const SLIDE_BEST_REVEAL = 15; // catwalk yearbook backdrop
     const SLIDE_GRAND_INTRO = 16;
     const SLIDE_GRAND_SPIN = 17;
@@ -6310,7 +6296,7 @@ function setOrderFormReveal(show, opts = {}) {
           updateSharedPoolHud();
         }
       }
-      if (currentSlideIdx === SLIDE_SOCK_RESULTS_1 || currentSlideIdx === SLIDE_SOCK_RESULTS_2) {
+      if (currentSlideIdx === SLIDE_SOCK_RESULTS) {
         renderSockGuessUI();
       }
       // Always sync VDO room + viewer when entering the cook slide (room may already exist from boot)
@@ -6509,8 +6495,7 @@ function setOrderFormReveal(show, opts = {}) {
 
     function renderSockGuessUI() {
       sockGuesses = normalizeSockGuesses(sockGuesses);
-      renderSockGuessResultsSlide('sockGuessResultsGridA', [0, 1]);
-      renderSockGuessResultsSlide('sockGuessResultsGridB', [2]);
+      renderSockGuessResultsSlide('sockGuessResultsGrid', [0, 1, 2]);
     }
 
     function triggerSockGuessPhotoUpload(guessIdx) {
