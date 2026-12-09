@@ -718,113 +718,12 @@
     .slide[data-title="REMOVED Order & Prepare"] .menu-board-chalk {
       padding: 0.55rem 0.6rem 0.7rem;
     }
-    /* Game 2 — Explainer overview */
-    .g2-explain-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 0.85rem;
-      max-width: 58rem;
-      margin: 0.85rem auto 0;
-      text-align: left;
-    }
-    @media (max-width: 900px) {
-      .g2-explain-grid { grid-template-columns: 1fr; }
-    }
-    .g2-explain-panel {
-      border-radius: 1rem;
-      border: 2px solid rgba(30, 107, 59, 0.28);
-      background: rgba(255, 255, 255, 0.82);
-      padding: 0.85rem 0.95rem 0.95rem;
-    }
-    .g2-explain-panel h3 {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: #1E6B3B;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 0.45rem;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .g2-explain-panel h3 i { color: #C8372D; }
-    .g2-explain-panel p {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #334155;
-      line-height: 1.4;
-      margin: 0.2rem 0;
-    }
-    .g2-explain-panel .zh {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #64748b;
-    }
-    .g2-explain-steps {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    .g2-explain-steps li {
-      display: grid;
-      grid-template-columns: 1.5rem 1fr;
-      gap: 0.45rem;
-      align-items: start;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #334155;
-      line-height: 1.35;
-    }
-    .g2-explain-steps .n {
-      width: 1.45rem;
-      height: 1.45rem;
-      border-radius: 999px;
-      background: #C8372D;
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-    }
-    .g2-explain-win {
-      margin-top: 0.85rem;
-      border-radius: 1rem;
-      border: 2px solid rgba(200, 55, 45, 0.35);
-      background: linear-gradient(160deg, #fff7ed, #fef3c7);
-      padding: 0.75rem 1rem;
-      max-width: 58rem;
-      margin-inline: auto;
-      text-align: left;
-    }
-    .g2-explain-win strong {
-      display: block;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.95rem;
-      color: #C8372D;
-      margin-bottom: 0.2rem;
-    }
-    .g2-explain-win p {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #334155;
-      margin: 0.15rem 0;
-    }
-    .g2-explain-win .zh {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #64748b;
-    }
-
     /* Game 2 — How to Play (horizontal role swimlanes, L→R) */
-    .slide[data-title="10. Game 2: How to Play"] {
+    .slide[data-title="9. Game 2: How to Play"] {
       padding-top: 2.85rem;
       padding-bottom: 3.2rem;
     }
-    .slide[data-title="10. Game 2: How to Play"] .how-play-board {
+    .slide[data-title="9. Game 2: How to Play"] .how-play-board {
       width: 100%;
       max-width: min(98rem, 98vw);
       max-height: 100%;
@@ -1196,13 +1095,13 @@
       opacity: 0.85;
     }
     /* Game 2 — How to win, then reveal order form */
-    .slide[data-title="9. Game 2: Win Rules & Order Form"] {
+    .slide[data-title="8. Game 2: Win Rules & Order Form"] {
       padding-top: 2.4rem;
       padding-bottom: 3rem;
       padding-left: 0.75rem;
       padding-right: 0.75rem;
     }
-    .slide[data-title="9. Game 2: Win Rules & Order Form"] .rules-form-board {
+    .slide[data-title="8. Game 2: Win Rules & Order Form"] .rules-form-board {
       width: 100%;
       max-width: min(56rem, 96vw);
       flex: 1 1 auto;
@@ -1214,7 +1113,7 @@
       padding: 1.15rem 1.15rem 1rem;
       margin-inline: auto;
     }
-    .slide[data-title="9. Game 2: Win Rules & Order Form"].is-form-revealed .rules-form-board {
+    .slide[data-title="8. Game 2: Win Rules & Order Form"].is-form-revealed .rules-form-board {
       max-width: min(98rem, 98vw);
     }
     .win-how-panel,
@@ -1224,8 +1123,8 @@
       display: flex;
       flex-direction: column;
     }
-    .slide[data-title="9. Game 2: Win Rules & Order Form"].is-form-revealed .win-how-panel,
-    .slide[data-title="9. Game 2: Win Rules & Order Form"]:not(.is-form-revealed) .win-form-panel {
+    .slide[data-title="8. Game 2: Win Rules & Order Form"].is-form-revealed .win-how-panel,
+    .slide[data-title="8. Game 2: Win Rules & Order Form"]:not(.is-form-revealed) .win-form-panel {
       display: none;
     }
     .win-how-panel .g2-brief-rules {
@@ -3741,58 +3640,9 @@
 
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 8: GAME 2 — THE CULINARY FANATIC EXPLAINER                      -->
+    <!-- SLIDE 8: GAME 2 — HOW TO WIN → reveal order form                      -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="8. Game 2: Culinary Fanatic — Explainer">
-    <div class="g2-kitchen-board festive-card theme-rail canteen-frame stage-card rounded-3xl border-4 border-[#1E6B3B] px-5 py-6 sm:px-9 sm:py-8 w-full max-w-5xl mx-auto">
-      <div class="relative z-10">
-        <span class="g2-ticket mb-2"><i class="fa-solid fa-book-open"></i> Game brief · 遊戲簡介</span>
-        <h1 class="g2-kitchen-title text-2xl sm:text-4xl md:text-5xl" contenteditable="true">
-          THE CULINARY FANATIC
-        </h1>
-        <h2 class="g2-kitchen-sub text-base sm:text-xl mt-1" contenteditable="true">
-          料理狂熱者 · Overcooked energy · Kitchen co-op
-        </h2>
-        <p class="mt-2 text-sm font-bold text-slate-700" contenteditable="true">
-          Festive canteen chaos · Team of 3 · 10-minute rush · 三人一隊 · 十分鐘廚房衝刺
-        </p>
-
-        <div class="g2-explain-grid">
-          <div class="g2-explain-panel">
-            <h3><i class="fa-solid fa-users"></i> Roles · 職責</h3>
-            <p contenteditable="true"><strong>Order Taker · 落單員</strong> — Collect forms from tables · brief the Chef</p>
-            <p class="zh" contenteditable="true">到各枱收單 · 向大廚講單</p>
-            <p class="mt-2" contenteditable="true"><strong>Chef · 大廚</strong> — Fetch the right ingredients from the pool</p>
-            <p class="zh" contenteditable="true">按單到食材池取料</p>
-            <p class="mt-2" contenteditable="true"><strong>Server · 樓面侍應</strong> — Load tray · deliver with form · help verify</p>
-            <p class="zh" contenteditable="true">上托盤 · 連單送回 · 協助核對</p>
-          </div>
-          <div class="g2-explain-panel">
-            <h3><i class="fa-solid fa-diagram-project"></i> How to play · 玩法</h3>
-            <ol class="g2-explain-steps">
-              <li><span class="n">1</span><span contenteditable="true">Collect forms · 落單員到各枱收單 <em>(clock starts)</em></span></li>
-              <li><span class="n">2</span><span contenteditable="true">Brief Chef · Fetch food · Load tray · 講單 / 取料 / 上托盤</span></li>
-              <li><span class="n">3</span><span contenteditable="true">Deliver tray + form · 送回托盤連落單紙</span></li>
-              <li><span class="n">4</span><span contenteditable="true">Verify &amp; tick · 核對並勾選完成</span></li>
-              <li><span class="n">5</span><span contenteditable="true">Two orders done → find Examiner · 兩單完成找考官</span></li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="g2-explain-win">
-          <strong contenteditable="true"><i class="fa-solid fa-trophy"></i> How to win · 勝出規則</strong>
-          <p contenteditable="true">Two orders · 10 minutes · Forms are on your tables · Fastest team to get both orders right wins!</p>
-          <p class="zh" contenteditable="true">每隊須於 10 分鐘內完成兩張訂單 · 落單紙已放在各枱 · 最快且兩單都正確的隊伍勝出！</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===================================================================== -->
-    <!-- SLIDE 9: GAME 2 — HOW TO WIN → reveal order form                      -->
-  <!-- ===================================================================== -->
-  <section id="winRulesOrderSlide" class="slide flex-col items-stretch justify-center" data-title="9. Game 2: Win Rules & Order Form">
+  <section id="winRulesOrderSlide" class="slide flex-col items-stretch justify-center" data-title="8. Game 2: Win Rules & Order Form">
     <div class="stage-board g2-kitchen-board festive-card theme-rail canteen-frame rules-form-board" role="document" aria-label="Game 2 how to win and order form">
       <input type="file" id="productPhotoInput" accept="image/*" class="hidden" />
 
@@ -3855,9 +3705,9 @@
 
   <!-- ===================================================================== -->
     <!-- ===================================================================== -->
-  <!-- SLIDE 10: GAME 2: HOW TO PLAY (HORIZONTAL ROLE SWIMLANES)              -->
+  <!-- SLIDE 9: GAME 2: HOW TO PLAY (HORIZONTAL ROLE SWIMLANES)               -->
   <!-- ===================================================================== -->
-<section class="slide flex-col items-stretch justify-center" data-title="10. Game 2: How to Play">
+<section class="slide flex-col items-stretch justify-center" data-title="9. Game 2: How to Play">
     <div class="stage-board g2-kitchen-board g2-exam-sheet festive-card theme-rail canteen-frame how-play-board">
       <div class="shrink-0 text-center pt-1 relative z-10">
         <span class="g2-ticket mb-1.5"><i class="fa-solid fa-diagram-project"></i> Horizontal swimlanes</span>
@@ -3979,9 +3829,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 11: GAME 2: TIMER & LIVESTREAM (DEMO)                            -->
+  <!-- SLIDE 10: GAME 2: TIMER & LIVESTREAM (DEMO)                            -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center" style="padding-top: 1.25rem; padding-bottom: 4.5rem; padding-left: 1.5rem; padding-right: 1.5rem;" data-title="11. Game 2: Cook — Timer & Livestream">
+  <section class="slide flex-col items-center justify-center" style="padding-top: 1.25rem; padding-bottom: 4.5rem; padding-left: 1.5rem; padding-right: 1.5rem;" data-title="10. Game 2: Cook — Timer & Livestream">
     <div class="max-w-[1520px] w-full h-full flex flex-col gap-2.5 justify-center">
 
       <div class="g2-kitchen-board g2-exam-sheet festive-card theme-rail canteen-frame lab-live-bar px-5 py-3 flex flex-wrap items-center justify-between gap-3" style="padding-top:1.15rem;border-radius:1rem;">
@@ -4070,9 +3920,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 12: CHRISTMAS GIFTS COMING (TEASER — NO PRIZE DETAILS)           -->
+  <!-- SLIDE 11: CHRISTMAS GIFTS COMING (TEASER — NO PRIZE DETAILS)           -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="12. Christmas Gifts Coming">
+  <section class="slide flex-col items-center justify-center text-center" data-title="11. Christmas Gifts Coming">
     <div class="festive-card canteen-frame theme-rail stage-card rounded-3xl border-4 border-[#1E6B3B]">
       <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#1E6B3B] text-white flex items-center justify-center text-4xl shadow-lg animate-float border-4 border-amber-200">
         <i class="fa-solid fa-gifts"></i>
@@ -4090,9 +3940,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 13: CHRISTMAS GIFTS SPINNER (BEFORE 2ND BUFFET)                  -->
+  <!-- SLIDE 12: CHRISTMAS GIFTS SPINNER (BEFORE 2ND BUFFET)                  -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="13. Christmas Gifts Spinner">
+  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="12. Christmas Gifts Spinner">
     <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col justify-center">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1 px-1">
         <div class="flex items-center gap-3 flex-wrap">
@@ -4200,9 +4050,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 14: 2ND ROUND BUFFET (DESSERT & COFFEE)                          -->
+  <!-- SLIDE 13: 2ND ROUND BUFFET (DESSERT & COFFEE)                          -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="14. 2nd Round Buffet — Dessert & Coffee">
+  <section class="slide flex-col items-center justify-center text-center" data-title="13. 2nd Round Buffet — Dessert & Coffee">
     <div class="festive-card canteen-frame theme-rail stage-card rounded-3xl border-4 border-[#1E6B3B]">
       <div class="w-24 h-24 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-[#1E6B3B] to-[#23486A] flex items-center justify-center text-white text-4xl shadow-lg animate-float">
         <i class="fa-solid fa-cookie-bite"></i>
@@ -4237,9 +4087,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 15: SOCK GUESS RESULTS — SET 1 (AFTER 2ND BUFFET)                -->
+  <!-- SLIDE 14: SOCK GUESS RESULTS — SET 1 (AFTER 2ND BUFFET)                -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="15. Sock Guess Results — Set 1">
+  <section class="slide flex-col items-center justify-center text-center" data-title="14. Sock Guess Results — Set 1">
     <div class="festive-card theme-rail stage-card rounded-3xl border-4 border-[#C8372D] w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
       <div class="w-20 h-20 mx-auto mb-3 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] flex items-center justify-center text-white text-3xl shadow-lg animate-float">
         <i class="fa-solid fa-socks"></i>
@@ -4259,9 +4109,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 16: SOCK GUESS RESULTS — SET 2                                  -->
+  <!-- SLIDE 15: SOCK GUESS RESULTS — SET 2                                  -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="16. Sock Guess Results — Set 2">
+  <section class="slide flex-col items-center justify-center text-center" data-title="15. Sock Guess Results — Set 2">
     <div class="festive-card theme-rail stage-card rounded-3xl border-4 border-[#1E6B3B] w-full max-w-4xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
       <div class="w-20 h-20 mx-auto mb-3 rounded-3xl bg-gradient-to-tr from-[#1E6B3B] to-[#23486A] flex items-center justify-center text-white text-3xl shadow-lg animate-float">
         <i class="fa-solid fa-socks"></i>
@@ -4280,9 +4130,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 17: BEST DRESSED — CATWALK                                      -->
+  <!-- SLIDE 16: BEST DRESSED — CATWALK                                      -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="17. Best Dressed — Catwalk">
+  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="16. Best Dressed — Catwalk">
     <div class="stage-card festive-card yearbook-card theme-rail rounded-3xl border-4 border-[#C8372D] relative catwalk-yearbook" id="bestDressedRevealStage">
       <div class="cc-walkers cc-walkers-on-yearbook" aria-hidden="true">
         <i class="fa-solid fa-person-walking cc-w1"></i>
@@ -4308,9 +4158,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 18: GRAND PRIZES INTRO (NO PRIZE DETAILS ON SCREEN)              -->
+  <!-- SLIDE 17: GRAND PRIZES INTRO (NO PRIZE DETAILS ON SCREEN)              -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="18. Grand Prizes Intro">
+  <section class="slide flex-col items-center justify-center text-center" data-title="17. Grand Prizes Intro">
     <div class="festive-card finale-card theme-rail stage-card rounded-3xl border-4 border-[#D97724]">
       <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] text-white flex items-center justify-center text-4xl shadow-lg animate-float">
         <i class="fa-solid fa-gift"></i>
@@ -4328,9 +4178,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 19: GRAND PRIZES SPINNER                                        -->
+  <!-- SLIDE 18: GRAND PRIZES SPINNER                                        -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="19. Grand Prizes Spinner">
+  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="18. Grand Prizes Spinner">
     <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col justify-center">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1 px-1">
         <div class="flex items-center gap-3 flex-wrap">
@@ -4422,9 +4272,9 @@
 
   <!-- ===================================================================== -->
   <!-- ===================================================================== -->
-  <!-- SLIDE 20: GROUP PHOTO BACKDROP                                        -->
+  <!-- SLIDE 19: GROUP PHOTO BACKDROP                                        -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-between text-center" data-title="20. Group Photo Backdrop">
+  <section class="slide flex-col items-center justify-between text-center" data-title="19. Group Photo Backdrop">
     <div class="w-full max-w-5xl mx-auto pt-2">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C8372D] text-white text-xs font-black uppercase tracking-widest shadow mb-2">
         <i class="fa-solid fa-camera"></i> Group Photo • 畢業大合照
@@ -4580,17 +4430,17 @@
     let menuPhotos = {}; // #SAVE:menuPhotos
     // Stable slide indices (0-based)
     // 18 slides (0..17): Xmas teaser → spin → 2nd buffet → sock → Best Dressed → Grand → Group
-    const SLIDE_COOK = 10;
-    const SLIDE_XMAS_INTRO = 11; // teaser before first lucky draw (no prize spoilers)
-    const SLIDE_XMAS_SPIN = 12; // first lucky draw — before 2nd buffet
-    const SLIDE_RECESS = 13; // 2nd round buffet (dessert & coffee)
-    const SLIDE_SOCK_RESULTS_1 = 14; // sock winners set 1 — right after 2nd buffet
-    const SLIDE_SOCK_RESULTS_2 = 15; // sock winners set 2
+    const SLIDE_COOK = 9;
+    const SLIDE_XMAS_INTRO = 10; // teaser before first lucky draw (no prize spoilers)
+    const SLIDE_XMAS_SPIN = 11; // first lucky draw — before 2nd buffet
+    const SLIDE_RECESS = 12; // 2nd round buffet (dessert & coffee)
+    const SLIDE_SOCK_RESULTS_1 = 13; // sock winners set 1 — right after 2nd buffet
+    const SLIDE_SOCK_RESULTS_2 = 14; // sock winners set 2
     const SLIDE_SOCK_GUESS = SLIDE_SOCK_RESULTS_1; // legacy alias
-    const SLIDE_BEST_REVEAL = 16; // catwalk yearbook backdrop
-    const SLIDE_GRAND_INTRO = 17;
-    const SLIDE_GRAND_SPIN = 18;
-    const SLIDE_GROUP = 19;
+    const SLIDE_BEST_REVEAL = 15; // catwalk yearbook backdrop
+    const SLIDE_GRAND_INTRO = 16;
+    const SLIDE_GRAND_SPIN = 17;
+    const SLIDE_GROUP = 18;
     const SOCK_GUESS_COUNT = 3;
     const CHRISTMAS_SLOTS = 19; // 3+3+4+4+3+1+1
     const GRAND_SLOTS = 6;
@@ -6195,13 +6045,13 @@
       // Game Time + Game 1 share gameshow BGM (9rJi02Jq8FM); 1s muted lead-in via MUSIC_START_DELAY_MS
       { id: 'game1', label: 'Game Time / Game 1', slides: [4, 5], trackKey: 'game1' },
       // Game 2 music (r_3RN7688rE) throughout all Game 2 slides
-      { id: 'game2', label: 'Game 2 Culinary Fanatic', slides: [6, 7, 8, 9, 10], trackKey: 'game2' },
-      { id: 'christmasGifts', label: 'Christmas Gifts', slides: [11, 12], trackKey: 'luckyDraw' },
-      { id: 'recess', label: '2nd Round Buffet', slides: [13], trackKey: 'recess' },
-      { id: 'sockGuess', label: 'Sock Guess Results', slides: [14, 15], trackKey: 'luckyDraw' },
-      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [16], trackKey: 'bestDressed' },
-      { id: 'grandPrizes', label: 'Grand Prizes', slides: [17, 18], trackKey: 'luckyDraw' },
-      { id: 'finale', label: 'Finale', slides: [19], trackKey: 'finale' }
+      { id: 'game2', label: 'Game 2 Culinary Fanatic', slides: [6, 7, 8, 9], trackKey: 'game2' },
+      { id: 'christmasGifts', label: 'Christmas Gifts', slides: [10, 11], trackKey: 'luckyDraw' },
+      { id: 'recess', label: '2nd Round Buffet', slides: [12], trackKey: 'recess' },
+      { id: 'sockGuess', label: 'Sock Guess Results', slides: [13, 14], trackKey: 'luckyDraw' },
+      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [15], trackKey: 'bestDressed' },
+      { id: 'grandPrizes', label: 'Grand Prizes', slides: [16, 17], trackKey: 'luckyDraw' },
+      { id: 'finale', label: 'Finale', slides: [18], trackKey: 'finale' }
     ];
 
     function getPhaseForSlide(slideIdx) {
@@ -6372,8 +6222,8 @@
 
 function setOrderFormReveal(show, opts = {}) {
       const slide = document.getElementById('winRulesOrderSlide')
-        || slides.find?.(s => s.dataset?.title === '9. Game 2: Win Rules & Order Form')
-        || document.querySelector('[data-title="9. Game 2: Win Rules & Order Form"]');
+        || slides.find?.(s => s.dataset?.title === '8. Game 2: Win Rules & Order Form')
+        || document.querySelector('[data-title="8. Game 2: Win Rules & Order Form"]');
       if (!slide) return;
       slide.classList.toggle('is-form-revealed', !!show);
       const how = document.getElementById('winHowPanel');
@@ -6465,13 +6315,13 @@ function setOrderFormReveal(show, opts = {}) {
       }
       // Always sync VDO room + viewer when entering the cook slide (room may already exist from boot)
       if (currentSlideIdx === SLIDE_COOK) connectTonyVdoStream({ silent: true });
-      if (slides[currentSlideIdx]?.dataset?.title === '10. Game 2: How to Play') {
+      if (slides[currentSlideIdx]?.dataset?.title === '9. Game 2: How to Play') {
         requestAnimationFrame(() => requestAnimationFrame(drawHowPlaySwimArrows));
       }
     }
 
     window.addEventListener('resize', () => {
-      if (slides[currentSlideIdx]?.dataset?.title === '10. Game 2: How to Play') drawHowPlaySwimArrows();
+      if (slides[currentSlideIdx]?.dataset?.title === '9. Game 2: How to Play') drawHowPlaySwimArrows();
     });
 
     let bestDressedRevealBusy = false;

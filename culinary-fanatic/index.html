@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE CULINARY FANATIC · 料理狂熱者</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --red: #C8372D;
+      --green: #1E6B3B;
+      --amber: #D97724;
+      --navy: #23486A;
+      --ink: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(200, 55, 45, 0.08), transparent 42%),
+        radial-gradient(ellipse at 88% 12%, rgba(30, 107, 59, 0.1), transparent 40%),
+        linear-gradient(180deg, #f8fafc 0%, #eef6f1 48%, #fff7ed 100%);
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(35, 72, 106, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 72, 106, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.7;
+      z-index: 0;
+    }
+    .bunting {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      z-index: 2;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--red) 0 28px,
+        var(--green) 28px 56px,
+        var(--amber) 56px 84px,
+        var(--navy) 84px 112px
+      );
+      clip-path: polygon(0 0, 100% 0, 100% 55%, 96% 100%, 92% 55%, 88% 100%, 84% 55%, 80% 100%, 76% 55%, 72% 100%, 68% 55%, 64% 100%, 60% 55%, 56% 100%, 52% 55%, 48% 100%, 44% 55%, 40% 100%, 36% 55%, 32% 100%, 28% 55%, 24% 100%, 20% 55%, 16% 100%, 12% 55%, 8% 100%, 4% 55%, 0 100%);
+    }
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: min(58rem, 100%);
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid var(--green);
+      border-radius: 1.5rem;
+      padding: 1.35rem 1.4rem 1.5rem;
+      box-shadow: 0 28px 48px -28px rgba(30, 41, 59, 0.45);
+      text-align: center;
+      animation: riseIn 0.55s ease both;
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ticket {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(145deg, var(--green), var(--navy));
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.85rem, 5vw, 3.25rem);
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .sub {
+      margin: 0.45rem 0 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1rem, 2.4vw, 1.35rem);
+      font-weight: 600;
+      color: var(--green);
+    }
+    .lede {
+      margin: 0.55rem auto 0;
+      max-width: 42rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.4;
+    }
+    .icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0.9rem 0 0.2rem;
+    }
+    .icons span {
+      width: 2.7rem;
+      height: 2.7rem;
+      border-radius: 0.8rem;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 16px -12px rgba(35, 72, 106, 0.5);
+      animation: bob 2.8s ease-in-out infinite;
+    }
+    .icons span:nth-child(2) { animation-delay: 0.12s; }
+    .icons span:nth-child(3) { animation-delay: 0.24s; }
+    .icons span:nth-child(4) { animation-delay: 0.36s; }
+    .icons span:nth-child(5) { animation-delay: 0.48s; }
+    .icons span:nth-child(6) { animation-delay: 0.6s; }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .i1 { background: linear-gradient(145deg, #C8372D, #ea580c); }
+    .i2 { background: linear-gradient(145deg, #1E6B3B, #23486A); }
+    .i3 { background: linear-gradient(145deg, #D97724, #C8372D); }
+    .i4 { background: linear-gradient(145deg, #23486A, #0f766e); }
+    .i5 { background: linear-gradient(145deg, #be123c, #D97724); }
+    .i6 { background: linear-gradient(145deg, #14532D, #D97724); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 0.85rem;
+      margin-top: 1rem;
+      text-align: left;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      border-radius: 1rem;
+      border: 2px solid rgba(30, 107, 59, 0.28);
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0.9rem 1rem 1rem;
+    }
+    .panel h2 {
+      margin: 0 0 0.55rem;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .panel h2 i { color: var(--red); }
+    .role {
+      margin: 0 0 0.65rem;
+    }
+    .role:last-child { margin-bottom: 0; }
+    .role strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .role .en {
+      margin: 0.15rem 0 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.35;
+    }
+    .role .zh {
+      margin: 0.1rem 0 0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .steps li {
+      display: grid;
+      grid-template-columns: 1.5rem 1fr;
+      gap: 0.45rem;
+      align-items: start;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.35;
+    }
+    .steps .n {
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+    .win {
+      margin-top: 0.9rem;
+      border-radius: 1rem;
+      border: 2px solid rgba(200, 55, 45, 0.35);
+      background: linear-gradient(160deg, #fff7ed, #fef3c7);
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
+    .win strong {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      color: var(--red);
+      margin-bottom: 0.25rem;
+    }
+    .win p {
+      margin: 0.15rem 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.4;
+    }
+    .win .zh {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .foot {
+      margin-top: 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .foot a {
+      color: var(--navy);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .foot a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="bunting" aria-hidden="true"></div>
+  <main class="stage" role="document" aria-label="The Culinary Fanatic game brief">
+    <span class="ticket"><i class="fa-solid fa-book-open"></i> Game brief · 遊戲簡介</span>
+    <h1>THE CULINARY FANATIC</h1>
+    <p class="sub">料理狂熱者 · Overcooked energy · Kitchen co-op</p>
+    <p class="lede">
+      Festive canteen chaos · Team of 3 · 10-minute rush · 三人一隊 · 十分鐘廚房衝刺
+    </p>
+
+    <div class="icons" aria-hidden="true">
+      <span class="i1"><i class="fa-solid fa-ticket"></i></span>
+      <span class="i2"><i class="fa-solid fa-clipboard-list"></i></span>
+      <span class="i3"><i class="fa-solid fa-utensils"></i></span>
+      <span class="i4"><i class="fa-solid fa-bowl-food"></i></span>
+      <span class="i5"><i class="fa-solid fa-stopwatch"></i></span>
+      <span class="i6"><i class="fa-solid fa-kitchen-set"></i></span>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <h2><i class="fa-solid fa-users"></i> Roles · 職責</h2>
+        <div class="role">
+          <strong>Order Taker · 落單員</strong>
+          <p class="en">Collect forms from tables · brief the Chef</p>
+          <p class="zh">到各枱收單 · 向大廚講單</p>
+        </div>
+        <div class="role">
+          <strong>Chef · 大廚</strong>
+          <p class="en">Fetch the right ingredients from the pool</p>
+          <p class="zh">按單到食材池取料</p>
+        </div>
+        <div class="role">
+          <strong>Server · 樓面侍應</strong>
+          <p class="en">Load tray · deliver with form · help verify</p>
+          <p class="zh">上托盤 · 連單送回 · 協助核對</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2><i class="fa-solid fa-diagram-project"></i> How to play · 玩法</h2>
+        <ol class="steps">
+          <li><span class="n">1</span><span>Collect forms · 落單員到各枱收單 <em>(clock starts)</em></span></li>
+          <li><span class="n">2</span><span>Brief Chef · Fetch food · Load tray · 講單 / 取料 / 上托盤</span></li>
+          <li><span class="n">3</span><span>Deliver tray + form · 送回托盤連落單紙</span></li>
+          <li><span class="n">4</span><span>Verify &amp; tick · 核對並勾選完成</span></li>
+          <li><span class="n">5</span><span>Two orders done → find Examiner · 兩單完成找考官</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="win">
+      <strong><i class="fa-solid fa-trophy"></i> How to win · 勝出規則</strong>
+      <p>Two orders · 10 minutes · Forms are on your tables · Fastest team to get both orders right wins!</p>
+      <p class="zh">每隊須於 10 分鐘內完成兩張訂單 · 落單紙已放在各枱 · 最快且兩單都正確的隊伍勝出！</p>
+    </section>
+
+    <p class="foot">
+      APAC Christmas Lunch · Game 2 · standalone brief
+    </p>
+  </main>
+</body>
+</html>
