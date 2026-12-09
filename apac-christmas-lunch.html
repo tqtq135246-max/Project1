@@ -1598,148 +1598,165 @@
       border-radius: 0.55rem;
     }
 
-    /* Pre-draw prize gallery on spinner slides */
+    /* Pre-draw prize tier buttons on spinner slides */
     .prize-preview-rail {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-      gap: 0.45rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
       width: 100%;
       margin: 0.35rem 0 0.55rem;
-      padding: 0.35rem 0.15rem;
+      padding: 0.2rem 0.1rem;
+      align-items: stretch;
     }
-    .prize-preview-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.28rem;
-      padding: 0.35rem;
-      border-radius: 0.75rem;
-      border: 2px solid rgba(148, 163, 184, 0.45);
-      background: rgba(255, 255, 255, 0.94);
-      min-width: 0;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
-    }
-    .prize-preview-card.is-next {
-      border-color: #C8372D;
-      box-shadow: 0 0 0 2px rgba(200, 55, 45, 0.18), 0 10px 18px -14px rgba(200, 55, 45, 0.55);
-    }
-    .prize-preview-card.is-done {
-      opacity: 0.42;
-      filter: grayscale(0.35);
-    }
-    .prize-preview-card .pp-photo {
-      width: 100%;
-      aspect-ratio: 1100 / 620;
-      border-radius: 0.45rem;
-      overflow: hidden;
-      background: #fff7ed;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .prize-preview-card .pp-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      background: #fff;
-    }
-    .prize-preview-card .pp-badge {
-      display: inline-flex;
-      align-self: flex-start;
-      font-size: 0.58rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fff;
-      background: #64748b;
-      border-radius: 999px;
-      padding: 0.12rem 0.4rem;
-    }
-    .prize-preview-card.is-next .pp-badge { background: #C8372D; }
-    .prize-preview-card.is-done .pp-badge { background: #94a3b8; }
-    .prize-preview-card .pp-name {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 800;
+    .prize-tier-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 2px solid rgba(148, 163, 184, 0.55);
+      background: rgba(255, 255, 255, 0.96);
       color: #1e293b;
-      line-height: 1.2;
-    }
-    .prize-preview-card .pp-meta {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #64748b;
-      line-height: 1.2;
-    }
-    .next-prize-hero {
-      display: flex;
+      border-radius: 0.85rem;
+      padding: 0.45rem 0.7rem;
+      min-height: 2.55rem;
+      cursor: pointer;
+      display: inline-flex;
       flex-direction: column;
-      gap: 0.4rem;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.12rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      font: inherit;
+      text-align: left;
+      flex: 1 1 7.5rem;
+      max-width: 100%;
     }
-    .next-prize-hero .nph-photo {
-      width: 100%;
+    .prize-tier-btn:hover {
+      border-color: #C8372D;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px -12px rgba(30, 41, 59, 0.45);
+    }
+    .prize-tier-btn:focus-visible {
+      outline: 2px solid #C8372D;
+      outline-offset: 2px;
+    }
+    .prize-tier-btn.is-next {
+      border-color: #C8372D;
+      background: linear-gradient(180deg, #fff7f6 0%, #fff 100%);
+      box-shadow: 0 0 0 2px rgba(200, 55, 45, 0.16), 0 10px 18px -14px rgba(200, 55, 45, 0.55);
+    }
+    .prize-tier-btn.is-done {
+      opacity: 0.48;
+      filter: grayscale(0.25);
+    }
+    .prize-tier-btn .pt-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+    }
+    .prize-tier-btn .pt-status {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    .prize-tier-btn.is-next .pt-status { color: #C8372D; }
+    .prize-tier-btn.is-done .pt-status { color: #94a3b8; }
+
+    .prize-peek-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .prize-peek-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .prize-peek-card {
+      position: relative;
+      width: min(34rem, 100%);
+      background: #fff;
+      border: 4px solid #C8372D;
+      border-radius: 1.35rem;
+      padding: 1.25rem 1.25rem 1.35rem;
+      box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.55);
+      text-align: center;
+      transform: scale(0.94);
+      transition: transform 0.2s ease;
+    }
+    .prize-peek-overlay.is-open .prize-peek-card { transform: scale(1); }
+    .prize-peek-close {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.7rem;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      cursor: pointer;
+    }
+    .prize-peek-close:hover { background: #e2e8f0; color: #0f172a; }
+    .prize-peek-range {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1E6B3B;
+      margin-bottom: 0.55rem;
+    }
+    .prize-peek-photo {
+      width: min(100%, 28rem);
+      margin: 0 auto 0.75rem;
       aspect-ratio: 1100 / 620;
-      border-radius: 0.75rem;
+      border-radius: 0.85rem;
       overflow: hidden;
-      border: 2px solid rgba(200, 55, 45, 0.4);
+      border: 2px solid rgba(200, 55, 45, 0.35);
       background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .next-prize-hero .nph-photo img {
+    .prize-peek-photo img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       display: block;
+      background: #fff;
     }
-    .next-prize-hero .nph-photo.is-empty {
+    .prize-peek-photo.is-empty {
       border-style: dashed;
       color: #92400e;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       background: linear-gradient(160deg, #fff7ed, #fef3c7);
     }
-    .next-prize-hero .nph-desc {
+    .prize-peek-name {
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.92rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      color: #1E6B3B;
+      color: #0f172a;
       line-height: 1.25;
+      margin-bottom: 0.25rem;
     }
-    .next-prize-hero .nph-sub {
-      font-size: 0.68rem;
+    .prize-peek-meta {
+      font-size: 0.78rem;
       font-weight: 700;
       color: #64748b;
-      line-height: 1.3;
-    }
-
-    .next-grand-preview {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 0.9rem;
-      overflow: hidden;
-      border: 2px solid rgba(217, 119, 36, 0.45);
-      background: linear-gradient(160deg, #fff7ed, #fef3c7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .next-grand-preview img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .next-grand-preview.is-empty {
-      border-style: dashed;
-      color: #92400e;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      line-height: 1.35;
     }
 
     /* Slide 2: MC Walk-Out Animations */
@@ -4074,14 +4091,13 @@
             <div class="pt-2 border-t border-slate-200 space-y-2">
               <div id="christmasBatchPanel" class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <label class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-gift text-[#C8372D]"></i> Up next · before draw</label>
-                  <span id="nextBatchLabel" class="text-[11px] font-black text-[#C8372D]">3× Gift A</span>
+                  <span class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-forward text-[#C8372D]"></i> Up next</span>
+                  <span id="nextBatchLabel" class="text-[11px] font-black text-[#C8372D] text-right">3× Gift A</span>
                 </div>
-                <div id="nextChristmasHero" class="next-prize-hero" aria-live="polite">
-                  <div id="nextChristmasPhoto" class="nph-photo is-empty">Up next</div>
-                  <div id="nextChristmasDesc" class="nph-desc">Gift preview</div>
-                  <div id="nextChristmasSub" class="nph-sub">Picture + description shown before the wheel spins</div>
-                </div>
+                <button type="button" id="drawAllCurrentPrizeBtn" class="w-full px-3 py-2.5 rounded-xl bg-[#C8372D] hover:bg-[#b91c1c] text-white font-black text-xs uppercase tracking-wide transition shadow-sm cursor-pointer flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-layer-group"></i> Draw all for current prize
+                </button>
+                <p class="text-[10px] font-semibold text-slate-500 leading-relaxed">Fills the remaining slots for the highlighted prize tier only (not the whole raffle). Absent / re-draw still works on the result.</p>
                 <div id="sharedPoolHandoff" class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-2 text-[10px] font-semibold text-amber-900 leading-relaxed">
                   Shared pool · <span id="sharedPoolLeftLabel">28</span> names left after Christmas winners are removed · need 6 for Grand
                 </div>
@@ -4108,7 +4124,7 @@
               </button>
             </div>
           </div>
-          <div class="mt-2 text-center text-sm text-slate-600 font-bold">Click <span class="text-[#C8372D] font-black uppercase">Draw</span> for the next gift batch · or press <kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-800 font-mono">SPACE</kbd></div>
+          <div class="mt-2 text-center text-sm text-slate-600 font-bold">Click <span class="text-[#C8372D] font-black uppercase">Draw</span> for one winner · Settings → Draw all for current prize · or press <kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-800 font-mono">SPACE</kbd></div>
         </div>
 
         <div class="lg:col-span-4 flex flex-col gap-3 order-3">
@@ -4299,16 +4315,16 @@
           </div>
 
           <div class="festive-card rounded-2xl p-3.5 border-2 border-[#D97724]/40">
+            <h3 class="font-extrabold text-xs text-slate-800 mb-2 flex items-center gap-2 uppercase tracking-wider"><i class="fa-solid fa-sliders text-[#D97724]"></i> Settings</h3>
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <label class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-crown text-amber-500"></i> Up next · before draw</label>
-                <span id="nextGrandLabel" class="text-[11px] font-black text-[#D97724]">6th · Garmin</span>
+                <span class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5"><i class="fa-solid fa-forward text-amber-500"></i> Up next</span>
+                <span id="nextGrandLabel" class="text-[11px] font-black text-[#D97724] text-right">6th · Garmin</span>
               </div>
-              <div id="nextGrandHero" class="next-prize-hero" aria-live="polite">
-                <div id="nextGrandPreview" class="nph-photo is-empty">Up next</div>
-                <div id="nextGrandDesc" class="nph-desc">Grand prize preview</div>
-                <p id="nextGrandDetail" class="nph-sub">Drawn #6 → #1 · full prize graphic shown before spin</p>
-              </div>
+              <button type="button" id="grandDrawAllCurrentPrizeBtn" class="w-full px-3 py-2.5 rounded-xl bg-[#D97724] hover:bg-[#b45309] text-white font-black text-xs uppercase tracking-wide transition shadow-sm cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-layer-group"></i> Draw all for current prize
+              </button>
+              <p class="text-[10px] font-semibold text-slate-500 leading-relaxed">Grand prizes are one winner each — this draws the highlighted prize tier (same as Spin). Absent / re-draw still works.</p>
             </div>
           </div>
         </div>
@@ -4394,6 +4410,17 @@
   <!-- Hidden hosts keep prize-photo builders safe after wall slides were removed -->
   <div id="christmasGiftsWall" class="hidden" aria-hidden="true"></div>
   <div id="grandPrizesWall" class="hidden" aria-hidden="true"></div>
+
+  <!-- Prize peek overlay (pre-draw gallery buttons) -->
+  <div id="prizePeekOverlay" class="prize-peek-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="prizePeekName">
+    <div class="prize-peek-card">
+      <button type="button" id="prizePeekCloseBtn" class="prize-peek-close" aria-label="Close prize preview"><i class="fa-solid fa-xmark"></i></button>
+      <div id="prizePeekRange" class="prize-peek-range">Prize</div>
+      <div id="prizePeekPhoto" class="prize-peek-photo is-empty">Prize art</div>
+      <div id="prizePeekName" class="prize-peek-name">Prize name</div>
+      <div id="prizePeekMeta" class="prize-peek-meta">Tap a prize button to preview before DRAW / SPIN</div>
+    </div>
+  </div>
 
   <!-- Modals & Toast -->
   <div id="winnerModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-md p-4 opacity-0 pointer-events-none transition-all duration-300">
@@ -4825,77 +4852,133 @@
       const ranges = [[23,25],[20,22],[16,19],[12,15],[9,11],[8,8],[7,7]];
       const r = ranges[idx];
       if (!r) return '';
-      if (r[0] === r[1]) return `${prizeOrdinalLabel(r[0])} PRIZE`;
-      return `${prizeOrdinalLabel(r[0])} – ${prizeOrdinalLabel(r[1])} PRIZE`;
+      if (r[0] === r[1]) return `${prizeOrdinalLabel(r[0])} Prize`;
+      return `${prizeOrdinalLabel(r[0])}–${prizeOrdinalLabel(r[1])} Prize`;
+    }
+
+    function grandPrizeRangeLabel(idx) {
+      const prize = GRAND_PRIZES[idx];
+      if (!prize) return '';
+      return `${prizeOrdinalLabel(prize.rank)} Prize`;
+    }
+
+    function closePrizePeek() {
+      const overlay = document.getElementById('prizePeekOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function openPrizePeek({ rangeLabel, name, photo, meta }) {
+      const overlay = document.getElementById('prizePeekOverlay');
+      const rangeEl = document.getElementById('prizePeekRange');
+      const photoEl = document.getElementById('prizePeekPhoto');
+      const nameEl = document.getElementById('prizePeekName');
+      const metaEl = document.getElementById('prizePeekMeta');
+      if (!overlay || !photoEl) return;
+      if (rangeEl) rangeEl.textContent = rangeLabel || 'Prize';
+      if (nameEl) nameEl.textContent = name || '';
+      if (metaEl) metaEl.textContent = meta || '';
+      while (photoEl.firstChild) photoEl.removeChild(photoEl.firstChild);
+      if (photo) {
+        photoEl.classList.remove('is-empty');
+        const img = document.createElement('img');
+        img.src = photo;
+        img.alt = name || 'Prize';
+        photoEl.appendChild(img);
+      } else {
+        photoEl.classList.add('is-empty');
+        photoEl.textContent = 'Prize art';
+      }
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function openChristmasPrizePeek(idx) {
+      const batch = CHRISTMAS_BATCHES[idx];
+      if (!batch) return;
+      const name = christmasGiftNames[idx] || batch.name;
+      const photo = christmasGiftPhotos[idx] || DEFAULT_CHRISTMAS_GIFT_PHOTOS[idx] || '';
+      const isNext = idx === christmasBatchIndex;
+      const isDone = christmasBatchIndex > idx || christmasBatchIndex < 0;
+      const already = winnersPhase1.filter(w => w.giftIndex === idx).length;
+      openPrizePeek({
+        rangeLabel: christmasPrizeRangeLabel(idx),
+        name,
+        photo,
+        meta: isDone
+          ? `Drawn · ${already}/${batch.qty} winners`
+          : (isNext
+            ? `Up next · ${batch.qty} winner${batch.qty === 1 ? '' : 's'} · tap Draw or Draw all`
+            : `${batch.qty} winner slot${batch.qty === 1 ? '' : 's'} · opens after earlier prizes`)
+      });
+    }
+
+    function openGrandPrizePeek(idx) {
+      const prize = GRAND_PRIZES[idx];
+      if (!prize) return;
+      const name = grandPrizeNames[idx] || prize.name;
+      const photo = grandPrizePhotos[idx] || DEFAULT_GRAND_PRIZE_PHOTOS[idx] || '';
+      const drawn = new Set((winnersPhase2 || []).map(w => w.rankIndex).filter(v => v != null && v !== ''));
+      const isNext = grandPrizeIndex === idx;
+      const isDone = drawn.has(idx) || (grandPrizeIndex < 0) || (idx > grandPrizeIndex);
+      openPrizePeek({
+        rangeLabel: grandPrizeRangeLabel(idx),
+        name,
+        photo,
+        meta: isDone
+          ? 'Drawn · collect later after the event'
+          : (isNext
+            ? 'Up next · one winner · tap Spin or Draw all'
+            : 'Opens after higher-number prizes (#6 → #1)')
+      });
+    }
+
+    function bindPrizeRailClicks(rail, kind) {
+      if (!rail || rail.dataset.prizeClicksBound === '1') return;
+      rail.dataset.prizeClicksBound = '1';
+      rail.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-prize-idx]');
+        if (!btn || !rail.contains(btn)) return;
+        const idx = Number(btn.getAttribute('data-prize-idx'));
+        if (!Number.isFinite(idx)) return;
+        if (kind === 'grand') openGrandPrizePeek(idx);
+        else openChristmasPrizePeek(idx);
+      });
     }
 
     function renderChristmasPrizeRail() {
       const rail = document.getElementById('christmasPrizeRail');
       if (!rail) return;
+      bindPrizeRailClicks(rail, 'christmas');
       rail.innerHTML = CHRISTMAS_BATCHES.map((batch, idx) => {
-        const name = christmasGiftNames[idx] || batch.name;
-        const photo = christmasGiftPhotos[idx] || DEFAULT_CHRISTMAS_GIFT_PHOTOS[idx] || '';
         const isNext = idx === christmasBatchIndex;
         const isDone = christmasBatchIndex > idx || christmasBatchIndex < 0;
-        const badge = isDone ? 'Drawn' : (isNext ? 'Next' : `×${batch.qty}`);
-        const cls = `prize-preview-card${isNext ? ' is-next' : ''}${isDone ? ' is-done' : ''}`;
-        return `<article class="${cls}" data-gift-idx="${idx}">
-          <span class="pp-badge">${badge}</span>
-          <div class="pp-photo">${photo ? `<img src="${photo}" alt="${escapeHTML(name)}" />` : '<i class="fa-solid fa-gift text-slate-400"></i>'}</div>
-          <div class="pp-meta">${escapeHTML(christmasPrizeRangeLabel(idx))}</div>
-          <div class="pp-name">${escapeHTML(name)}</div>
-        </article>`;
+        const already = winnersPhase1.filter(w => w.giftIndex === idx).length;
+        const status = isDone ? 'Drawn' : (isNext ? `Next · ${already}/${batch.qty}` : `×${batch.qty}`);
+        const cls = `prize-tier-btn${isNext ? ' is-next' : ''}${isDone ? ' is-done' : ''}`;
+        return `<button type="button" class="${cls}" data-prize-idx="${idx}" aria-pressed="${isNext ? 'true' : 'false'}" title="Preview ${escapeHTML(christmasPrizeRangeLabel(idx))}">
+          <span class="pt-label">${escapeHTML(christmasPrizeRangeLabel(idx))}</span>
+          <span class="pt-status">${escapeHTML(status)}</span>
+        </button>`;
       }).join('');
-    }
-
-    function updateNextChristmasHero() {
-      const photoEl = document.getElementById('nextChristmasPhoto');
-      const descEl = document.getElementById('nextChristmasDesc');
-      const subEl = document.getElementById('nextChristmasSub');
-      const batch = CHRISTMAS_BATCHES[christmasBatchIndex];
-      if (!photoEl) return;
-      while (photoEl.firstChild) photoEl.removeChild(photoEl.firstChild);
-      if (!batch) {
-        photoEl.classList.add('is-empty');
-        photoEl.textContent = 'All Christmas gifts drawn';
-        if (descEl) descEl.textContent = 'Christmas gifts complete';
-        if (subEl) subEl.textContent = 'Continue to dessert buffet → sock reveal → Grand prizes';
-        return;
-      }
-      const name = christmasGiftNames[christmasBatchIndex] || batch.name;
-      const photo = christmasGiftPhotos[christmasBatchIndex] || DEFAULT_CHRISTMAS_GIFT_PHOTOS[christmasBatchIndex] || '';
-      photoEl.classList.remove('is-empty');
-      if (photo) {
-        const img = document.createElement('img');
-        img.src = photo;
-        img.alt = name;
-        photoEl.appendChild(img);
-      } else {
-        photoEl.classList.add('is-empty');
-        photoEl.textContent = 'No photo';
-      }
-      if (descEl) descEl.textContent = `${batch.qty}× ${name}`;
-      if (subEl) subEl.textContent = `${christmasPrizeRangeLabel(christmasBatchIndex)} · shown before DRAW · collect later after win`;
     }
 
     function renderGrandPrizeRail() {
       const rail = document.getElementById('grandPrizeRail');
       if (!rail) return;
+      bindPrizeRailClicks(rail, 'grand');
       const drawn = new Set((winnersPhase2 || []).map(w => w.rankIndex).filter(v => v != null && v !== ''));
       rail.innerHTML = GRAND_PRIZES.map((prize, idx) => {
-        const name = grandPrizeNames[idx] || prize.name;
-        const photo = grandPrizePhotos[idx] || DEFAULT_GRAND_PRIZE_PHOTOS[idx] || '';
         const isNext = grandPrizeIndex === idx;
         // Draw order is #6 → #1, so indexes above the current next pointer are already drawn
         const isDone = drawn.has(idx) || (grandPrizeIndex < 0) || (idx > grandPrizeIndex);
-        const badge = isDone ? 'Drawn' : (isNext ? 'Next' : prizeOrdinalLabel(prize.rank));
-        const cls = `prize-preview-card${isNext ? ' is-next' : ''}${isDone && !isNext ? ' is-done' : ''}`;
-        return `<article class="${cls}" data-rank-idx="${idx}">
-          <span class="pp-badge">${badge}</span>
-          <div class="pp-photo">${photo ? `<img src="${photo}" alt="${escapeHTML(name)}" />` : '<i class="fa-solid fa-crown text-slate-400"></i>'}</div>
-          <div class="pp-meta">${escapeHTML(prizeOrdinalLabel(prize.rank))} PRIZE</div>
-          <div class="pp-name">${escapeHTML(name)}</div>
-        </article>`;
+        const status = isDone ? 'Drawn' : (isNext ? 'Next' : 'Waiting');
+        const cls = `prize-tier-btn${isNext ? ' is-next' : ''}${isDone && !isNext ? ' is-done' : ''}`;
+        return `<button type="button" class="${cls}" data-prize-idx="${idx}" aria-pressed="${isNext ? 'true' : 'false'}" title="Preview ${escapeHTML(grandPrizeRangeLabel(idx))}">
+          <span class="pt-label">${escapeHTML(grandPrizeRangeLabel(idx))}</span>
+          <span class="pt-status">${escapeHTML(status)}</span>
+        </button>`;
       }).join('');
     }
 
@@ -4906,53 +4989,19 @@
       const grandLabel = document.getElementById('nextGrandLabel');
       if (batchLabel) {
         batchLabel.textContent = nextBatch
-          ? `${nextBatch.qty}× ${christmasGiftNames[christmasBatchIndex] || nextBatch.name}`
+          ? `${christmasPrizeRangeLabel(christmasBatchIndex)} · ${nextBatch.qty}× ${christmasGiftNames[christmasBatchIndex] || nextBatch.name}`
           : 'All Christmas batches done';
       }
       if (grandLabel) {
         grandLabel.textContent = nextGrand
-          ? (grandPrizeNames[grandPrizeIndex] || nextGrand.name)
+          ? `${grandPrizeRangeLabel(grandPrizeIndex)} · ${grandPrizeNames[grandPrizeIndex] || nextGrand.name}`
           : 'All Grand Prizes drawn';
       }
-      updateNextGrandPreview();
-      updateNextChristmasHero();
       renderChristmasPrizeRail();
       renderGrandPrizeRail();
       const batchInput = document.getElementById('batchCountInput');
       if (batchInput && nextBatch) batchInput.value = String(nextBatch.qty);
       updateSharedPoolHud();
-    }
-
-    function updateNextGrandPreview() {
-      const preview = document.getElementById('nextGrandPreview');
-      const desc = document.getElementById('nextGrandDesc');
-      const detail = document.getElementById('nextGrandDetail');
-      if (!preview) return;
-      const idx = grandPrizeIndex;
-      const prize = idx >= 0 ? GRAND_PRIZES[idx] : null;
-      const photo = idx >= 0
-        ? (grandPrizePhotos[idx] || DEFAULT_GRAND_PRIZE_PHOTOS[idx] || '')
-        : '';
-      while (preview.firstChild) preview.removeChild(preview.firstChild);
-      if (prize && photo) {
-        preview.classList.remove('is-empty');
-        const img = document.createElement('img');
-        img.src = photo;
-        img.alt = grandPrizeNames[idx] || prize.name;
-        preview.appendChild(img);
-        if (desc) desc.textContent = grandPrizeNames[idx] || prize.name;
-        if (detail) detail.textContent = `${prizeOrdinalLabel(prize.rank)} PRIZE · shown before SPIN · collect later after win`;
-      } else if (prize) {
-        preview.classList.add('is-empty');
-        preview.textContent = 'No photo';
-        if (desc) desc.textContent = grandPrizeNames[idx] || prize.name;
-        if (detail) detail.textContent = `${prizeOrdinalLabel(prize.rank)} PRIZE · drawn #6 → #1`;
-      } else {
-        preview.classList.add('is-empty');
-        preview.textContent = 'All six drawn';
-        if (desc) desc.textContent = 'Grand prizes complete';
-        if (detail) detail.textContent = 'Honor roll complete — sock reveal next, then group photo';
-      }
     }
 
     const DEFAULT_ORDER_SHEET_SRC = 'media/order-sheet/order-sheet.png';
@@ -6714,11 +6763,16 @@ function setOrderFormReveal(show, opts = {}) {
       else if (e.code === 'Space' && (currentSlideIdx === SLIDE_XMAS_SPIN || currentSlideIdx === SLIDE_GRAND_SPIN) && !isSpinning && !isBatchRunning) {
         e.preventDefault();
         if (currentSlideIdx === SLIDE_XMAS_SPIN) {
-          if (drawPhase !== 1) setDrawPhase(1, { silent: true });
-          runBatchDraw();
+          runSingleChristmasDraw();
         } else {
           if (drawPhase !== 2) setDrawPhase(2, { silent: true });
           spinWheel();
+        }
+      } else if (e.code === 'Escape') {
+        const peek = document.getElementById('prizePeekOverlay');
+        if (peek?.classList.contains('is-open')) {
+          e.preventDefault();
+          closePrizePeek();
         }
       } else if (e.code === 'Space' && currentSlideIdx === SLIDE_SOCK_GUESS) {
         e.preventDefault();
@@ -6953,6 +7007,23 @@ function setOrderFormReveal(show, opts = {}) {
     function syncPrizeWinnersGrid1() { buildChristmasGiftsWall(); }
     function syncPrizeWinnersGrid2() { buildGrandPrizesWall(); }
 
+    async function runSingleChristmasDraw() {
+      if (isSpinning || isBatchRunning) return;
+      if (drawPhase !== 1) setDrawPhase(1, { silent: true });
+      if (christmasBatchIndex >= CHRISTMAS_BATCHES.length) { showToast('All Christmas batches complete', 'error'); return; }
+      if (items.length === 0) { showToast('No names in wheel', 'error'); return; }
+      const giftIndex = christmasBatchIndex;
+      const gift = CHRISTMAS_BATCHES[giftIndex];
+      const already = winnersPhase1.filter(w => w.giftIndex === giftIndex).length;
+      if (already >= gift.qty) { showToast('This prize is already filled'); return; }
+      await spinWheel({
+        batchMode: false,
+        skipModal: false,
+        intensity: 1,
+        meta: { giftIndex, advance: already + 1 >= gift.qty }
+      });
+    }
+
     async function runBatchDraw() {
       if (isSpinning || isBatchRunning) return;
       if (drawPhase !== 1) { showToast('Switch to Christmas Gifts for batch draws'); return; }
@@ -7014,6 +7085,23 @@ function setOrderFormReveal(show, opts = {}) {
           ? `Christmas done · ${left} left for Grand Prizes`
           : `Christmas done · only ${left} left (need ${GRAND_SLOTS})`, left >= GRAND_SLOTS ? 'success' : 'error');
       }
+    }
+
+    async function drawAllForCurrentPrize(fromPhase) {
+      if (isSpinning || isBatchRunning) {
+        showToast('Wait for the current spin to finish', 'error');
+        return;
+      }
+      closePrizePeek();
+      if (fromPhase === 2 || currentSlideIdx === SLIDE_GRAND_SPIN) {
+        if (drawPhase !== 2) setDrawPhase(2, { silent: true });
+        if (grandPrizeIndex < 0) { showToast('All Grand Prizes already drawn', 'error'); return; }
+        // Grand tiers are one winner each — draw the active prize only
+        await spinWheel();
+        return;
+      }
+      if (drawPhase !== 1) setDrawPhase(1, { silent: true });
+      await runBatchDraw();
     }
 
     function exportWinners() {
@@ -7086,12 +7174,17 @@ function setOrderFormReveal(show, opts = {}) {
 
     entriesInput.addEventListener('input', syncItemsFromInput);
     spinBtn.addEventListener('click', () => {
-      if (drawPhase !== 1) setDrawPhase(1, { silent: true });
-      runBatchDraw();
+      runSingleChristmasDraw();
     });
     if (grandSpinBtn) grandSpinBtn.addEventListener('click', () => {
       if (drawPhase !== 2) setDrawPhase(2, { silent: true });
       spinWheel();
+    });
+    document.getElementById('drawAllCurrentPrizeBtn')?.addEventListener('click', () => drawAllForCurrentPrize(1));
+    document.getElementById('grandDrawAllCurrentPrizeBtn')?.addEventListener('click', () => drawAllForCurrentPrize(2));
+    document.getElementById('prizePeekCloseBtn')?.addEventListener('click', closePrizePeek);
+    document.getElementById('prizePeekOverlay')?.addEventListener('click', (e) => {
+      if (e.target?.id === 'prizePeekOverlay') closePrizePeek();
     });
 
     document.getElementById('shuffleBtn').addEventListener('click', () => {
