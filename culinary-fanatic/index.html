@@ -11,173 +11,155 @@
     :root {
       --ink: #1a1a1a;
       --muted: #555;
-      --line: #d8d8d8;
+      --line: #d0d0d0;
       --bg: #fafafa;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
+      height: 100%;
       background: var(--bg);
       color: var(--ink);
       font-family: 'Source Sans 3', sans-serif;
-      font-size: 17px;
-      line-height: 1.5;
+      font-size: 14px;
+      line-height: 1.28;
+    }
+    body {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
     }
     main {
-      max-width: 42rem;
+      width: min(56rem, 100%);
       margin: 0 auto;
-      padding: 2rem 1.25rem 3rem;
+      padding: 0.7rem 1rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+      min-height: 100%;
     }
+    header { flex: 0 0 auto; }
     h1 {
-      margin: 0 0 0.35rem;
+      margin: 0;
       font-family: 'Source Serif 4', serif;
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 0.75rem 1.25rem;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    @media (max-width: 720px) {
+      html, body { height: auto; }
+      body { display: block; }
+      main { min-height: auto; justify-content: flex-start; }
+      .cols { grid-template-columns: 1fr; }
+    }
+    section {
+      min-width: 0;
+    }
+    h2 {
+      margin: 0 0 0.28rem;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.98rem;
       font-weight: 700;
       line-height: 1.2;
     }
-    .subtitle {
-      margin: 0 0 1.75rem;
-      color: var(--muted);
-      font-size: 1rem;
-      font-weight: 600;
-    }
-    h2 {
-      margin: 1.75rem 0 0.6rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--line);
-      font-family: 'Source Serif 4', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-    h2:first-of-type {
-      border-top: 0;
-      padding-top: 0;
-    }
     ul, ol {
-      margin: 0.35rem 0 0;
-      padding-left: 1.25rem;
+      margin: 0;
+      padding-left: 1.05rem;
     }
     li {
-      margin: 0.35rem 0;
+      margin: 0.12rem 0;
     }
-    li ul {
-      margin-top: 0.25rem;
-    }
-    .zh {
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .zh { color: var(--muted); font-weight: 500; }
+    .span2 { grid-column: 1 / -1; }
     .note {
-      margin: 0.85rem 0 0;
+      margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.78rem;
+      flex: 0 0 auto;
+    }
+    @media print {
+      html, body { height: auto; background: #fff; }
+      body { display: block; }
+      main {
+        min-height: auto;
+        width: 100%;
+        padding: 0.4in 0.5in;
+        justify-content: flex-start;
+        gap: 0.35rem;
+      }
+      .cols { gap: 0.45rem 0.9rem; }
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>The Culinary Fanatic</h1>
-    <p class="subtitle">料理狂熱者 · Game 2 guide · Kitchen co-op · Team of 3</p>
+    <header>
+      <h1>The Culinary Fanatic</h1>
+      <p class="subtitle">料理狂熱者 · Game 2 · Kitchen co-op · Team of 3 · 10 minutes · 2 orders</p>
+    </header>
 
-    <h2>Overview</h2>
-    <ul>
-      <li>Overcooked-style kitchen co-op for the APAC Christmas Lunch</li>
-      <li>Teams of 3 with fixed roles: Order Taker, Chef, Server</li>
-      <li>Goal: complete <strong>two correct orders</strong> within <strong>10 minutes</strong></li>
-      <li class="zh">三人一隊 · 10 分鐘內完成兩張正確訂單</li>
-    </ul>
+    <div class="cols">
+      <section>
+        <h2>Overview</h2>
+        <ul>
+          <li>Overcooked-style kitchen co-op · 三人一隊固定職責</li>
+          <li>Complete <strong>two correct orders</strong> in <strong>10 minutes</strong> · 兩張正確訂單</li>
+        </ul>
+      </section>
 
-    <h2>Roles</h2>
-    <ul>
-      <li>
-        <strong>Order Taker · 落單員</strong>
+      <section>
+        <h2>How to win</h2>
         <ul>
-          <li>Collect order forms from tables</li>
-          <li>Brief the Chef on what was ordered</li>
-          <li class="zh">到各枱收單 · 向大廚講單</li>
+          <li>Both orders must be correct · 兩單都正確</li>
+          <li><strong>Fastest correct team wins</strong> · 最快且正確者勝出</li>
         </ul>
-      </li>
-      <li>
-        <strong>Chef · 大廚</strong>
-        <ul>
-          <li>Fetch the right ingredients from the pool</li>
-          <li class="zh">按單到食材池取料</li>
-        </ul>
-      </li>
-      <li>
-        <strong>Server · 樓面侍應</strong>
-        <ul>
-          <li>Load the tray</li>
-          <li>Deliver tray with the order form</li>
-          <li>Help verify the order</li>
-          <li class="zh">上托盤 · 連單送回 · 協助核對</li>
-        </ul>
-      </li>
-      <li>
-        <strong>Examiner · 考官</strong>
-        <ul>
-          <li>Checks completed orders when the team finishes both</li>
-          <li class="zh">兩單完成後核對</li>
-        </ul>
-      </li>
-    </ul>
+      </section>
 
-    <h2>Game preparation</h2>
-    <ul>
-      <li>Form teams of 3 and assign roles before the clock starts</li>
-      <li>Order forms are already on the tables · 落單紙已放在各枱上</li>
-      <li>Tables fill in their order forms before the rush begins</li>
-      <li>Forms must be ready before start · 開鐘前表格已填妥</li>
-      <li>Know your stations: tables, ingredient pool, tray / pass, examiner</li>
-    </ul>
+      <section>
+        <h2>Roles</h2>
+        <ul>
+          <li><strong>Order Taker · 落單員</strong> — collect forms · brief Chef · 到各枱收單 · 向大廚講單</li>
+          <li><strong>Chef · 大廚</strong> — fetch correct ingredients · 按單到食材池取料</li>
+          <li><strong>Server · 樓面侍應</strong> — load tray · deliver with form · help verify · 上托盤 · 連單送回 · 協助核對</li>
+          <li><strong>Examiner · 考官</strong> — checks both completed orders · 兩單完成後核對</li>
+        </ul>
+      </section>
 
-    <h2>In game</h2>
-    <ol>
-      <li>
-        <strong>Collect forms</strong> — Order Taker collects forms from tables
+      <section>
+        <h2>Game preparation</h2>
         <ul>
-          <li>This step starts the 10-minute clock</li>
-          <li class="zh">落單員到各枱收單 · 收單即計時</li>
+          <li>Form teams of 3 and assign roles before the clock</li>
+          <li>Order forms are on tables · tables fill them first · 落單紙在枱 · 開鐘前填妥</li>
+          <li>Know stations: tables · ingredient pool · tray/pass · examiner</li>
         </ul>
-      </li>
-      <li>
-        <strong>Brief / fetch / load</strong> (in parallel as needed)
-        <ul>
-          <li>Order Taker briefs the Chef</li>
-          <li>Chef fetches food from the ingredient pool</li>
-          <li>Server loads the tray</li>
-          <li class="zh">講單 / 取料 / 上托盤</li>
-        </ul>
-      </li>
-      <li>
-        <strong>Deliver</strong> — Server returns tray + order form
-        <ul>
-          <li class="zh">送回托盤連落單紙</li>
-        </ul>
-      </li>
-      <li>
-        <strong>Verify &amp; tick</strong> — check items against the form and mark complete
-        <ul>
-          <li class="zh">核對並勾選完成</li>
-        </ul>
-      </li>
-      <li>
-        <strong>Repeat for the second order</strong>, then find the Examiner
-        <ul>
-          <li class="zh">兩單完成找考官</li>
-        </ul>
-      </li>
-    </ol>
+      </section>
 
-    <h2>How to win</h2>
-    <ul>
-      <li>Each team must complete <strong>two orders</strong> within <strong>10 minutes</strong></li>
-      <li class="zh">每隊須於 10 分鐘內完成兩張訂單</li>
-      <li>Orders must be correct</li>
-      <li>The <strong>fastest team to get both orders right</strong> wins</li>
-      <li class="zh">最快且兩單都正確的隊伍勝出</li>
-    </ul>
+      <section class="span2">
+        <h2>In game</h2>
+        <ol>
+          <li><strong>Collect forms</strong> — Order Taker collects; <em>clock starts</em> · 落單員收單即計時</li>
+          <li><strong>Brief / fetch / load</strong> — brief Chef · fetch food · load tray (in parallel) · 講單 / 取料 / 上托盤</li>
+          <li><strong>Deliver</strong> — Server returns tray + form · 送回托盤連落單紙</li>
+          <li><strong>Verify &amp; tick</strong> — check against form · 核對並勾選完成</li>
+          <li><strong>Second order</strong>, then find Examiner · 兩單完成找考官</li>
+        </ol>
+      </section>
+    </div>
 
     <p class="note">APAC Christmas Lunch · Game 2</p>
   </main>
