@@ -2853,122 +2853,28 @@
       to { height: 34px; }
     }
 
-    /* Sock Guess reveal — right after 2nd buffet */
-    .sock-reveal-stage {
-      position: relative;
-      overflow: hidden;
-      width: min(96rem, 96vw);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(251, 113, 133, 0.22), transparent 55%),
-        linear-gradient(165deg, #1c1018 0%, #4a1528 42%, #1a1210 100%);
-      border-color: #fb7185 !important;
-      color: #fff1f2;
-      min-height: min(74vh, 680px);
-      padding: 1.1rem 1.15rem 1.25rem;
-    }
-    .sock-reveal-stage::before,
-    .sock-reveal-stage::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      width: 38%;
-      height: 100%;
-      z-index: 5;
-      pointer-events: none;
-      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
-      background: repeating-linear-gradient(90deg, #9f1239 0 14px, #be123c 14px 28px);
-      box-shadow: inset -18px 0 28px rgba(0,0,0,0.35);
-    }
-    .sock-reveal-stage::before {
-      left: 0;
-      transform-origin: left center;
-      border-right: 4px solid #fecdd3;
-    }
-    .sock-reveal-stage::after {
-      right: 0;
-      transform-origin: right center;
-      border-left: 4px solid #fecdd3;
-      box-shadow: inset 18px 0 28px rgba(0,0,0,0.35);
-    }
-    .sock-reveal-stage.is-drumrolling::before { transform: translateX(-16%) scaleX(0.92); }
-    .sock-reveal-stage.is-drumrolling::after { transform: translateX(16%) scaleX(0.92); }
-    .sock-reveal-stage.is-revealed::before { transform: translateX(-105%); }
-    .sock-reveal-stage.is-revealed::after { transform: translateX(105%); }
-    .sock-twinkle {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 18% 28%, rgba(255,255,255,0.55) 0 1px, transparent 2px),
-        radial-gradient(circle at 72% 20%, rgba(253,224,71,0.7) 0 1px, transparent 2px),
-        radial-gradient(circle at 44% 74%, rgba(255,255,255,0.45) 0 1px, transparent 2px);
-      opacity: 0.4;
-      pointer-events: none;
-      z-index: 1;
-      animation: catwalkTwinkle 2.6s ease-in-out infinite;
-    }
-    .sock-flash {
-      position: absolute;
-      inset: 0;
-      background: #fff1f2;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 8;
-    }
-    .sock-reveal-stage.is-flash .sock-flash { animation: bdFlash 0.55s ease-out forwards; }
-    .sock-sealed {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      min-height: 200px;
-      position: relative;
-      z-index: 6;
-    }
-    .sock-icon-badge {
-      width: 5rem;
-      height: 5rem;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-size: 2.1rem;
-      color: #fff1f2;
-      background: linear-gradient(145deg, #fb7185, #C8372D);
-      border: 4px solid #fecdd3;
-      box-shadow: 0 0 0 4px rgba(190, 18, 60, 0.35), 0 16px 36px rgba(0,0,0,0.4);
-    }
-    .sock-reveal-stage.is-drumrolling .sock-icon-badge { animation: bdShake 0.22s ease-in-out infinite; }
-    .sock-reveal-stage.is-drumrolling .bd-drum-bars { opacity: 1; }
-    .sock-reveal-stage.is-revealed .sock-sealed { display: none; }
-    .sock-results {
-      display: none;
-      opacity: 0;
-      transform: scale(0.92) translateY(18px);
-      transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      position: relative;
-      z-index: 6;
-      width: 100%;
-    }
-    .sock-reveal-stage.is-revealed .sock-results {
-      display: block;
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-    .sock-setup {
-      position: relative;
-      z-index: 6;
-      width: 100%;
-      margin-top: 0.75rem;
-    }
-    .sock-reveal-stage.is-revealed .sock-setup { display: none; }
+    /* Sock Guess results slides — after 2nd buffet */
     .sock-guess-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
+      gap: 0.85rem;
       width: 100%;
     }
+    .sock-guess-grid-duo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 52rem;
+      margin: 0 auto;
+    }
+    .sock-guess-grid-solo {
+      grid-template-columns: minmax(0, 22rem);
+      justify-content: center;
+      max-width: 24rem;
+      margin: 0 auto;
+    }
     @media (max-width: 900px) {
-      .sock-guess-grid { grid-template-columns: 1fr; }
+      .sock-guess-grid,
+      .sock-guess-grid-duo,
+      .sock-guess-grid-solo { grid-template-columns: 1fr; }
     }
     .sock-card {
       text-align: left;
@@ -3046,11 +2952,6 @@
     .sock-photo-slot.has-photo span { display: none; }
     .sock-photo-slot i { color: #be123c; font-size: 1.35rem; z-index: 1; }
     .sock-photo-slot.has-photo i { display: none; }
-    .sock-setup .sock-card {
-      background: linear-gradient(160deg, rgba(255,241,242,0.95), rgba(254,205,211,0.92));
-      animation: none;
-    }
-
     #festiveScatter {
       position: fixed;
       inset: 0;
@@ -4095,9 +3996,9 @@
                   <span id="nextBatchLabel" class="text-[11px] font-black text-[#C8372D] text-right">3× Gift A</span>
                 </div>
                 <button type="button" id="drawAllCurrentPrizeBtn" class="w-full px-3 py-2.5 rounded-xl bg-[#C8372D] hover:bg-[#b91c1c] text-white font-black text-xs uppercase tracking-wide transition shadow-sm cursor-pointer flex items-center justify-center gap-2">
-                  <i class="fa-solid fa-layer-group"></i> Draw all for current prize
+                  <i class="fa-solid fa-bolt"></i> Draw all for current prize
                 </button>
-                <p class="text-[10px] font-semibold text-slate-500 leading-relaxed">Fills the remaining slots for the highlighted prize tier only (not the whole raffle). Absent / re-draw still works on the result.</p>
+                <p class="text-[10px] font-semibold text-slate-500 leading-relaxed">Instant — no wheel spin. Fills remaining slots for the highlighted prize tier only. Absent / re-draw still works on the result.</p>
                 <div id="sharedPoolHandoff" class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-2 text-[10px] font-semibold text-amber-900 leading-relaxed">
                   Shared pool · <span id="sharedPoolLeftLabel">28</span> names left after Christmas winners are removed · need 6 for Grand
                 </div>
@@ -4173,7 +4074,7 @@
           <i class="fa-solid fa-socks"></i> Up Next • 緊接活動
         </div>
         <h3 class="text-xl sm:text-2xl font-black text-slate-800" contenteditable="true">
-          Sock Guess reveal next! • 接下來是襪子猜謎揭曉！
+          Sock Guess results next! • 接下來是襪子猜謎結果！
         </h3>
       </div>
 
@@ -4186,53 +4087,52 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 14: SOCK GUESS REVEAL (AFTER 2ND BUFFET)                          -->
+  <!-- SLIDE 14: SOCK GUESS RESULTS — SET 1 (AFTER 2ND BUFFET)                -->
   <!-- ===================================================================== -->
-<section class="slide flex-col items-center justify-center text-center" data-title="14. Sock Guess Reveal">
-    <div id="sockGuessRevealStage" class="sock-reveal-stage stage-board stage-board-pad rounded-3xl border-4 relative shadow-2xl">
-      <div class="sock-twinkle" aria-hidden="true"></div>
-      <div class="sock-flash" aria-hidden="true"></div>
-
-      <span class="relative z-10 px-4 py-1.5 rounded-full bg-rose-200/20 border border-rose-100/50 text-rose-50 text-xs font-extrabold uppercase tracking-widest backdrop-blur-sm">
-        Surprise reveal · 驚喜揭曉
+  <section class="slide flex-col items-center justify-center text-center" data-title="14. Sock Guess Results — Set 1">
+    <div class="festive-card theme-rail stage-card rounded-3xl border-4 border-[#C8372D] w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
+      <div class="w-20 h-20 mx-auto mb-3 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] flex items-center justify-center text-white text-3xl shadow-lg animate-float">
+        <i class="fa-solid fa-socks"></i>
+      </div>
+      <span class="px-4 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-800 text-xs font-extrabold uppercase tracking-widest">
+        Sock Guess · 襪子猜謎 · Results 1 of 2
       </span>
-
-      <div class="sock-sealed mt-4">
-        <div class="sock-icon-badge" aria-hidden="true"><i class="fa-solid fa-socks"></i></div>
-        <div class="bd-drum-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <p class="text-sm sm:text-base font-bold text-rose-50/95 max-w-xl mx-auto leading-snug" contenteditable="true">
-          Grand prizes are in — one more surprise! · 大獎已揭曉——再來一個驚喜！
-        </p>
-        <p id="sockGuessDrumStatus" class="text-sm font-bold text-amber-100/90 mt-2">Sock guess winners · 襪子猜謎得獎者</p>
-        <button type="button" id="sockGuessRevealBtn" onclick="startSockGuessReveal()" class="mt-2 inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#C8372D] to-[#D97724] hover:from-[#b91c1c] hover:to-[#b45309] text-white font-black text-base sm:text-lg tracking-wide shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-amber-200">
-          <i class="fa-solid fa-drum"></i> Drumroll &amp; Reveal · 擊鼓揭曉
-        </button>
-        <p class="text-[11px] font-semibold text-rose-50/60 mt-1">or press <kbd class="px-1.5 py-0.5 rounded bg-black/30 border border-rose-100/40 font-mono">SPACE</kbd></p>
-      </div>
-
-      <div class="sock-results mt-2">
-        <h1 class="font-festive-display text-3xl sm:text-5xl font-bold tracking-tight text-amber-100 mb-1 drop-shadow" contenteditable="true">
-          SOCK GUESS WINNERS · 襪子猜謎得獎者
-        </h1>
-        <p class="text-sm font-bold text-rose-50/85 mb-3" contenteditable="true">
-          Tap each sock to attach the reveal photo · 點擊襪子貼上揭曉照片（每襪 1 張）
-        </p>
-        <div id="sockGuessRevealGrid" class="sock-guess-grid"></div>
-        <button type="button" onclick="resetSockGuessReveal()" class="mt-4 text-xs font-bold text-rose-50/70 hover:text-rose-50 underline cursor-pointer">
-          Reset seal · 重設封印（綵排）
-        </button>
-      </div>
+      <h1 class="font-festive-display text-3xl sm:text-5xl font-bold text-[#C8372D] tracking-tight mt-3 mb-2" contenteditable="true">
+        SOCK GUESS WINNERS · 襪子猜謎得獎者
+      </h1>
+      <p class="text-sm sm:text-base font-bold text-slate-600 mb-5" contenteditable="true">
+        Socks 1 &amp; 2 · tap a card to attach the photo · 點擊卡片貼上照片
+      </p>
+      <div id="sockGuessResultsGridA" class="sock-guess-grid sock-guess-grid-duo"></div>
     </div>
     <input type="file" id="sockGuessPhotoInput" accept="image/*" class="hidden" />
   </section>
 
   <!-- ===================================================================== -->
-  <!-- (unused award intro comment kept for history)                         -->
+  <!-- SLIDE 15: SOCK GUESS RESULTS — SET 2                                  -->
   <!-- ===================================================================== -->
+  <section class="slide flex-col items-center justify-center text-center" data-title="15. Sock Guess Results — Set 2">
+    <div class="festive-card theme-rail stage-card rounded-3xl border-4 border-[#1E6B3B] w-full max-w-4xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
+      <div class="w-20 h-20 mx-auto mb-3 rounded-3xl bg-gradient-to-tr from-[#1E6B3B] to-[#23486A] flex items-center justify-center text-white text-3xl shadow-lg animate-float">
+        <i class="fa-solid fa-socks"></i>
+      </div>
+      <span class="px-4 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold uppercase tracking-widest">
+        Sock Guess · 襪子猜謎 · Results 2 of 2
+      </span>
+      <h1 class="font-festive-display text-3xl sm:text-5xl font-bold text-[#1E6B3B] tracking-tight mt-3 mb-2" contenteditable="true">
+        SOCK GUESS · FINAL SOCK · 最終襪子
+      </h1>
+      <p class="text-sm sm:text-base font-bold text-slate-600 mb-5" contenteditable="true">
+        Sock 3 · tap the card to attach the photo · 點擊卡片貼上照片
+      </p>
+      <div id="sockGuessResultsGridB" class="sock-guess-grid sock-guess-grid-solo"></div>
+    </div>
+  </section>
+
   <!-- ===================================================================== -->
-  <!-- SLIDE 15: BEST DRESSED — CATWALK                                      -->
+  <!-- SLIDE 16: BEST DRESSED — CATWALK                                      -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="15. Best Dressed — Catwalk">
+  <section class="slide flex-col items-center justify-center text-center overflow-hidden" data-title="16. Best Dressed — Catwalk">
     <div class="stage-card festive-card yearbook-card theme-rail rounded-3xl border-4 border-[#C8372D] relative catwalk-yearbook" id="bestDressedRevealStage">
       <div class="cc-walkers cc-walkers-on-yearbook" aria-hidden="true">
         <i class="fa-solid fa-person-walking cc-w1"></i>
@@ -4258,9 +4158,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 16: GRAND PRIZES INTRO (NO PRIZE DETAILS ON SCREEN)              -->
+  <!-- SLIDE 17: GRAND PRIZES INTRO (NO PRIZE DETAILS ON SCREEN)              -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-center text-center" data-title="16. Grand Prizes Intro">
+  <section class="slide flex-col items-center justify-center text-center" data-title="17. Grand Prizes Intro">
     <div class="festive-card finale-card theme-rail stage-card rounded-3xl border-4 border-[#D97724]">
       <div class="w-24 h-24 mx-auto mb-5 rounded-3xl bg-gradient-to-tr from-[#C8372D] to-[#D97724] text-white flex items-center justify-center text-4xl shadow-lg animate-float">
         <i class="fa-solid fa-gift"></i>
@@ -4278,9 +4178,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 17: GRAND PRIZES SPINNER                                        -->
+  <!-- SLIDE 18: GRAND PRIZES SPINNER                                        -->
   <!-- ===================================================================== -->
-  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="17. Grand Prizes Spinner">
+  <section class="slide flex-col overflow-hidden" style="padding-top: 3.1rem; padding-bottom: 4rem;" data-title="18. Grand Prizes Spinner">
     <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col justify-center">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1 px-1">
         <div class="flex items-center gap-3 flex-wrap">
@@ -4322,9 +4222,9 @@
                 <span id="nextGrandLabel" class="text-[11px] font-black text-[#D97724] text-right">6th · Garmin</span>
               </div>
               <button type="button" id="grandDrawAllCurrentPrizeBtn" class="w-full px-3 py-2.5 rounded-xl bg-[#D97724] hover:bg-[#b45309] text-white font-black text-xs uppercase tracking-wide transition shadow-sm cursor-pointer flex items-center justify-center gap-2">
-                <i class="fa-solid fa-layer-group"></i> Draw all for current prize
+                <i class="fa-solid fa-bolt"></i> Draw all for current prize
               </button>
-              <p class="text-[10px] font-semibold text-slate-500 leading-relaxed">Grand prizes are one winner each — this draws the highlighted prize tier (same as Spin). Absent / re-draw still works.</p>
+              <p class="text-[10px] font-semibold text-slate-500 leading-relaxed">Instant — no wheel spin. Grand prizes are one winner each for the highlighted tier. Absent / re-draw still works.</p>
             </div>
           </div>
         </div>
@@ -4371,13 +4271,10 @@
 
 
   <!-- ===================================================================== -->
-  <!-- SLIDE 17: SOCK GUESS REVEAL (AFTER GRAND DRAW)                        -->
   <!-- ===================================================================== -->
-
+  <!-- SLIDE 19: GROUP PHOTO BACKDROP                                        -->
   <!-- ===================================================================== -->
-  <!-- SLIDE 18: GROUP PHOTO BACKDROP                                        -->
-  <!-- ===================================================================== -->
-  <section class="slide flex-col items-center justify-between text-center" data-title="18. Group Photo Backdrop">
+  <section class="slide flex-col items-center justify-between text-center" data-title="19. Group Photo Backdrop">
     <div class="w-full max-w-5xl mx-auto pt-2">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C8372D] text-white text-xs font-black uppercase tracking-widest shadow mb-2">
         <i class="fa-solid fa-camera"></i> Group Photo • 畢業大合照
@@ -4512,7 +4409,7 @@
       mcs: { name: 'MC (YouTube)', youtubeId: 'ibEOS9i77R4', url: 'audio/MC.mp3', volumeGain: 1.0 },
       headmaster: { name: 'Headmaster (YouTube)', youtubeId: '7gswtbX8G7Q', url: 'audio/headmaster.mp3', volumeGain: 1.0 },
       buffet: { name: 'Buffet (YouTube)', youtubeId: 'E8gmARGvPlI', url: 'audio/buffet.mp3', volumeGain: 0.95 },
-      sockGuess: { name: 'Sock Guess Reveal (YouTube)', youtubeId: 'lAwiWIBOz24', url: 'audio/LuckyDraw.mp3', volumeGain: 0.95 },
+      sockGuess: { name: 'Sock Guess Results (YouTube)', youtubeId: 'lAwiWIBOz24', url: 'audio/LuckyDraw.mp3', volumeGain: 0.95 },
       game1: { name: 'Retro Gameshow Theme (YouTube)', youtubeId: '9rJi02Jq8FM', url: 'audio/Game1.mp3', volumeGain: 0.9 },
       game2: { name: 'Game 2 (YouTube)', youtubeId: 'r_3RN7688rE', url: 'audio/Game2.mp3', volumeGain: 0.92 },
       recess: { name: 'Recess (YouTube)', youtubeId: 'E8gmARGvPlI', url: 'audio/buffet.mp3', volumeGain: 0.95 },
@@ -4537,11 +4434,13 @@
     const SLIDE_XMAS_INTRO = 10; // teaser before first lucky draw (no prize spoilers)
     const SLIDE_XMAS_SPIN = 11; // first lucky draw — before 2nd buffet
     const SLIDE_RECESS = 12; // 2nd round buffet (dessert & coffee)
-    const SLIDE_SOCK_GUESS = 13; // right after 2nd buffet
-    const SLIDE_BEST_REVEAL = 14; // catwalk yearbook backdrop
-    const SLIDE_GRAND_INTRO = 15;
-    const SLIDE_GRAND_SPIN = 16;
-    const SLIDE_GROUP = 17;
+    const SLIDE_SOCK_RESULTS_1 = 13; // sock winners set 1 — right after 2nd buffet
+    const SLIDE_SOCK_RESULTS_2 = 14; // sock winners set 2
+    const SLIDE_SOCK_GUESS = SLIDE_SOCK_RESULTS_1; // legacy alias
+    const SLIDE_BEST_REVEAL = 15; // catwalk yearbook backdrop
+    const SLIDE_GRAND_INTRO = 16;
+    const SLIDE_GRAND_SPIN = 17;
+    const SLIDE_GROUP = 18;
     const SOCK_GUESS_COUNT = 3;
     const CHRISTMAS_SLOTS = 19; // 3+3+4+4+3+1+1
     const GRAND_SLOTS = 6;
@@ -6149,10 +6048,10 @@
       { id: 'game2', label: 'Game 2 Culinary Fanatic', slides: [6, 7, 8, 9], trackKey: 'game2' },
       { id: 'christmasGifts', label: 'Christmas Gifts', slides: [10, 11], trackKey: 'luckyDraw' },
       { id: 'recess', label: '2nd Round Buffet', slides: [12], trackKey: 'recess' },
-      { id: 'sockGuess', label: 'Sock Guess Reveal', slides: [13], trackKey: 'luckyDraw' },
-      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [14], trackKey: 'bestDressed' },
-      { id: 'grandPrizes', label: 'Grand Prizes', slides: [15, 16], trackKey: 'luckyDraw' },
-      { id: 'finale', label: 'Finale', slides: [17], trackKey: 'finale' }
+      { id: 'sockGuess', label: 'Sock Guess Results', slides: [13, 14], trackKey: 'luckyDraw' },
+      { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [15], trackKey: 'bestDressed' },
+      { id: 'grandPrizes', label: 'Grand Prizes', slides: [16, 17], trackKey: 'luckyDraw' },
+      { id: 'finale', label: 'Finale', slides: [18], trackKey: 'finale' }
     ];
 
     function getPhaseForSlide(slideIdx) {
@@ -6411,7 +6310,9 @@ function setOrderFormReveal(show, opts = {}) {
           updateSharedPoolHud();
         }
       }
-      if (currentSlideIdx === SLIDE_SOCK_GUESS && prevIdx !== SLIDE_SOCK_GUESS) resetSockGuessReveal({ silent: true });
+      if (currentSlideIdx === SLIDE_SOCK_RESULTS_1 || currentSlideIdx === SLIDE_SOCK_RESULTS_2) {
+        renderSockGuessUI();
+      }
       // Always sync VDO room + viewer when entering the cook slide (room may already exist from boot)
       if (currentSlideIdx === SLIDE_COOK) connectTonyVdoStream({ silent: true });
       if (slides[currentSlideIdx]?.dataset?.title === '9. Game 2: How to Play') {
@@ -6546,7 +6447,6 @@ function setOrderFormReveal(show, opts = {}) {
       }
     }
 
-    let sockGuessRevealBusy = false;
     let activeSockGuessIdx = 0;
     const sockGuessPhotoInput = document.getElementById('sockGuessPhotoInput');
 
@@ -6565,7 +6465,7 @@ function setOrderFormReveal(show, opts = {}) {
     }
 
     function sockPhotoButton(g, i) {
-      return `<button type="button" class="sock-photo-slot" data-sock-photo="${i}" onclick="triggerSockGuessPhotoUpload(${i})" title="Attach reveal photo for ${escapeHTML(g.label)}">
+      return `<button type="button" class="sock-photo-slot" data-sock-photo="${i}" onclick="triggerSockGuessPhotoUpload(${i})" title="Attach result photo for ${escapeHTML(g.label)}">
         <i class="fa-solid fa-camera"></i>
         <span>Attach photo · 貼照片<br/>1 per sock</span>
       </button>`;
@@ -6591,20 +6491,26 @@ function setOrderFormReveal(show, opts = {}) {
       });
     }
 
-    function renderSockGuessRevealCards() {
-      const grid = document.getElementById('sockGuessRevealGrid');
-      if (!grid) return;
-      sockGuesses = normalizeSockGuesses(sockGuesses);
-      grid.innerHTML = sockGuesses.map((g, i) => `<article class="sock-card" data-sock-idx="${i}">
+    function sockResultCardHtml(g, i) {
+      return `<article class="sock-card" data-sock-idx="${i}">
           <div class="sock-card-kicker">Sock ${i + 1} · 襪子 ${i + 1}</div>
           <h3>${escapeHTML(g.label)}</h3>
           ${sockPhotoButton(g, i)}
-        </article>`).join('');
+        </article>`;
+    }
+
+    function renderSockGuessResultsSlide(gridId, indexes) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      sockGuesses = normalizeSockGuesses(sockGuesses);
+      grid.innerHTML = indexes.map((i) => sockResultCardHtml(sockGuesses[i], i)).join('');
       hydrateSockPhotoButtons(grid);
     }
 
     function renderSockGuessUI() {
-      renderSockGuessRevealCards();
+      sockGuesses = normalizeSockGuesses(sockGuesses);
+      renderSockGuessResultsSlide('sockGuessResultsGridA', [0, 1]);
+      renderSockGuessResultsSlide('sockGuessResultsGridB', [2]);
     }
 
     function triggerSockGuessPhotoUpload(guessIdx) {
@@ -6627,52 +6533,6 @@ function setOrderFormReveal(show, opts = {}) {
       reader.readAsDataURL(file);
       sockGuessPhotoInput.value = '';
     });
-
-    function resetSockGuessReveal(opts = {}) {
-      sockGuessRevealBusy = false;
-      const stage = document.getElementById('sockGuessRevealStage');
-      const btn = document.getElementById('sockGuessRevealBtn');
-      const status = document.getElementById('sockGuessDrumStatus');
-      if (stage) stage.classList.remove('is-drumrolling', 'is-revealed', 'is-flash');
-      if (btn) { btn.disabled = false; btn.classList.remove('opacity-50', 'pointer-events-none'); }
-      if (status) status.textContent = 'Sock guess winners · 襪子猜謎得獎者';
-      renderSockGuessUI();
-      if (!opts.silent) showToast('Sock guess seal reset');
-    }
-
-    async function startSockGuessReveal() {
-      if (sockGuessRevealBusy) return;
-      const stage = document.getElementById('sockGuessRevealStage');
-      const btn = document.getElementById('sockGuessRevealBtn');
-      const status = document.getElementById('sockGuessDrumStatus');
-      if (!stage) return;
-      renderSockGuessRevealCards();
-      sockGuessRevealBusy = true;
-      stage.classList.remove('is-revealed', 'is-flash');
-      stage.classList.add('is-drumrolling');
-      if (btn) { btn.disabled = true; btn.classList.add('opacity-50', 'pointer-events-none'); }
-      if (status) status.textContent = 'Drumroll… · 擊鼓中…';
-      const prevVol = bgmVolume;
-      try {
-        bgmAudio.volume = Math.min(bgmVolume, 0.12);
-        const duck = Math.min(bgmVolume, 0.12);
-        postYtCommand('setVolume', [Math.round(duck * 100)]);
-        await AudioEngine.playDrumroll(4600);
-        stage.classList.add('is-flash');
-        stage.classList.remove('is-drumrolling');
-        stage.classList.add('is-revealed');
-        if (status) status.textContent = 'Revealed — attach photos · 已揭曉，請貼照片';
-        celebrateWin(3);
-        setTimeout(() => triggerFestiveConfetti(3), 180);
-        setTimeout(() => triggerFestiveConfetti(2), 700);
-        showToast('Attach 1 photo per sock after reveal', 'success');
-        setTimeout(() => stage.classList.remove('is-flash'), 600);
-      } finally {
-        bgmAudio.volume = prevVol;
-        applyYtVolume();
-        sockGuessRevealBusy = false;
-      }
-    }
 
     function nextSlide() { if (currentSlideIdx < slides.length - 1) goToSlide(currentSlideIdx + 1); }
     function prevSlide() { if (currentSlideIdx > 0) goToSlide(currentSlideIdx - 1); }
@@ -6774,9 +6634,6 @@ function setOrderFormReveal(show, opts = {}) {
           e.preventDefault();
           closePrizePeek();
         }
-      } else if (e.code === 'Space' && currentSlideIdx === SLIDE_SOCK_GUESS) {
-        e.preventDefault();
-        startSockGuessReveal();
       }
     });
 
@@ -7087,21 +6944,100 @@ function setOrderFormReveal(show, opts = {}) {
       }
     }
 
-    async function drawAllForCurrentPrize(fromPhase) {
+    function pickRandomNamesFromPool(count) {
+      const pool = [...items];
+      const picked = [];
+      const n = Math.max(0, Math.min(count, pool.length));
+      for (let i = 0; i < n; i++) {
+        const idx = Math.floor(Math.random() * pool.length);
+        picked.push(pool.splice(idx, 1)[0]);
+      }
+      return picked;
+    }
+
+    function removeNameFromPool(name) {
+      const idx = items.findIndex(n => sameDrawName(n, name));
+      if (idx >= 0) removeItemByIndex(idx);
+      else {
+        // Keep master roster / textarea in sync even if already absent from wheel
+        masterRoster = masterRoster.filter(n => !sameDrawName(n, name));
+        syncInputFromItems();
+        drawWheel();
+      }
+    }
+
+    async function runInstantDrawAllCurrentPrize(fromPhase) {
       if (isSpinning || isBatchRunning) {
         showToast('Wait for the current spin to finish', 'error');
         return;
       }
       closePrizePeek();
-      if (fromPhase === 2 || currentSlideIdx === SLIDE_GRAND_SPIN) {
+      const useGrand = fromPhase === 2 || currentSlideIdx === SLIDE_GRAND_SPIN;
+      if (useGrand) {
         if (drawPhase !== 2) setDrawPhase(2, { silent: true });
         if (grandPrizeIndex < 0) { showToast('All Grand Prizes already drawn', 'error'); return; }
-        // Grand tiers are one winner each — draw the active prize only
-        await spinWheel();
+        if (items.length === 0) { showToast('No names in wheel', 'error'); return; }
+        const rankIndex = grandPrizeIndex;
+        const [name] = pickRandomNamesFromPool(1);
+        if (!name) return;
+        const ok = recordWinner(name, { rankIndex, advance: true });
+        if (!ok) return;
+        removeNameFromPool(name);
+        const prizeName = grandPrizeNames[rankIndex] || GRAND_PRIZES[rankIndex]?.name || 'Grand Prize';
+        await showWinnerModal(name, {
+          names: [name],
+          label: prizeName,
+          photo: grandPrizePhotos[rankIndex] || DEFAULT_GRAND_PRIZE_PHOTOS[rankIndex] || '',
+          showPhoto: true,
+          waitUntilContinue: true,
+          hideRedraw: false,
+          intensity: 1,
+          entry: { rankIndex, prizeName, name }
+        });
+        showToast(`Instant · ${prizeName}: ${name}`, 'success');
         return;
       }
+
       if (drawPhase !== 1) setDrawPhase(1, { silent: true });
-      await runBatchDraw();
+      if (christmasBatchIndex >= CHRISTMAS_BATCHES.length) { showToast('All Christmas batches complete', 'error'); return; }
+      if (items.length === 0) { showToast('No names in wheel', 'error'); return; }
+      const giftIndex = christmasBatchIndex;
+      const gift = CHRISTMAS_BATCHES[giftIndex];
+      const already = winnersPhase1.filter(w => w.giftIndex === giftIndex).length;
+      const need = gift.qty - already;
+      if (need <= 0) { showToast('This prize is already filled'); return; }
+      const drawn = pickRandomNamesFromPool(need);
+      if (!drawn.length) { showToast('No names left to draw', 'error'); return; }
+      drawn.forEach((name, i) => {
+        recordWinner(name, {
+          giftIndex,
+          advance: i === drawn.length - 1
+        });
+        removeNameFromPool(name);
+      });
+      const prizeName = christmasGiftNames[giftIndex] || gift.name;
+      await showWinnerModal(drawn[0], {
+        names: drawn,
+        label: prizeName,
+        photo: christmasGiftPhotos[giftIndex] || DEFAULT_CHRISTMAS_GIFT_PHOTOS[giftIndex] || '',
+        showPhoto: true,
+        waitUntilContinue: true,
+        hideRedraw: false,
+        intensity: 1,
+        entry: { giftIndex, prizeName }
+      });
+      showToast(`Instant · ${drawn.length}× ${prizeName}`, 'success');
+      updateBatchLabels();
+      if (christmasBatchIndex >= CHRISTMAS_BATCHES.length) {
+        const left = sharedPoolRemaining(masterRoster).length;
+        showToast(left >= GRAND_SLOTS
+          ? `Christmas done · ${left} left for Grand Prizes`
+          : `Christmas done · only ${left} left (need ${GRAND_SLOTS})`, left >= GRAND_SLOTS ? 'success' : 'error');
+      }
+    }
+
+    async function drawAllForCurrentPrize(fromPhase) {
+      await runInstantDrawAllCurrentPrize(fromPhase);
     }
 
     function exportWinners() {
