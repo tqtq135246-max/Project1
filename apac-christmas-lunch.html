@@ -4407,8 +4407,10 @@
       mcs: { name: 'MC (YouTube)', youtubeId: 'ibEOS9i77R4', url: 'audio/MC.mp3', volumeGain: 1.0 },
       headmaster: { name: 'Headmaster (YouTube)', youtubeId: '7gswtbX8G7Q', url: 'audio/headmaster.mp3', volumeGain: 1.0 },
       buffet: { name: 'Buffet (YouTube)', youtubeId: 'E8gmARGvPlI', url: 'audio/buffet.mp3', volumeGain: 0.95 },
-      sockGuess: { name: 'Sock Guess Results (YouTube)', youtubeId: 'lAwiWIBOz24', url: 'audio/LuckyDraw.mp3', volumeGain: 0.95 },
-      game1: { name: 'Retro Gameshow Theme (YouTube)', youtubeId: '9rJi02Jq8FM', url: 'audio/Game1.mp3', volumeGain: 0.9 },
+      // Soft festive reveal BGM — must stay distinct from lucky-draw Inkpot / LuckyDraw.mp3
+      sockGuess: { name: 'Holiday Weasel — Sock Guess (YouTube)', youtubeId: 'cXlzmoN-hr8', url: 'audio/SockGuess.mp3', volumeGain: 0.88 },
+      // Gameshow theme kept; attenuated so Game Time / Game 1 is not overpowering
+      game1: { name: 'Retro Gameshow Theme (YouTube)', youtubeId: '9rJi02Jq8FM', url: 'audio/Game1.mp3', volumeGain: 0.48 },
       game2: { name: 'Game 2 (YouTube)', youtubeId: 'r_3RN7688rE', url: 'audio/Game2.mp3', volumeGain: 0.92 },
       recess: { name: 'Recess (YouTube)', youtubeId: 'E8gmARGvPlI', url: 'audio/buffet.mp3', volumeGain: 0.95 },
       // Prize draws keep Inkpot; local LuckyDraw.mp3 if embed is blocked / offline
@@ -6036,6 +6038,8 @@
       game2: { key: 'game2', title: "Santa Claus Is Comin' to Town", beatSec: 0.35, sleighPattern: [0, 1, 2, 3], bars: [{ chord: [F.C4, F.E4, F.G4], melody: [[F.G4, 0, 0.5], [F.E4, 0.5, 0.5], [F.F4, 1, 0.5], [F.G4, 1.5, 1.2], [F.G4, 2.8, 1.2]] }] },
       recess: { key: 'recess', title: "Let It Snow", beatSec: 0.42, sleighPattern: [0, 2], bars: [{ chord: [F.C4, F.E4, F.G4], melody: [[F.G4, 0, 0.5], [F.G4, 0.5, 0.5], [F.G5, 1, 1], [F.G5, 2, 0.5], [F.F5, 2.5, 0.5], [F.E5, 3, 1]] }] },
       luckyDraw: { key: 'luckyDraw', title: "Festive Celesta", beatSec: 0.28, sleighPattern: [0, 2], bars: [{ chord: [F.C4, F.E4, F.G4], melody: [[F.C5, 0, 0.6], [F.E5, 0.5, 0.6], [F.G5, 1, 0.6], [F.B5, 1.5, 0.6], [F.C6, 2, 0.8], [F.G5, 3, 0.8]] }] },
+      // Soft playful bells for sock reveal (synth fallback — distinct from luckyDraw celesta)
+      sockGuess: { key: 'sockGuess', title: "Soft Jingle Reveal", beatSec: 0.36, sleighPattern: [0, 2], bars: [{ chord: [F.G3, F.B3, F.D4], melody: [[F.D5, 0, 0.7], [F.B4, 0.7, 0.7], [F.G4, 1.4, 0.7], [F.D5, 2.2, 0.8]] }] },
       finale: { key: 'finale', title: "Last Christmas & Joy", beatSec: 0.40, sleighPattern: [0, 2], bars: [{ chord: [F.G3, F.B3, F.D4], melody: [[F.Fs5, 0, 1.4], [F.Fs5, 1.5, 0.8], [F.E5, 2.3, 1.5]] }] }
     };
 
@@ -6045,13 +6049,14 @@
       { id: 'mcs', label: 'MCs Intro', slides: [1], trackKey: 'maruko' },
       { id: 'headmaster', label: 'Headmaster Intro', slides: [2], trackKey: 'dumbledore' },
       { id: 'buffet', label: 'Buffet', slides: [3], trackKey: 'buffet' },
-      // Game Time + Game 1 share gameshow BGM (9rJi02Jq8FM); 1s muted lead-in via MUSIC_START_DELAY_MS
+      // Game Time + Game 1 share gameshow BGM (9rJi02Jq8FM); quieter volumeGain; 1s muted lead-in via MUSIC_START_DELAY_MS
       { id: 'game1', label: 'Game Time / Game 1', slides: [4, 5], trackKey: 'game1' },
       // Game 2 music (r_3RN7688rE) throughout all Game 2 slides
       { id: 'game2', label: 'Game 2 Culinary Fanatic', slides: [6, 7, 8, 9], trackKey: 'game2' },
       { id: 'christmasGifts', label: 'Christmas Gifts', slides: [10, 11], trackKey: 'luckyDraw' },
       { id: 'recess', label: '2nd Round Buffet', slides: [12], trackKey: 'recess' },
-      { id: 'sockGuess', label: 'Sock Guess Results', slides: [13, 14], trackKey: 'luckyDraw' },
+      // Sock tease + results — Holiday Weasel / SockGuess.mp3 (not lucky-draw Inkpot)
+      { id: 'sockGuess', label: 'Sock Guess Results', slides: [13, 14], trackKey: 'sockGuess' },
       { id: 'bestDressed', label: 'Best Dressed Catwalk', slides: [15], trackKey: 'bestDressed' },
       { id: 'grandPrizes', label: 'Grand Prizes', slides: [16, 17], trackKey: 'luckyDraw' },
       { id: 'finale', label: 'Finale', slides: [18], trackKey: 'finale' }
