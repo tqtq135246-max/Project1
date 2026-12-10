@@ -4024,7 +4024,7 @@
               </button>
             </div>
           </div>
-          <div class="mt-2 text-center text-sm text-slate-600 font-bold">Click <span class="text-[#C8372D] font-black uppercase">Draw</span> for one winner · Settings → Draw all for current prize · or press <kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-800 font-mono">SPACE</kbd></div>
+          <div class="mt-2 text-center text-sm text-slate-600 font-bold">Click <span class="text-[#C8372D] font-black uppercase">Draw</span> to fill this prize’s remaining winners · Settings → instant Draw all · or press <kbd class="px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-800 font-mono">SPACE</kbd></div>
         </div>
 
         <div class="lg:col-span-4 flex flex-col gap-3 order-3">
@@ -4808,7 +4808,7 @@
         meta: isDone
           ? `Drawn · ${already}/${batch.qty} winners`
           : (isNext
-            ? `Up next · ${batch.qty} winner${batch.qty === 1 ? '' : 's'} · tap Draw or Draw all`
+            ? `Up next · ${batch.qty} winner${batch.qty === 1 ? '' : 's'} · Draw fills all remaining`
             : `${batch.qty} winner slot${batch.qty === 1 ? '' : 's'} · opens after earlier prizes`)
       });
     }
@@ -4868,7 +4868,10 @@
       if (!rail) return;
       bindPrizeRailClicks(rail, 'grand');
       const drawn = new Set((winnersPhase2 || []).map(w => w.rankIndex).filter(v => v != null && v !== ''));
-      rail.innerHTML = GRAND_PRIZES.map((prize, idx) => {
+      // Left→right lowest→highest (#7 … #1), matching Christmas rail’s lowest-first layout
+      const order = GRAND_PRIZES.map((_, idx) => idx).reverse();
+      rail.innerHTML = order.map((idx) => {
+        const prize = GRAND_PRIZES[idx];
         const isNext = grandPrizeIndex === idx;
         // Draw order is #7 → #1, so indexes above the current next pointer are already drawn
         const isDone = drawn.has(idx) || (grandPrizeIndex < 0) || (idx > grandPrizeIndex);
@@ -6630,7 +6633,7 @@ function setOrderFormReveal(show, opts = {}) {
       else if (e.code === 'Space' && (currentSlideIdx === SLIDE_XMAS_SPIN || currentSlideIdx === SLIDE_GRAND_SPIN) && !isSpinning && !isBatchRunning) {
         e.preventDefault();
         if (currentSlideIdx === SLIDE_XMAS_SPIN) {
-          runSingleChristmasDraw();
+          runBatchDraw();
         } else {
           if (drawPhase !== 2) setDrawPhase(2, { silent: true });
           spinWheel();
@@ -7117,9 +7120,11 @@ function setOrderFormReveal(show, opts = {}) {
 
     entriesInput.addEventListener('input', syncItemsFromInput);
     spinBtn.addEventListener('click', () => {
-      runSingleChristmasDraw();
+      // Main DRAW fills all remaining slots for the current Christmas prize (with spin FX)
+      runBatchDraw();
     });
     if (grandSpinBtn) grandSpinBtn.addEventListener('click', () => {
+      // Grand prizes are 1 winner each — SPIN fills that prize
       if (drawPhase !== 2) setDrawPhase(2, { silent: true });
       spinWheel();
     });
