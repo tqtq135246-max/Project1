@@ -2889,10 +2889,11 @@
     }
     .sock-card h3 {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.05rem;
+      font-size: clamp(0.82rem, 1.35vw, 1.02rem);
       font-weight: 700;
       color: #7f1d1d;
       margin: 0.1rem 0 0.45rem;
+      line-height: 1.25;
     }
     .sock-photo-slot {
       width: 100%;
@@ -4487,9 +4488,9 @@
     let customBellFileName = 'Bell.mp3'; // #SAVE:customBellFileName
     let bestDressedWinnerData = null; // #SAVE:bestDressedWinnerData
     const DEFAULT_SOCK_GUESSES = [
-      { id: 'sock1', label: 'UHU glue stick', photo: 'media/sock-guess/sock-1-uhu-glue.jpg' },
-      { id: 'sock2', label: 'Logitech mouse', photo: 'media/sock-guess/sock-2-logitech-mouse.jpg' },
-      { id: 'sock3', label: 'Canon calculator', photo: 'media/sock-guess/sock-3-canon-calculator.jpg' }
+      { id: 'sock1', label: 'E. 漿糊筆 / Glue Stick', photo: 'media/sock-guess/sock-1-uhu-glue.jpg' },
+      { id: 'sock2', label: 'A. 滑鼠 / Mouse', photo: 'media/sock-guess/sock-2-logitech-mouse.jpg' },
+      { id: 'sock3', label: 'E. 計數機 / Calculator', photo: 'media/sock-guess/sock-3-canon-calculator.jpg' }
     ];
     let sockGuesses = DEFAULT_SOCK_GUESSES.map((g) => ({ ...g })); // #SAVE:sockGuesses
 
@@ -6445,7 +6446,12 @@ function setOrderFormReveal(show, opts = {}) {
         const photosRaw = Array.isArray(src.photos) ? src.photos : [];
         const photo = String(src.photo || photosRaw[0] || def.photo || '').trim() || def.photo;
         const labelRaw = String(src.label || '').trim();
-        const label = (labelRaw && labelRaw !== `Sock ${i + 1}`) ? labelRaw : def.label;
+        // Prefer official answer wording from DEFAULT_SOCK_GUESSES unless a custom label was saved
+        const legacyProductLabels = new Set([
+          'UHU glue stick', 'Logitech mouse', 'Canon calculator',
+          `Sock ${i + 1}`
+        ]);
+        const label = (labelRaw && !legacyProductLabels.has(labelRaw)) ? labelRaw : def.label;
         return {
           id: src.id || def.id,
           label,
