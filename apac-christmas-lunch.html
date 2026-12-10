@@ -4486,11 +4486,12 @@
     let customBellDataUrl = 'audio/Bell.mp3'; // #SAVE:customBellDataUrl
     let customBellFileName = 'Bell.mp3'; // #SAVE:customBellFileName
     let bestDressedWinnerData = null; // #SAVE:bestDressedWinnerData
-    let sockGuesses = Array.from({ length: SOCK_GUESS_COUNT }, (_, i) => ({
-      id: `sock${i + 1}`,
-      label: `Sock ${i + 1}`,
-      photo: ''
-    })); // #SAVE:sockGuesses
+    const DEFAULT_SOCK_GUESSES = [
+      { id: 'sock1', label: 'Logitech mouse', photo: 'media/sock-guess/sock-1-logitech-mouse.jpg' },
+      { id: 'sock2', label: 'UHU glue stick', photo: 'media/sock-guess/sock-2-uhu-glue.jpg' },
+      { id: 'sock3', label: 'Canon calculator', photo: 'media/sock-guess/sock-3-canon-calculator.jpg' }
+    ];
+    let sockGuesses = DEFAULT_SOCK_GUESSES.map((g) => ({ ...g })); // #SAVE:sockGuesses
 
     function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
@@ -6439,12 +6440,15 @@ function setOrderFormReveal(show, opts = {}) {
     function normalizeSockGuesses(raw) {
       const list = Array.isArray(raw) ? raw : [];
       return Array.from({ length: SOCK_GUESS_COUNT }, (_, i) => {
+        const def = DEFAULT_SOCK_GUESSES[i] || { id: `sock${i + 1}`, label: `Sock ${i + 1}`, photo: '' };
         const src = list[i] || {};
         const photosRaw = Array.isArray(src.photos) ? src.photos : [];
-        const photo = String(src.photo || photosRaw[0] || '').trim();
+        const photo = String(src.photo || photosRaw[0] || def.photo || '').trim() || def.photo;
+        const labelRaw = String(src.label || '').trim();
+        const label = (labelRaw && labelRaw !== `Sock ${i + 1}`) ? labelRaw : def.label;
         return {
-          id: src.id || `sock${i + 1}`,
-          label: `Sock ${i + 1}`,
+          id: src.id || def.id,
+          label,
           photo
         };
       });
@@ -7271,7 +7275,12 @@ function setOrderFormReveal(show, opts = {}) {
       }
       const bakedGiftPhotos = { ...christmasGiftPhotos };
       const bakedGrandPhotos = { ...grandPrizePhotos };
-      const bakedSockGuesses = normalizeSockGuesses(sockGuesses);
+      const bakedSockGuesses = await Promise.all(
+        normalizeSockGuesses(sockGuesses).map(async (g) => ({
+          ...g,
+          photo: await resourceToDataUrl(g.photo)
+        }))
+      );
       return {
         menuPhotos: bakedMenu,
         orderFormPhotoDataUrl: bakedOrder,
