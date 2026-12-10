@@ -75,6 +75,25 @@
     .font-festive-script { font-family: 'Caveat', cursive; }
     .font-festive-display { font-family: 'Fredoka', sans-serif; }
 
+    /* Slide 1 — centered SSOB School logo */
+    .opening-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .opening-logo-wrap {
+      width: min(42vh, 26rem, 88vw);
+      margin: 0.35rem auto 0.15rem;
+      animation: floatAnim 4s ease-in-out infinite;
+    }
+    .opening-logo {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.18));
+    }
+
 /* ========== GAME 1 — festive quiz board (matches Game 2 / deck chrome) ========== */
     .g1-quiz-board {
       width: 100%;
@@ -3286,23 +3305,28 @@
   <!-- SLIDE 1: OPENING BACKDROP                                             -->
   <!-- ===================================================================== -->
   <section class="slide active flex-col items-center justify-center text-center" data-title="1. Opening Backdrop">
-    <div class="max-w-5xl mx-auto">
-      <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-red-50 border-2 border-red-200 text-red-700 text-xs sm:text-sm font-extrabold uppercase tracking-widest shadow-sm mb-4">
+    <div class="max-w-5xl mx-auto opening-hero">
+      <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-red-50 border-2 border-red-200 text-red-700 text-xs sm:text-sm font-extrabold uppercase tracking-widest shadow-sm mb-3">
         <i class="fa-solid fa-graduation-cap text-green-700"></i> Class of 2026 • APAC Office, Regional Hub
       </div>
 
-      <div class="leading-none my-2">
-        <div class="font-festive-script text-8xl sm:text-9xl font-bold text-[#C8372D] drop-shadow-sm -mb-4 sm:-mb-6" contenteditable="true">Merry</div>
-        <div class="font-festive-script text-8xl sm:text-9xl font-bold text-[#1E6B3B] drop-shadow-sm" contenteditable="true">Christmas</div>
+      <div class="opening-logo-wrap" aria-label="SSOB School">
+        <img
+          class="opening-logo"
+          src="media/brand/ssob-school-christmas-logo.png"
+          alt="SSOB School — Learn · Connect · Celebrate"
+          width="800"
+          height="800"
+        />
       </div>
 
-      <div class="mt-6">
+      <div class="mt-4">
         <span class="inline-block px-8 py-3 rounded-2xl bg-gradient-to-r from-[#C8372D] via-[#DC2626] to-[#1E6B3B] text-white font-festive-display text-2xl sm:text-4xl font-bold tracking-wide shadow-xl" contenteditable="true">
           BACK TO SCHOOL CHRISTMAS LUNCH
         </span>
       </div>
 
-      <div class="mt-7">
+      <div class="mt-6">
         <button type="button" onclick="ringSchoolBell(this)" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#D97724] to-[#F59E0B] hover:from-[#b45309] hover:to-[#D97724] text-white font-black text-base sm:text-lg tracking-wide shadow-xl transition transform hover:scale-105 active:scale-95 cursor-pointer border-2 border-amber-200">
           <i class="fa-solid fa-bell text-xl"></i> Ring School Bell
         </button>
