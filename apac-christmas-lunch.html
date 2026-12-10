@@ -514,26 +514,14 @@
       top: 50%;
       transform: translateY(-50%);
       z-index: 4;
-      width: min(11.5rem, 22vw);
+      width: min(13.5rem, 24vw);
       text-align: center;
-      padding: 0.85rem 0.7rem 1rem;
+      padding: 0.7rem 0.55rem 0.85rem;
       border-radius: 1.1rem;
       border: 2.5px dashed rgba(200, 55, 45, 0.45);
       background: linear-gradient(165deg, rgba(255, 241, 242, 0.96), rgba(255, 247, 237, 0.94));
       box-shadow: 0 14px 28px -18px rgba(190, 18, 60, 0.35);
       font-family: 'Fredoka', sans-serif;
-    }
-    .buffet-sock-teaser-icon {
-      width: 3rem;
-      height: 3rem;
-      margin: 0 auto 0.45rem;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, #C8372D, #D97724);
-      color: #fff;
-      font-size: 1.25rem;
-      box-shadow: 0 8px 16px -10px rgba(200, 55, 45, 0.55);
     }
     .buffet-sock-teaser-kicker {
       font-size: 0.62rem;
@@ -541,26 +529,21 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #9f1239;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.35rem;
     }
-    .buffet-sock-teaser-title {
-      font-size: clamp(1.05rem, 2.2vh, 1.35rem);
-      font-weight: 800;
-      color: #C8372D;
-      line-height: 1.1;
-    }
-    .buffet-sock-teaser-zh {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #1E6B3B;
-      margin-top: 0.1rem;
+    .buffet-sock-qr {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.85rem;
+      box-shadow: 0 10px 22px -14px rgba(15, 23, 42, 0.45);
     }
     .buffet-sock-teaser-hint,
     .buffet-sock-teaser-hint-zh {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
       line-height: 1.25;
-      margin-top: 0.35rem;
+      margin-top: 0.4rem;
     }
     .buffet-sock-teaser-hint {
       font-size: 0.68rem;
@@ -573,14 +556,14 @@
     }
     @media (min-width: 900px) {
       .slide[data-title="4. 1st Round Buffet & Game Preview"] .stage-card {
-        margin-left: min(8rem, 14vw);
+        margin-left: min(10rem, 16vw);
       }
     }
     @media (max-width: 899px) {
       .buffet-sock-teaser {
         position: static;
         transform: none;
-        width: min(20rem, 92%);
+        width: min(16rem, 78%);
         margin: 0 auto 0.85rem;
         order: -1;
       }
@@ -3460,13 +3443,17 @@
   <!-- SLIDE 4: BUFFET SCREEN (PREVIEW ONLY)                                 -->
   <!-- ===================================================================== -->
   <section class="slide buffet-preview-slide flex-col items-center justify-center text-center" data-title="4. 1st Round Buffet & Game Preview">
-    <aside class="buffet-sock-teaser" aria-label="Sock guessing game teaser">
-      <div class="buffet-sock-teaser-icon animate-float" aria-hidden="true"><i class="fa-solid fa-socks"></i></div>
-      <p class="buffet-sock-teaser-kicker" contenteditable="true">Meanwhile… · 同時</p>
-      <h3 class="buffet-sock-teaser-title" contenteditable="true">Sock Guess</h3>
-      <p class="buffet-sock-teaser-zh" contenteditable="true">襪子猜謎</p>
-      <p class="buffet-sock-teaser-hint" contenteditable="true">Keep guessing during lunch — reveal after dessert!</p>
-      <p class="buffet-sock-teaser-hint-zh" contenteditable="true">午餐時繼續猜——甜品後揭曉！</p>
+    <aside class="buffet-sock-teaser" aria-label="Sock guessing game QR code">
+      <p class="buffet-sock-teaser-kicker" contenteditable="true">Sock Guess · 襪子猜謎</p>
+      <img
+        class="buffet-sock-qr"
+        src="media/sock-guess/guessing-game-qr.png"
+        alt="Scan to play — Sock guessing game QR code"
+        width="294"
+        height="353"
+      />
+      <p class="buffet-sock-teaser-hint" contenteditable="true">Scan during lunch — reveal after dessert!</p>
+      <p class="buffet-sock-teaser-hint-zh" contenteditable="true">午餐掃描猜謎——甜品後揭曉！</p>
     </aside>
 
     <div class="festive-card canteen-frame theme-rail stage-card rounded-3xl border-4 border-[#1E6B3B]">
