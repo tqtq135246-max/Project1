@@ -43,6 +43,7 @@
           return;
         }
         // Parent → forward commands into the YouTube player
+        if (ev.source !== window.parent) return;
         let data = ev.data;
         if (typeof data === 'string') {
           try { data = JSON.parse(data); } catch (_) { /* keep string */ }
@@ -50,7 +51,7 @@
         if (!data || typeof data !== 'object') return;
         if (data.event === 'command' || data.event === 'listening') {
           try {
-            frame.contentWindow.postMessage(typeof ev.data === 'string' ? ev.data : JSON.stringify(data), '*');
+            frame.contentWindow.postMessage(typeof ev.data === 'string' ? ev.data : JSON.stringify(data), 'https://www.youtube.com');
           } catch (_) { /* ignore */ }
         }
       });
