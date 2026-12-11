@@ -3843,10 +3843,10 @@
           <div class="vdo-link-banner">
             <span class="text-[10px] font-black uppercase tracking-wider text-slate-500 shrink-0">Livestream</span>
             <a id="vdoViewLinkDisplay"
-               href="https://vdo.ninja/?view=sspap_christmas_2026&amp;p=sspap2026&amp;room=SSPAP_Christmas_Party_2026&amp;solo"
+               href="https://vdo.ninja/?view=sspap_christmas_2026&amp;room=SSPAP_Christmas_Party_2026&amp;solo"
                target="_blank" rel="noopener noreferrer"
                class="font-mono text-[11px] sm:text-xs font-bold text-[#23486A] hover:underline break-all">
-              https://vdo.ninja/?view=sspap_christmas_2026&amp;p=sspap2026&amp;room=SSPAP_Christmas_Party_2026&amp;solo
+              https://vdo.ninja/?view=sspap_christmas_2026&amp;room=SSPAP_Christmas_Party_2026&amp;solo
             </a>
             <input id="vdoPasswordInput" type="password" autocomplete="off" spellcheck="false" placeholder="Password (session)" aria-label="Stream password for this session" class="w-[8.5rem] shrink-0 font-mono text-[11px] font-bold text-[#23486A] bg-white border border-slate-200 rounded-lg px-2 py-1" />
             <button type="button" onclick="applyVdoPasswordFromUi()" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-black cursor-pointer">
@@ -4394,9 +4394,8 @@
     let activeProductSetIdx = 1;
     const DEFAULT_VDO_STREAM_ID = 'sspap_christmas_2026';
     const DEFAULT_VDO_ROOM_ID = 'SSPAP_Christmas_Party_2026';
-    const DEFAULT_VDO_PASSWORD = 'sspap2026';
-    // Exact party livestream link (param order matters to the host); other rooms get password at load time.
-    const DEFAULT_VDO_VIEW_URL = `https://vdo.ninja/?view=${DEFAULT_VDO_STREAM_ID}&p=${DEFAULT_VDO_PASSWORD}&room=${DEFAULT_VDO_ROOM_ID}&solo`;
+    // No room password in shipped defaults — enter at event time (sessionStorage only).
+    const DEFAULT_VDO_VIEW_URL = `https://vdo.ninja/?view=${DEFAULT_VDO_STREAM_ID}&room=${DEFAULT_VDO_ROOM_ID}&solo`;
     const DEFAULT_VDO_PUSH_URL = `https://vdo.ninja/?push=${DEFAULT_VDO_STREAM_ID}&room=${DEFAULT_VDO_ROOM_ID}&webcam&autostart&label=${encodeURIComponent('FloorCam')}&quality=0`;
     const VDO_PASSWORD_SESSION_KEY = 'apacVdoStreamPassword';
     let customVdoNinjaUrl = DEFAULT_VDO_VIEW_URL; // session view base only — never #SAVE (password must not export)
@@ -4422,7 +4421,7 @@
     let customPhaseMp3s = { ...DEFAULT_PHASE_MP3S }; // #SAVE:customPhaseMp3s
     let vdoRoomId = DEFAULT_VDO_ROOM_ID; // #SAVE:vdoRoomId
     let vdoPushUrl = DEFAULT_VDO_PUSH_URL;
-    let vdoStreamPassword = DEFAULT_VDO_PASSWORD; // session override — never #SAVE
+    let vdoStreamPassword = ''; // session only — never #SAVE / never baked into HTML
     let christmasBatchIndex = 0; // #SAVE:christmasBatchIndex
     let grandPrizeIndex = 6; // #SAVE:grandPrizeIndex — start at #7 (Ritual), draw #7→#1
     let preferGrandOnSpinner = false; // armed by Grand intro CTA
@@ -5023,7 +5022,6 @@
       const clean = stripVdoPassword(url);
       if (!clean) return '';
       if (!password) return clean;
-      if (password === DEFAULT_VDO_PASSWORD && clean === stripVdoPassword(DEFAULT_VDO_VIEW_URL)) return DEFAULT_VDO_VIEW_URL;
       try {
         const u = new URL(clean, 'https://vdo.ninja');
         u.searchParams.set('p', password);
@@ -7378,11 +7376,10 @@ function setOrderFormReveal(show, opts = {}) {
       if (cloneFrameBox) { cloneFrameBox.classList.add('border-dashed', 'border-slate-400'); cloneFrameBox.classList.remove('border-solid', 'border-[#1E6B3B]'); }
       const cloneLayout = cloneDoc.querySelector('#livestreamLayout'); if (cloneLayout) cloneLayout.classList.remove('qr-visible');
       const cloneQr = cloneDoc.querySelector('#vdoQrBox'); if (cloneQr) cloneQr.innerHTML = '';
-      // Do not bake custom session passwords into exported HTML display / push links
+      // Do not bake stream password into exported HTML display / push links
       const cloneViewLink = cloneDoc.querySelector('#vdoViewLinkDisplay');
       if (cloneViewLink) {
-        const stripped = stripVdoPassword(cloneViewLink.getAttribute('href') || cloneViewLink.textContent || '');
-        const clean = (!stripped || stripped === stripVdoPassword(DEFAULT_VDO_VIEW_URL)) ? DEFAULT_VDO_VIEW_URL : stripped;
+        const clean = stripVdoPassword(cloneViewLink.getAttribute('href') || cloneViewLink.textContent || '') || DEFAULT_VDO_VIEW_URL;
         cloneViewLink.setAttribute('href', clean);
         cloneViewLink.textContent = clean;
       }
@@ -7496,8 +7493,8 @@ function setOrderFormReveal(show, opts = {}) {
     renderSockGuessUI();
     buildFestiveScatter();
     window.addEventListener('resize', () => buildFestiveScatter());
-    // Party livestream room/view IDs only — password override is session-entered, never stored on #SAVE vars
-    writeVdoPasswordToSession(readVdoPasswordFromSession() || DEFAULT_VDO_PASSWORD);
+    // Party livestream room/view IDs only — password is session-entered, never stored on #SAVE vars
+    writeVdoPasswordToSession(readVdoPasswordFromSession());
     if (!vdoRoomId) vdoRoomId = DEFAULT_VDO_ROOM_ID;
     customVdoNinjaUrl = stripVdoPassword(customVdoNinjaUrl) || DEFAULT_VDO_VIEW_URL;
     vdoPushUrl = stripVdoPassword(vdoPushUrl) || (
