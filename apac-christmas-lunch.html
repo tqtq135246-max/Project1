@@ -4,14 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>APAC Christmas Lunch — Back to School Edition</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <!-- Canvas Confetti CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <!-- QR Code CDN (for VDO.ninja phone broadcast) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Local vendor assets (no CDN) -->
+  <script src="vendor/tailwindcss-3.4.16.js"></script>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <script src="vendor/confetti.browser.min.js"></script>
+  <script src="vendor/qrcode.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -114,6 +111,8 @@
       padding: 0.85rem 1.45rem;
       border-radius: 1rem;
       border: 2px solid #fde68a;
+      cursor: pointer;
+      font: inherit;
       background: linear-gradient(145deg, #C8372D, #D97724);
       color: #fff;
       font-family: 'Fredoka', sans-serif;
@@ -3574,10 +3573,10 @@
           Answer every question · Guess wisely · 請回答全部題目
         </p>
         <div class="mt-5">
-          <a id="ahaPresenterLaunchBtn" href="https://presenter.ahaslides.com/share/1793154443570-hpjbw2yzme/present" target="_blank" rel="noopener noreferrer"
-             onclick="pauseBgmForPresenterTab()" class="g1-aha-cta">
+          <button type="button" id="ahaPresenterLaunchBtn" onclick="openAhaPresenterSession()" class="g1-aha-cta">
             <i class="fa-solid fa-play"></i> Open AhaSlides · 開始測驗
-          </a>
+          </button>
+          <p class="mt-2 text-[11px] font-semibold text-slate-500">Host pastes the presenter link once per session — it is not stored in this page.</p>
         </div>
       </div>
     </div>
@@ -6561,6 +6560,34 @@ function setOrderFormReveal(show, opts = {}) {
 
     function pauseBgmForPresenterTab() {
       if (isMusicActive) { isMusicActive = false; stopCurrentAudio(); updateMusicHudUI(); }
+    }
+
+    const AHA_PRESENTER_SESSION_KEY = 'apacAhaPresenterUrl';
+    function isAllowedAhaPresenterUrl(url) {
+      try {
+        const u = new URL(url);
+        const host = (u.hostname || '').toLowerCase();
+        return (host === 'presenter.ahaslides.com' || host === 'www.ahaslides.com' || host === 'ahaslides.com')
+          && /^https:$/i.test(u.protocol);
+      } catch (_) {
+        return false;
+      }
+    }
+    function openAhaPresenterSession() {
+      let url = '';
+      try { url = sessionStorage.getItem(AHA_PRESENTER_SESSION_KEY) || ''; } catch (_) { /* private mode */ }
+      if (!url || !isAllowedAhaPresenterUrl(url)) {
+        const entered = window.prompt('Paste the AhaSlides presenter link for this session (not saved in the page):', url || '');
+        if (entered == null) return;
+        url = String(entered).trim();
+        if (!isAllowedAhaPresenterUrl(url)) {
+          showToast('Use an https AhaSlides presenter link', 'error');
+          return;
+        }
+        try { sessionStorage.setItem(AHA_PRESENTER_SESSION_KEY, url); } catch (_) { /* private mode */ }
+      }
+      pauseBgmForPresenterTab();
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     let activePrizeIdx = 0;
